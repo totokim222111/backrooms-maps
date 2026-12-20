@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backrooms Maps viewer</title>
+<link rel="icon" href="data:,">
+<style>
+  html, body { margin: 0; height: 100%; background: #000; color: #d8d6cb; font: 400 15px/1.55 system-ui, sans-serif; overflow: hidden; }
+  canvas { position: fixed; inset: 0; display: block; }
+  #panel { position: fixed; left: 32px; bottom: 32px; max-width: 420px; text-shadow: 0 1px 12px #000; }
+  h1 { margin: 0 0 8px; font-size: 24px; font-weight: 500; line-height: 1.25; }
+  p { margin: 0 0 16px; }
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 0 0 24px; }
+  dt { font-variant-numeric: tabular-nums; } dd { margin: 0; color: #a9a79c; }
+  button { font: inherit; color: #11110d; background: #d8d6cb; border: 0; padding: 11px 20px; min-height: 44px; cursor: pointer; }
+  button:hover { background: #fff; } button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  #load { height: 2px; width: 240px; background: #3a3933; } #bar { height: 100%; background: #d8d6cb; transform: scaleX(0); transform-origin: left; }
+  body.walking #panel { display: none; }
+  #fail { color: #ff9a86; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/" } }
+</script>
+</head>
+<body>
+<section id="panel">
+  <h1 id="name">Loading</h1>
+  <dl>
+    <dt>W A S D</dt><dd>walk</dd>
+    <dt>Shift, Space</dt><dd>run, jump</dd>
+    <dt>T</dt><dd>call a train</dd>
+    <dt>R, M</dt><dd>back to the start, sound on or off</dd>
+    <dt>Esc</dt><dd>release the mouse</dd>
+  </dl>
+  <div id="load"><div id="bar"></div></div>
+  <button id="enter" hidden>Walk in</button>
+  <p id="fail" role="alert"></p>
+</section>
+<script type="module">
+  import('./viewer.js').catch(e => { console.error(e); document.getElementById('fail').textContent = 'The map could not be loaded. Serve this folder over HTTP (see README) and check the console. ' + e.message; });
+</script>
+</body>
+</html>

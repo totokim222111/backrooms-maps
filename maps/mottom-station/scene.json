@@ -1,0 +1,152 @@
+{
+ "title": "MOTTOM station",
+ "files": {
+  "map": "station.glb",
+  "collision": "station_collision.glb",
+  "lightmap": "lightmap.png"
+ },
+ "units": "metres",
+ "up": "Y (glTF)",
+ "note": "Blender x, y, z -> glTF x, z, -y. The far half is the near half mirrored in x.",
+ "length": 56.0,
+ "half_width": 7.05,
+ "crown": 5.2,
+ "platform_edge_x": 3.05,
+ "track_centre_x": 1.7,
+ "gauge": 1.435,
+ "rail_top": -1.0,
+ "passage": {
+  "y": 9.0,
+  "width": 2.6,
+  "height": 2.35
+ },
+ "lamp": {
+  "x": 4.85,
+  "height": 3.12,
+  "pitch": 3.1,
+  "first": 1.55,
+  "count": 18,
+  "dead": [
+   11,
+   14
+  ],
+  "half_length": 0.58,
+  "radiance": 34,
+  "color": [
+   0.95,
+   1.0,
+   0.86
+  ]
+ },
+ "spawn": [
+  12.2,
+  0.0,
+  -9.0
+ ],
+ "train": {
+  "track_x": 1.7,
+  "from_z": -128.0,
+  "to_z": 72.0,
+  "cars": 4,
+  "car_pitch": 15.0,
+  "cab": "props/train_cab.glb",
+  "car": "props/train_car.glb",
+  "speed": 12.0
+ },
+ "lightmap_scale": 0.4375,
+ "look": 1.5708,
+ "exposure": 4.2,
+ "reference_light": 0.35,
+ "probe": [
+  4.4,
+  1.6,
+  -27.9
+ ],
+ "probe_floor": -1.1,
+ "passage_lamp": [
+  8.75,
+  2.26,
+  -9.0,
+  34.0
+ ],
+ "fog": {
+  "color": [
+   0.0062,
+   0.0064,
+   0.0052
+  ],
+  "density": 0.012
+ },
+ "views": {
+  "passage": {
+   "pos": [
+    12.2696,
+    1.6009,
+    -9.0494
+   ],
+   "yaw": 1.57057,
+   "pitch": -0.03093,
+   "fov": 43.0
+  },
+  "platform": {
+   "pos": [
+    4.7246,
+    1.6004,
+    -10.8804
+   ],
+   "yaw": 0.45038,
+   "pitch": -0.05991,
+   "fov": 43.0
+  },
+  "wall": {
+   "pos": [
+    4.3974,
+    1.5952,
+    -21.4434
+   ],
+   "yaw": 0.02114,
+   "pitch": 0.05375,
+   "fov": 43.0
+  },
+  "vending": {
+   "pos": [
+    4.4302,
+    1.5766,
+    -25.1888
+   ],
+   "yaw": -0.60524,
+   "pitch": -0.10402,
+   "fov": 43.0
+  },
+  "bench": {
+   "pos": [
+    4.3475,
+    1.6104,
+    -29.8216
+   ],
+   "yaw": 0.44386,
+   "pitch": -0.05181,
+   "fov": 43.0
+  },
+  "train": {
+   "pos": [
+    5.1061,
+    1.5992,
+    -31.0999
+   ],
+   "yaw": 1.42823,
+   "pitch": -0.02012,
+   "fov": 43.0
+  },
+  "far": {
+   "pos": [
+    4.7828,
+    1.5996,
+    -31.097
+   ],
+   "yaw": 1.63432,
+   "pitch": -0.02077,
+   "fov": 43.0
+  }
+ }
+}
