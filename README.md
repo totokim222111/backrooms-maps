@@ -4,7 +4,7 @@ Game-ready 3D maps of places that should not be there. Every map is a set of pla
 
 [한국어 설명](README.ko.md)
 
-| ![The Sixth Floor in the browser viewer](maps/sixth-floor/preview/out_of_the_corridor.jpg) | ![The concourse of The Sixth Floor](maps/sixth-floor/preview/hall.jpg) | ![The road climbing the wall on The Sixth Floor](maps/sixth-floor/preview/edge.jpg) |
+| ![The Cold Shelf in the browser viewer](maps/cold-shelf/preview/shelf.jpg) | ![The lattice behind the black hole of The Cold Shelf](maps/cold-shelf/preview/others.jpg) | ![The road climbing the wall on The Sixth Floor](maps/sixth-floor/preview/edge.jpg) |
 | --- | --- | --- |
 | ![MOTTOM station in the browser viewer](maps/mottom-station/preview/platform.jpg) | ![The Grand Atrium in the browser viewer](maps/atrium/preview/overlook.jpg) | ![The Fifth Corner in the browser viewer](maps/fifth-corner/preview/hall_folding.jpg) |
 
@@ -16,6 +16,7 @@ Game-ready 3D maps of places that should not be there. Every map is a set of pla
 | [The Grand Atrium](maps/atrium/) | A hotel lobby with two galleries. The model in the middle of the floor is the same building, and it has a model in it. | 24 x 33 m, 11.7 m high |
 | [The Fifth Corner](maps/fifth-corner/) | Four corridors around a square. One turns around its own axis, the hall folds over your head, time runs backwards past the glass, and there is a fifth corner. | 24 x 27 m loop, 60 x 84 m hall |
 | [The Sixth Floor](maps/sixth-floor/) | A city on the inside of a cube. The road goes up the wall and over the ceiling, gravity turns with it, and in the concourse three people stand upright in three directions. | 256 m cube, 990 m ring road, 2,391 objects |
+| [The Cold Shelf](maps/cold-shelf/) | A kitchen, and the refrigerator in it. Shrink onto the glass shelf and the milk cartons are houses, with a black hole at the end of the street. Behind it are 360,788 refrigerators in a lattice of ice, inside a drop of water on the kitchen tap. | 86 x 400 m shelf, the kitchen around it 150 times life size |
 
 ## Look around in a browser
 
@@ -29,38 +30,40 @@ python -m http.server 8000
 
 Then open `http://localhost:8000/viewer/`. To load another map add `?map=<folder name>`, for example `http://localhost:8000/viewer/?map=atrium`.
 
-Walk with W A S D, run with Shift, jump with Space. In the station T calls a train, in the atrium L lifts the lid. At the fifth corner F folds the hall, T untwists the second corridor and H turns everything behind the opening through four dimensions. On the sixth floor the keys 1 to 6 ride to that floor, G makes the wall you look at the floor of the concourse, and F flies. R returns to the start, M turns the sound off.
+Walk with W A S D, run with Shift, jump with Space. In the station T calls a train, in the atrium L lifts the lid. At the fifth corner F folds the hall, T untwists the second corridor and H turns everything behind the opening through four dimensions. On the sixth floor the keys 1 to 6 ride to that floor, G makes the wall you look at the floor of the concourse, and F flies. On the cold shelf O opens the refrigerator, E shrinks you onto the shelf or makes you grow, 1 to 5 go to the kitchen, the shelf, the black hole, the lattice and the drop, F flies, T is the torch and P goes the way the film goes. R returns to the start, M turns the sound off.
 
-The viewer loads three.js from jsDelivr, so the first visit needs a connection. The Sixth Floor is the heaviest map and needs a desktop graphics card with about 1 GB of free memory. Add `&q=low` to its address for a lighter picture.
+The viewer loads three.js from jsDelivr, so the first visit needs a connection. The Sixth Floor and The Cold Shelf need a desktop graphics card with about 1 GB of free memory. The Cold Shelf loads 180 MB at the start. Add `&q=low` to their address for a lighter picture.
 
 ## Layout
 
 ```
 maps/<name>/
-  station.glb, atrium.glb, fifth_corner.glb or sixth_floor.glb    the whole map (scene.json has the file names)
+  station.glb, atrium.glb, fifth_corner.glb or sixth_floor.glb    the whole map (scene.json has the file names). cold-shelf has two, shelf.glb and kitchen.glb
   *_collision.glb         simple collision shapes
   lightmap*.png / .exr    baked light for the large surfaces (second UV set)
   scene.json              dimensions, spawn point, lamps, view points, moving parts
   props/                  single objects with their own origin
   textures/               the tiling PBR materials on their own
   light/, gravity/        sixth-floor only: baked light as 3D grids, and the function that says which way is down
+  scale/, hole/, far/     cold-shelf only: gravity and size, the black hole as a shader, the refrigerators of the lattice
+  film/                   cold-shelf only: the camera path of the film
   warps/, variants/       fifth-corner only: the formulas that bend the place, and the bent parts as plain meshes
   source/                 the Blender Python scripts that build the map
-viewer/                   the walkable viewer (spaces.js holds the logic for places that bend, sixth-floor/ the walker for places with more than one gravity)
+viewer/                   the walkable viewer (spaces.js holds the logic for places that bend, sixth-floor/ the walker for places with more than one gravity, cold-shelf/ the one for places with more than one size)
 ```
 
 ## Conventions
 
-- 1 unit is 1 metre. glTF axes: Y up, floor at y = 0. On the sixth floor the origin is the middle of the cube.
+- 1 unit is 1 metre. glTF axes: Y up, floor at y = 0. On the sixth floor the origin is the middle of the cube. On the cold shelf 1 unit is 1 metre for somebody 150 times smaller, and the origin is the front edge of the shelf.
 - `*_orm` textures: red is occlusion, green is roughness, blue is metalness. Normal maps are OpenGL (green up).
 - No file is larger than 100 MB, so a plain `git clone` is enough.
 
 ## Credits and licence
 
-Third-party material and its licences are listed per map, in [MOTTOM station credits](maps/mottom-station/CREDITS.md) and [Grand Atrium credits](maps/atrium/CREDITS.md). [The Fifth Corner](maps/fifth-corner/CREDITS.md) and [The Sixth Floor](maps/sixth-floor/CREDITS.md) use none. Seven surfaces and the leaves of The Sixth Floor start from pictures made with an image model.
+Third-party material and its licences are listed per map, in [MOTTOM station credits](maps/mottom-station/CREDITS.md) and [Grand Atrium credits](maps/atrium/CREDITS.md). [The Fifth Corner](maps/fifth-corner/CREDITS.md), [The Sixth Floor](maps/sixth-floor/CREDITS.md) and [The Cold Shelf](maps/cold-shelf/CREDITS.md) use none. Seven surfaces and the leaves of The Sixth Floor, and the surfaces, prints and four foods of The Cold Shelf, start from pictures made with an image model.
 
 - **Maps**: everything under `maps/` except the scripts is licensed under [CC BY 4.0](LICENSE-CC-BY-4.0). You can use and change the maps in games, films and other work, also commercially, as long as you give credit.
-- **Code**: `viewer/`, `maps/*/warps/`, `maps/*/gravity/` and the scripts in `maps/*/source/` are licensed under the [MIT License](LICENSE-MIT).
+- **Code**: `viewer/`, `maps/*/warps/`, `maps/*/gravity/`, `maps/*/scale/`, `maps/*/hole/` and the scripts in `maps/*/source/` are licensed under the [MIT License](LICENSE-MIT).
 - **Third-party scans**: the Poly Haven files named in the credits stay CC0.
 
 A credit can look like this:

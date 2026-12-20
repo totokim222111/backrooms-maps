@@ -17,7 +17,9 @@
   button { font: inherit; color: #11110d; background: #d8d6cb; border: 0; padding: 11px 20px; min-height: 44px; cursor: pointer; }
   button:hover { background: #fff; } button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
   #load { height: 2px; width: 240px; background: #3a3933; } #bar { height: 100%; background: #d8d6cb; transform: scaleX(0); transform-origin: left; }
-  body:not(.cube) .cube { display: none; }
+  body:not(.cube) .cube, body:not(.cold) .cold { display: none; }
+  #place { position: fixed; left: 32px; bottom: 32px; margin: 0; max-width: 60ch; text-shadow: 0 1px 12px #000; opacity: 0; transition: opacity .8s; pointer-events: none; }
+  body.walking #place.on { opacity: 1; }
   body.walking #panel { display: none; }
   #fail { color: #ff9a86; }
 </style>
@@ -38,6 +40,10 @@
     <dt class="cube">1 to 6</dt><dd class="cube">ride to that floor, through the middle</dd>
     <dt class="cube">G</dt><dd class="cube">in the concourse: the wall you look at becomes the floor</dd>
     <dt class="cube">F</dt><dd class="cube">fly, or drop again</dd>
+    <dt class="cold">O</dt><dd class="cold">open or close the refrigerator</dd>
+    <dt class="cold">E</dt><dd class="cold">shrink onto the shelf, or grow back</dd>
+    <dt class="cold">1 to 5</dt><dd class="cold">kitchen, shelf, black hole, the others, the drop on the tap</dd>
+    <dt class="cold">T, F, P</dt><dd class="cold">torch, fly, go the way the film goes</dd>
     <dt>R, M</dt><dd>back to the start, sound on or off</dd>
     <dt>Esc</dt><dd>release the mouse</dd>
   </dl>
@@ -45,10 +51,11 @@
   <button id="enter" hidden>Walk in</button>
   <p id="fail" role="alert"></p>
 </section>
+<p id="place" aria-live="polite"></p>
 <script type="module">
   // maps whose scene.json names a gravity module have a walker of their own
   const map = (new URLSearchParams(location.search).get('map') || 'mottom-station').replace(/[^\w-]/g, '');
-  fetch(`../maps/${map}/scene.json`).then(r => r.ok ? r.json() : Promise.reject(Error(`maps/${map}/scene.json ${r.status}`))).then(c => import(c.gravity?.module ? './sixth-floor/main.js' : './viewer.js'))
+  fetch(`../maps/${map}/scene.json`).then(r => r.ok ? r.json() : Promise.reject(Error(`maps/${map}/scene.json ${r.status}`))).then(c => import(c.walker ? `./${c.walker.replace(/[^\w-]/g, '')}/main.js` : c.gravity?.module ? './sixth-floor/main.js' : './viewer.js'))
     .catch(e => { console.error(e); document.getElementById('fail').textContent = 'The map could not be loaded. Serve this folder over HTTP (see README) and check the console. ' + e.message; });
 </script>
 </body>
