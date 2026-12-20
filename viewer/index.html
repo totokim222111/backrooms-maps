@@ -12,6 +12,7 @@
   h1 { margin: 0 0 8px; font-size: 24px; font-weight: 500; line-height: 1.25; }
   p { margin: 0 0 16px; }
   dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 0 0 24px; }
+  [hidden] { display: none; }
   dt { font-variant-numeric: tabular-nums; } dd { margin: 0; color: #a9a79c; }
   button { font: inherit; color: #11110d; background: #d8d6cb; border: 0; padding: 11px 20px; min-height: 44px; cursor: pointer; }
   button:hover { background: #fff; } button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
@@ -29,7 +30,8 @@
   <dl>
     <dt>W A S D</dt><dd>walk</dd>
     <dt>Shift, Space</dt><dd>run, jump</dd>
-    <dt>T</dt><dd>call a train</dd>
+    <dt class="train" hidden>T</dt><dd class="train" hidden>call a train</dd>
+    <dt class="lid" hidden>L</dt><dd class="lid" hidden>lift or close the lid</dd>
     <dt>R, M</dt><dd>back to the start, sound on or off</dd>
     <dt>Esc</dt><dd>release the mouse</dd>
   </dl>

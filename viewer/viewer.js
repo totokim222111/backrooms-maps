@@ -26,7 +26,7 @@ renderer.info.autoReset = false;
 document.body.prepend(renderer.domElement);
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x000000);
-const camera = new THREE.PerspectiveCamera(66, 1, 0.05, 220);
+const camera = new THREE.PerspectiveCamera(66, 1, 0.05, 220);   // scene.json can ask for a longer view with "far"
 camera.rotation.order = 'YXZ';
 
 // ------------------------------------------------------------------ shading
@@ -40,6 +40,7 @@ const U = {
   spot: { value: new THREE.Vector4(0, 0, 0, 0) },           // a small lamp beside the hall: |x|, height, z, strength
   hall: { value: new THREE.Vector4(1, 1, 1, 1) },      // half width, crown height, length, floor of the probe box
   probe: { value: new THREE.Vector3() },
+  boxLo: { value: new THREE.Vector3() }, boxHi: { value: new THREE.Vector3() }, boxOn: { value: 0 },   // plain box for the reflection probe, used by rooms without a lamp row
   refLight: { value: 1 },
   mirrorMap: { value: null }, mirrorOn: { value: 0 }, screen: { value: new THREE.Vector2(1, 1) },
   trainLight: { value: 0 }, trainPos: { value: new THREE.Vector3(0, 0, 999) },
@@ -47,7 +48,7 @@ const U = {
 
 const FRAG_HEAD = /* glsl */`
 varying vec3 vWorld; varying vec3 vBaked;
-uniform vec4 lampRow, lampDim, lampDead, hall, spot; uniform vec3 lampColor, probe, trainPos; uniform float refLight, mirrorOn, trainLight; uniform sampler2D mirrorMap; uniform vec2 screen;
+uniform vec4 lampRow, lampDim, lampDead, hall, spot; uniform vec3 lampColor, probe, trainPos, boxLo, boxHi; uniform float boxOn; uniform float refLight, mirrorOn, trainLight; uniform sampler2D mirrorMap; uniform vec2 screen;
 float inHall() { return step(abs(vWorld.x), hall.x + .02) * smoothstep(.05, -.05, vWorld.z) * smoothstep(-hall.z - .05, -hall.z + .05, vWorld.z); }
 float rowTerm(vec3 n, float side) { vec2 d = vec2(side * lampRow.x, lampRow.y) - vWorld.xy; float r = max(length(d), .25); return max(dot(n.xy, d / r), 0.) / r; }
 vec3 lampSpec(vec3 N, vec3 V, vec3 f0, float rough, float side) {
@@ -76,7 +77,8 @@ function patch(m, { lit = false, water = false } = {}) {
       .replace('#include <envmap_physical_pars_fragment>', THREE.ShaderChunk.envmap_physical_pars_fragment.replace(
         'reflectVec = inverseTransformDirection( reflectVec, viewMatrix );',
         `reflectVec = inverseTransformDirection( reflectVec, viewMatrix );
-         { vec3 p = vWorld, r = reflectVec; float sx = p.x < 0. ? -1. : 1.; p.x *= sx; r.x *= sx;
+         if (boxOn > .5) { vec3 r = reflectVec + vec3(1e-5) * sign(reflectVec + 1e-6), t = (mix(boxLo, boxHi, step(0., r)) - clamp(vWorld, boxLo, boxHi)) / r; reflectVec = normalize(clamp(vWorld, boxLo, boxHi) + r * min(min(t.x, t.y), t.z) - probe); }
+         else { vec3 p = vWorld, r = reflectVec; float sx = p.x < 0. ? -1. : 1.; p.x *= sx; r.x *= sx;
            vec3 lo = vec3(-hall.x, hall.w, -60.), hi = vec3(hall.x, hall.y, 60.); p.z = mod(p.z - probe.z + .5 * lampRow.z, lampRow.z) - .5 * lampRow.z;
            vec3 t = (mix(lo, hi, step(0., r)) - p) / (r + vec3(1e-5) * sign(r + 1e-6)); float k = min(min(max(t.x, 0.), max(t.y, 0.)), max(t.z, 0.)); vec3 q = p + r * k - vec3(probe.x, probe.y, 0.); reflectVec = normalize(q); }`))
       .replace('#include <lights_physical_fragment>', `#include <lights_physical_fragment>
@@ -116,14 +118,16 @@ if (R) {
   U.lampRow.value.set(R.x, R.height, R.pitch, R.first); U.lampDim.value.set(R.count, R.half_length ?? 0.58, 0.05, R.radiance ?? 34);
   U.lampColor.value.setRGB(...(R.color || [0.95, 1, 0.86])); (R.dead || []).slice(0, 4).forEach((d, i) => U.lampDead.value.setComponent(i, d));
 }
-U.hall.value.set(cfg.half_width, cfg.crown, cfg.length, cfg.probe_floor ?? -1.1); U.probe.value.set(...(cfg.probe || [4.4, 1.6, -cfg.length / 2])); U.refLight.value = cfg.reference_light ?? 1;
+U.hall.value.set(cfg.half_width ?? -1, cfg.crown ?? 1, cfg.length ?? 1, cfg.probe_floor ?? -1.1); U.probe.value.set(...(cfg.probe || [4.4, 1.6, -cfg.length / 2]));
+if (cfg.probe_box) { U.boxLo.value.set(...cfg.probe_box.min); U.boxHi.value.set(...cfg.probe_box.max); U.boxOn.value = 1; }
+if (cfg.far) { camera.far = cfg.far; camera.updateProjectionMatrix(); } U.refLight.value = cfg.reference_light ?? 1;
 
 if (cfg.passage_lamp) U.spot.value.set(...cfg.passage_lamp);
 const seen = new Map(); let water = []; const aniso = renderer.capabilities.getMaxAnisotropy();
 station.scene.traverse(o => {
   if (!o.isMesh) return;
-  const g = o.geometry, lit = !!g.attributes._light, mapped = !lit && !!g.attributes.uv1 && !!lightmap, isWater = /water/.test(o.material.name + o.name) || /overlay/.test(o.material.name);
-  const key = `${o.material.uuid}:${lit}:${mapped}`;
+  const g = o.geometry, lit = !!g.attributes._light, mapped = !lit && !!g.attributes.uv1 && !!lightmap, isWater = /water/.test(o.material.name + o.name) || /overlay/.test(o.material.name) || (cfg.mirror_objects || []).some(n => n === o.name || n === o.parent?.name);
+  const key = `${o.material.uuid}:${lit}:${mapped}:${isWater}`;
   if (!seen.has(key)) {
     const m = o.material.clone();
     if (mapped) { m.lightMap = lightmap; m.lightMapIntensity = Math.PI * cfg.lightmap_scale; }
@@ -134,6 +138,11 @@ station.scene.traverse(o => {
   o.material = seen.get(key); o.matrixAutoUpdate = false; o.updateMatrix(); if (isWater) { water.push(o); o.renderOrder = 1; }
 });
 scene.add(station.scene); station.scene.updateMatrixWorld(true);
+// the map again, larger by a fixed factor around a fixed point, for places that contain themselves
+const lids = []; if (cfg.lid) station.scene.traverse(o => { if (cfg.lid.nodes.includes(o.name)) lids.push(o); });
+if (cfg.nested) { const q = station.scene.clone(true), k = cfg.nested.scale, f = cfg.nested.fixed_point; q.scale.setScalar(k); q.position.set(...f.map(v => v * (1 - k))); q.traverse(o => { if (cfg.lid?.nodes.includes(o.name)) lids.push(o); }); scene.add(q); q.updateMatrixWorld(true); }
+let lidOpen = false, lidAngle = 0; const moveLid = dt => { if (!lids.length) return; const to = lidOpen ? cfg.lid.max : 0; if (Math.abs(to - lidAngle) < 1e-4) return; lidAngle += Math.sign(to - lidAngle) * Math.min(Math.abs(to - lidAngle), dt * cfg.lid.speed); for (const o of lids) { o.rotation.x = -lidAngle; o.updateMatrixWorld(true); } };
+for (const [id, on] of [['train', cfg.train], ['lid', cfg.lid]]) document.querySelectorAll(`.${id}`).forEach(e => { e.hidden = !on; });
 const octree = new Octree(); solid.scene.updateMatrixWorld(true); octree.fromGraphNode(solid.scene);
 
 // ------------------------------------------------------------------ reflections
@@ -170,7 +179,7 @@ function put(x, y, z, yaw, pitch = 0) { body.start.set(x, y + RAD + .01, z); bod
 put(...spawn, look);
 const lock = new PointerLockControls(camera, renderer.domElement); lock.pointerSpeed = 0.8;
 $('enter').addEventListener('click', () => { hum(); lock.lock(); }); lock.addEventListener('lock', () => document.body.classList.add('walking')); lock.addEventListener('unlock', () => document.body.classList.remove('walking'));
-addEventListener('keydown', e => { if (e.repeat) return; keys.add(e.code); if (e.code === 'KeyR') put(...spawn, look); if (e.code === 'KeyT') callTrain(); if (e.code === 'KeyM' && audio) audio.state === 'running' ? audio.suspend() : audio.resume(); });
+addEventListener('keydown', e => { if (e.repeat) return; keys.add(e.code); if (e.code === 'KeyR') put(...spawn, look); if (e.code === 'KeyT') callTrain(); if (e.code === 'KeyL') lidOpen = !lidOpen; if (e.code === 'KeyM' && audio) audio.state === 'running' ? audio.suspend() : audio.resume(); });
 addEventListener('keyup', e => keys.delete(e.code)); addEventListener('blur', () => keys.clear());
 function step(dt) {
   const f = new THREE.Vector3(); camera.getWorldDirection(f); f.y = 0; f.normalize(); const r = new THREE.Vector3(-f.z, 0, f.x); const k = (a, b) => (keys.has(a) || keys.has(b) ? 1 : 0); const a = k('KeyW', 'ArrowUp') - k('KeyS', 'ArrowDown'), b = k('KeyD', 'ArrowRight') - k('KeyA', 'ArrowLeft'); const v = (keys.has('ShiftLeft') ? 3.6 : 1.7), want = f.multiplyScalar(a).addScaledVector(r, b); if (want.lengthSq() > 1) want.normalize(); want.multiplyScalar(v);
@@ -204,7 +213,7 @@ function hum() {
 // ------------------------------------------------------------------ loop
 const clock = new THREE.Clock(); let frames = 0, acc = 0; const shots = cfg.views || {};
 function draw() { camera.updateMatrixWorld(); renderer.info.reset(); mirror(); composer.render(); }
-function loop() { const dt = Math.min(clock.getDelta(), 1 / 30); if (!document.hidden && !window.hold) { for (let i = 0; i < 3; i++) step(dt / 3); runTrain(dt); draw(); acc += dt; if (++frames % 60 === 0) { window.stats = { fps: 60 / acc, calls: renderer.info.render.calls, triangles: renderer.info.render.triangles }; acc = 0; } } requestAnimationFrame(loop); }
-window.viewer = { THREE, scene, camera, renderer, U, put, draw, step, keys, body, shots, callTrain, cfg, bloom, octree, view(n) { const v = shots[n]; camera.position.set(...v.pos); camera.rotation.set(v.pitch, v.yaw, 0); if (v.fov) { camera.fov = v.fov; camera.updateProjectionMatrix(); } } };
+function loop() { const dt = Math.min(clock.getDelta(), 1 / 30); if (!document.hidden && !window.hold) { for (let i = 0; i < 3; i++) step(dt / 3); runTrain(dt); moveLid(dt); draw(); acc += dt; if (++frames % 60 === 0) { window.stats = { fps: 60 / acc, calls: renderer.info.render.calls, triangles: renderer.info.render.triangles }; acc = 0; } } requestAnimationFrame(loop); }
+window.viewer = { THREE, scene, camera, renderer, U, put, draw, step, keys, body, shots, callTrain, cfg, bloom, octree, lid(a) { lidAngle = a; for (const o of lids) { o.rotation.x = -a; o.updateMatrixWorld(true); } }, view(n) { const v = shots[n]; camera.position.set(...v.pos); camera.rotation.set(v.pitch, v.yaw, 0); if (v.fov) { camera.fov = v.fov; camera.updateProjectionMatrix(); } } };
 if (query.get('view') && shots[query.get('view')]) { window.hold = true; document.body.classList.add('walking'); viewer.view(query.get('view')); draw(); draw(); }
 $('load').remove(); $('enter').hidden = false; document.body.dataset.ready = '1'; loop();

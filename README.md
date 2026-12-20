@@ -4,13 +4,15 @@ Game-ready 3D maps of places that should not be there. Every map is a set of pla
 
 [한국어 설명](README.ko.md)
 
-![MOTTOM station in the browser viewer](maps/mottom-station/preview/platform.jpg)
+| ![MOTTOM station in the browser viewer](maps/mottom-station/preview/platform.jpg) | ![The Grand Atrium in the browser viewer](maps/atrium/preview/overlook.jpg) |
+| --- | --- |
 
 ## Maps
 
 | Map | What it is | Size |
 | --- | --- | --- |
 | [MOTTOM station](maps/mottom-station/) | An empty metro station. The platform across the tracks is an exact mirror of yours. | 56 m hall, two platforms, tunnels 75 m each way |
+| [The Grand Atrium](maps/atrium/) | A hotel lobby with two galleries. The model in the middle of the floor is the same building, and it has a model in it. | 24 x 33 m, 11.7 m high |
 
 ## Look around in a browser
 
@@ -22,9 +24,9 @@ cd backrooms-maps
 python -m http.server 8000
 ```
 
-Then open `http://localhost:8000/viewer/`. To load another map add `?map=<folder name>`.
+Then open `http://localhost:8000/viewer/`. To load another map add `?map=<folder name>`, for example `http://localhost:8000/viewer/?map=atrium`.
 
-Walk with W A S D, run with Shift, jump with Space. T calls a train, R returns to the start, M turns the sound off.
+Walk with W A S D, run with Shift, jump with Space. In the station T calls a train, in the atrium L lifts the lid. R returns to the start, M turns the sound off.
 
 The viewer loads three.js 0.180 from jsDelivr, so the first visit needs a connection.
 
@@ -32,10 +34,10 @@ The viewer loads three.js 0.180 from jsDelivr, so the first visit needs a connec
 
 ```
 maps/<name>/
-  station.glb             the whole map
-  station_collision.glb   simple collision shapes
+  station.glb or atrium.glb    the whole map (scene.json has the file names)
+  *_collision.glb         simple collision shapes
   lightmap.png / .exr     baked light for the large surfaces (second UV set)
-  scene.json              dimensions, spawn point, lamps, train path, view points
+  scene.json              dimensions, spawn point, lamps, view points, moving parts
   props/                  single objects with their own origin
   textures/               the tiling PBR materials on their own
   source/                 the Blender Python scripts that build the map
@@ -50,4 +52,4 @@ viewer/                   the walkable viewer
 
 ## Credits and licence
 
-Third-party material and its licences are listed per map, for example in [MOTTOM station credits](maps/mottom-station/CREDITS.md). A licence for the maps and code in this repository has not been chosen yet.
+Third-party material and its licences are listed per map, in [MOTTOM station credits](maps/mottom-station/CREDITS.md) and [Grand Atrium credits](maps/atrium/CREDITS.md). A licence for the maps and code in this repository has not been chosen yet.

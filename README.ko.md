@@ -9,6 +9,7 @@
 | 맵 | 내용 | 크기 |
 | --- | --- | --- |
 | [MOTTOM 역](maps/mottom-station/) | 아무도 없는 지하철역. 선로 건너편 승강장이 이쪽과 완전히 거울처럼 똑같습니다. | 길이 56 m, 승강장 2개, 양쪽 터널 75 m씩 |
+| [그랜드 아트리움](maps/atrium/) | 갤러리 두 층이 둘러싼 호텔 로비. 바닥 한가운데 놓인 건축 모형이 바로 이 건물이고, 그 안에도 모형이 있습니다. | 24 x 33 m, 높이 11.7 m |
 
 ## 브라우저에서 걸어 보기
 
@@ -20,16 +21,16 @@ cd backrooms-maps
 python -m http.server 8000
 ```
 
-`http://localhost:8000/viewer/`를 엽니다. 다른 맵은 주소 끝에 `?map=<폴더 이름>`을 붙입니다.
+`http://localhost:8000/viewer/`를 엽니다. 다른 맵은 주소 끝에 `?map=<폴더 이름>`을 붙입니다. 예: `http://localhost:8000/viewer/?map=atrium`
 
-W A S D로 걷고 Shift로 달리고 Space로 뜁니다. T는 열차 호출, R은 처음 위치, M은 소리 끄기입니다.
+W A S D로 걷고 Shift로 달리고 Space로 뜁니다. 역에서는 T로 열차를 부르고, 아트리움에서는 L로 모형 뚜껑을 엽니다. R은 처음 위치, M은 소리 끄기입니다.
 
 ## 폴더 구조
 
-- `maps/<이름>/station.glb`: 맵 전체
-- `maps/<이름>/station_collision.glb`: 단순한 충돌 모형
+- `maps/<이름>/station.glb` 또는 `atrium.glb`: 맵 전체(파일 이름은 `scene.json`에 있음)
+- `maps/<이름>/*_collision.glb`: 단순한 충돌 모형
 - `maps/<이름>/lightmap.png`, `.exr`: 벽과 바닥에 쓰는 구운 조명(두 번째 UV)
-- `maps/<이름>/scene.json`: 치수, 시작 위치, 조명 위치, 열차 경로
+- `maps/<이름>/scene.json`: 치수, 시작 위치, 조명 위치, 움직이는 부분
 - `maps/<이름>/props/`: 낱개 소품
 - `maps/<이름>/textures/`: 반복해서 쓸 수 있는 PBR 재질
 - `maps/<이름>/source/`: 맵을 만드는 Blender Python 스크립트

@@ -1,0 +1,1521 @@
+{
+ "title": "The Grand Atrium",
+ "files": {
+  "map": "atrium.glb",
+  "collision": "atrium_collision.glb",
+  "lightmap": "lightmap.png",
+  "lightmap_groups": {
+   "sky": "lightmaps/sky.exr",
+   "galleries": "lightmaps/galleries.exr",
+   "lobby": "lightmaps/lobby.exr",
+   "globes": "lightmaps/globes.exr"
+  }
+ },
+ "units": "metres",
+ "up": "Y (glTF)",
+ "note": "Blender x, y, z -> glTF x, z, -y. Origin: middle of the lobby floor, where the model stands.",
+ "size": {
+  "void": [
+   18.0,
+   27.0
+  ],
+  "outer": [
+   24.0,
+   33.0
+  ],
+  "gallery_depth": 3.0,
+  "gallery_floors": [
+   3.9,
+   7.5
+  ],
+  "ceiling": 11.1,
+  "skylight": 11.7,
+  "corner_radius": 1.2,
+  "parapet": 0.92
+ },
+ "corridor": {
+  "x": [
+   -20.0,
+   -12.0
+  ],
+  "z": 4.5,
+  "width": 1.9,
+  "height": 2.45,
+  "floor": 3.9
+ },
+ "stair": {
+  "top": [
+   -9.0,
+   3.9,
+   11.1
+  ],
+  "bottom": [
+   -1.5,
+   0.0,
+   11.1
+  ],
+  "width": 1.6,
+  "steps": 23
+ },
+ "lounge": {
+  "centre": [
+   0.0,
+   -0.54,
+   -8.2
+  ],
+  "half_size": [
+   4.5,
+   3.2
+  ],
+  "entrance_width": 2.2
+ },
+ "model": {
+  "scale": 0.04166667,
+  "origin": [
+   0.0,
+   0.6,
+   0.0
+  ],
+  "node": "model_interior",
+  "plinth_top": 0.545
+ },
+ "nested": {
+  "scale": 24.0,
+  "fixed_point": [
+   0.0,
+   0.6261,
+   0.0
+  ]
+ },
+ "lid": {
+  "nodes": [
+   "lid",
+   "interior_lid"
+  ],
+  "hinge": [
+   0.0,
+   11.7,
+   -13.09
+  ],
+  "axis": "-X",
+  "max": 0.4538,
+  "speed": 0.09
+ },
+ "lamps": [
+  {
+   "kind": "downlight",
+   "pos": [
+    -10.75,
+    7.05,
+    -13.5
+   ],
+   "group": "galleries",
+   "level": 1.0
+  },
+  {
+   "kind": "downlight",
+   "pos": [
+    -10.75,
+    7.05,
+    -9.0
+   ],
+   "group": "galleries",
+   "level": 1.0
+  },
+  {
+   "kind": "downlight",
+   "pos": [
+    -10.75,
+    7.05,
+    -4.5
+   ],
+   "group": "galleries",
+   "level": 1.0
+  },
+  {
+   "kind": "downlight",
+   "pos": [
+    -10.75,
+    7.05,
+    0.0
+   ],
+   "group": "galleries",
+   "level": 0.0
+  },
+  {
+   "kind": "downlight",
+   "pos": [
+    -10.75,
+    7.05,
+    4.5
+   ],
+   "group": "galleries",
+   "level": 1.0
+  },
+  {
+   "kind": "downlight",
+   "pos": [
+    -10.75,
+    7.05,
+    9.0
+   ],
+   "group": "galleries",
+   "level": 1.0
+  },
+  {
+   "kind": "downlight",
+   "pos": [
+    -10.75,
+    7.05,
+    13.5
+   ],
+   "group": "galleries",
+   "level": 1.0
+  },
+  {
+   "kind": "downlight",
+   "pos": [
+    -9.0,
+    7.05,
+    15.25
+   ],
+   "group": "galleries",
+   "level": 1.0
+  },
+  {
+   "kind": "downlight",
+   "pos": [
+    -4.5,
+    7.05,
+    15.25
+   ],
+   "group": "galleries",
+   "level": 0.0
+  },
+  {
+   "kind": "downlight",
+   "pos": [
+    0.0,
+    7.05,
+    15.25
+   ],
+   "group": "galleries",
+   "level": 1.0
+  },
+  {
+   "kind": "downlight",
+   "pos": [
+    4.5,
+    7.05,
+    15.25
+   ],
+   "group": "galleries",
+   "level": 1.0
+  },
+  {
+   "kind": "downlight",
+   "pos": [
+    9.0,
+    7.05,
+    15.25
+   ],
+   "group": "galleries",
+   "level": 1.0
+  },
+  {
+   "kind": "downlight",
+   "pos": [
+    10.75,
+    7.05,
+    13.5
+   ],
+   "group": "galleries",
+   "level": 1.0
+  },
+  {
+   "kind": "downlight",
+   "pos": [
+    10.75,
+    7.05,
+    9.0
+   ],
+   "group": "galleries",
+   "level": 1.0
+  },
+  {
+   "kind": "downlight",
+   "pos": [
+    10.75,
+    7.05,
+    4.5
+   ],
+   "group": "galleries",
+   "level": 1.0
+  },
+  {
+   "kind": "downlight",
+   "pos": [
+    10.75,
+    7.05,
+    0.0
+   ],
+   "group": "galleries",
+   "level": 1.0
+  },
+  {
+   "kind": "downlight",
+   "pos": [
+    10.75,
+    7.05,
+    -4.5
+   ],
+   "group": "galleries",
+   "level": 1.0
+  },
+  {
+   "kind": "downlight",
+   "pos": [
+    10.75,
+    7.05,
+    -9.0
+   ],
+   "group": "galleries",
+   "level": 1.0
+  },
+  {
+   "kind": "downlight",
+   "pos": [
+    10.75,
+    7.05,
+    -13.5
+   ],
+   "group": "galleries",
+   "level": 1.0
+  },
+  {
+   "kind": "downlight",
+   "pos": [
+    9.0,
+    7.05,
+    -15.25
+   ],
+   "group": "galleries",
+   "level": 1.0
+  },
+  {
+   "kind": "downlight",
+   "pos": [
+    4.5,
+    7.05,
+    -15.25
+   ],
+   "group": "galleries",
+   "level": 1.0
+  },
+  {
+   "kind": "downlight",
+   "pos": [
+    0.0,
+    7.05,
+    -15.25
+   ],
+   "group": "galleries",
+   "level": 1.0
+  },
+  {
+   "kind": "downlight",
+   "pos": [
+    -4.5,
+    7.05,
+    -15.25
+   ],
+   "group": "galleries",
+   "level": 1.0
+  },
+  {
+   "kind": "downlight",
+   "pos": [
+    -9.0,
+    7.05,
+    -15.25
+   ],
+   "group": "galleries",
+   "level": 1.0
+  },
+  {
+   "kind": "downlight",
+   "pos": [
+    -10.75,
+    11.1,
+    -13.5
+   ],
+   "group": "galleries",
+   "level": 1.0
+  },
+  {
+   "kind": "downlight",
+   "pos": [
+    -10.75,
+    11.1,
+    -9.0
+   ],
+   "group": "galleries",
+   "level": 0.0
+  },
+  {
+   "kind": "downlight",
+   "pos": [
+    -10.75,
+    11.1,
+    -4.5
+   ],
+   "group": "galleries",
+   "level": 1.0
+  },
+  {
+   "kind": "downlight",
+   "pos": [
+    -10.75,
+    11.1,
+    0.0
+   ],
+   "group": "galleries",
+   "level": 1.0
+  },
+  {
+   "kind": "downlight",
+   "pos": [
+    -10.75,
+    11.1,
+    4.5
+   ],
+   "group": "galleries",
+   "level": 1.0
+  },
+  {
+   "kind": "downlight",
+   "pos": [
+    -10.75,
+    11.1,
+    9.0
+   ],
+   "group": "galleries",
+   "level": 1.0
+  },
+  {
+   "kind": "downlight",
+   "pos": [
+    -10.75,
+    11.1,
+    13.5
+   ],
+   "group": "galleries",
+   "level": 0.0
+  },
+  {
+   "kind": "downlight",
+   "pos": [
+    -9.0,
+    11.1,
+    15.25
+   ],
+   "group": "galleries",
+   "level": 1.0
+  },
+  {
+   "kind": "downlight",
+   "pos": [
+    -4.5,
+    11.1,
+    15.25
+   ],
+   "group": "galleries",
+   "level": 1.0
+  },
+  {
+   "kind": "downlight",
+   "pos": [
+    0.0,
+    11.1,
+    15.25
+   ],
+   "group": "galleries",
+   "level": 1.0
+  },
+  {
+   "kind": "downlight",
+   "pos": [
+    4.5,
+    11.1,
+    15.25
+   ],
+   "group": "galleries",
+   "level": 0.0
+  },
+  {
+   "kind": "downlight",
+   "pos": [
+    9.0,
+    11.1,
+    15.25
+   ],
+   "group": "galleries",
+   "level": 1.0
+  },
+  {
+   "kind": "downlight",
+   "pos": [
+    10.75,
+    11.1,
+    13.5
+   ],
+   "group": "galleries",
+   "level": 1.0
+  },
+  {
+   "kind": "downlight",
+   "pos": [
+    10.75,
+    11.1,
+    9.0
+   ],
+   "group": "galleries",
+   "level": 1.0
+  },
+  {
+   "kind": "downlight",
+   "pos": [
+    10.75,
+    11.1,
+    4.5
+   ],
+   "group": "galleries",
+   "level": 1.0
+  },
+  {
+   "kind": "downlight",
+   "pos": [
+    10.75,
+    11.1,
+    0.0
+   ],
+   "group": "galleries",
+   "level": 0.0
+  },
+  {
+   "kind": "downlight",
+   "pos": [
+    10.75,
+    11.1,
+    -4.5
+   ],
+   "group": "galleries",
+   "level": 1.0
+  },
+  {
+   "kind": "downlight",
+   "pos": [
+    10.75,
+    11.1,
+    -9.0
+   ],
+   "group": "galleries",
+   "level": 1.0
+  },
+  {
+   "kind": "downlight",
+   "pos": [
+    10.75,
+    11.1,
+    -13.5
+   ],
+   "group": "galleries",
+   "level": 1.0
+  },
+  {
+   "kind": "downlight",
+   "pos": [
+    9.0,
+    11.1,
+    -15.25
+   ],
+   "group": "galleries",
+   "level": 1.0
+  },
+  {
+   "kind": "downlight",
+   "pos": [
+    4.5,
+    11.1,
+    -15.25
+   ],
+   "group": "galleries",
+   "level": 1.0
+  },
+  {
+   "kind": "downlight",
+   "pos": [
+    0.0,
+    11.1,
+    -15.25
+   ],
+   "group": "galleries",
+   "level": 1.0
+  },
+  {
+   "kind": "downlight",
+   "pos": [
+    -4.5,
+    11.1,
+    -15.25
+   ],
+   "group": "galleries",
+   "level": 1.0
+  },
+  {
+   "kind": "downlight",
+   "pos": [
+    -9.0,
+    11.1,
+    -15.25
+   ],
+   "group": "galleries",
+   "level": 1.0
+  },
+  {
+   "kind": "downlight",
+   "pos": [
+    -10.75,
+    3.45,
+    -13.5
+   ],
+   "group": "lobby",
+   "level": 1.0
+  },
+  {
+   "kind": "downlight",
+   "pos": [
+    -10.75,
+    3.45,
+    -9.0
+   ],
+   "group": "lobby",
+   "level": 1.0
+  },
+  {
+   "kind": "downlight",
+   "pos": [
+    -10.75,
+    3.45,
+    -4.5
+   ],
+   "group": "lobby",
+   "level": 0.0
+  },
+  {
+   "kind": "downlight",
+   "pos": [
+    -10.75,
+    3.45,
+    0.0
+   ],
+   "group": "lobby",
+   "level": 1.0
+  },
+  {
+   "kind": "downlight",
+   "pos": [
+    -10.75,
+    3.45,
+    4.5
+   ],
+   "group": "lobby",
+   "level": 1.0
+  },
+  {
+   "kind": "downlight",
+   "pos": [
+    -10.75,
+    3.45,
+    9.0
+   ],
+   "group": "lobby",
+   "level": 1.0
+  },
+  {
+   "kind": "downlight",
+   "pos": [
+    -10.75,
+    3.45,
+    13.5
+   ],
+   "group": "lobby",
+   "level": 1.0
+  },
+  {
+   "kind": "downlight",
+   "pos": [
+    -9.0,
+    3.45,
+    15.25
+   ],
+   "group": "lobby",
+   "level": 1.0
+  },
+  {
+   "kind": "downlight",
+   "pos": [
+    -4.5,
+    3.45,
+    15.25
+   ],
+   "group": "lobby",
+   "level": 1.0
+  },
+  {
+   "kind": "downlight",
+   "pos": [
+    0.0,
+    3.45,
+    15.25
+   ],
+   "group": "lobby",
+   "level": 1.0
+  },
+  {
+   "kind": "downlight",
+   "pos": [
+    4.5,
+    3.45,
+    15.25
+   ],
+   "group": "lobby",
+   "level": 1.0
+  },
+  {
+   "kind": "downlight",
+   "pos": [
+    9.0,
+    3.45,
+    15.25
+   ],
+   "group": "lobby",
+   "level": 1.0
+  },
+  {
+   "kind": "downlight",
+   "pos": [
+    10.75,
+    3.45,
+    13.5
+   ],
+   "group": "lobby",
+   "level": 1.0
+  },
+  {
+   "kind": "downlight",
+   "pos": [
+    10.75,
+    3.45,
+    9.0
+   ],
+   "group": "lobby",
+   "level": 1.0
+  },
+  {
+   "kind": "downlight",
+   "pos": [
+    10.75,
+    3.45,
+    4.5
+   ],
+   "group": "lobby",
+   "level": 1.0
+  },
+  {
+   "kind": "downlight",
+   "pos": [
+    10.75,
+    3.45,
+    0.0
+   ],
+   "group": "lobby",
+   "level": 1.0
+  },
+  {
+   "kind": "downlight",
+   "pos": [
+    10.75,
+    3.45,
+    -4.5
+   ],
+   "group": "lobby",
+   "level": 1.0
+  },
+  {
+   "kind": "downlight",
+   "pos": [
+    10.75,
+    3.45,
+    -9.0
+   ],
+   "group": "lobby",
+   "level": 0.0
+  },
+  {
+   "kind": "downlight",
+   "pos": [
+    10.75,
+    3.45,
+    -13.5
+   ],
+   "group": "lobby",
+   "level": 1.0
+  },
+  {
+   "kind": "downlight",
+   "pos": [
+    9.0,
+    3.45,
+    -15.25
+   ],
+   "group": "lobby",
+   "level": 1.0
+  },
+  {
+   "kind": "downlight",
+   "pos": [
+    4.5,
+    3.45,
+    -15.25
+   ],
+   "group": "lobby",
+   "level": 1.0
+  },
+  {
+   "kind": "downlight",
+   "pos": [
+    0.0,
+    3.45,
+    -15.25
+   ],
+   "group": "lobby",
+   "level": 1.0
+  },
+  {
+   "kind": "downlight",
+   "pos": [
+    -4.5,
+    3.45,
+    -15.25
+   ],
+   "group": "lobby",
+   "level": 1.0
+  },
+  {
+   "kind": "downlight",
+   "pos": [
+    -9.0,
+    3.45,
+    -15.25
+   ],
+   "group": "lobby",
+   "level": 1.0
+  },
+  {
+   "kind": "panel",
+   "pos": [
+    -13.2,
+    6.35,
+    4.5
+   ],
+   "group": "galleries",
+   "level": 1.0
+  },
+  {
+   "kind": "panel",
+   "pos": [
+    -17.2,
+    6.35,
+    4.5
+   ],
+   "group": "galleries",
+   "level": 0.35
+  },
+  {
+   "kind": "pendant",
+   "pos": [
+    0.3055,
+    5.2886,
+    -8.67
+   ],
+   "group": "globes",
+   "level": 1.0
+  },
+  {
+   "kind": "pendant",
+   "pos": [
+    -0.4214,
+    7.3035,
+    -9.0057
+   ],
+   "group": "globes",
+   "level": 1.0
+  },
+  {
+   "kind": "pendant",
+   "pos": [
+    0.0654,
+    6.0976,
+    -8.0218
+   ],
+   "group": "globes",
+   "level": 1.0
+  },
+  {
+   "kind": "pendant",
+   "pos": [
+    0.5419,
+    8.0198,
+    -9.2846
+   ],
+   "group": "globes",
+   "level": 1.0
+  },
+  {
+   "kind": "pendant",
+   "pos": [
+    -0.9977,
+    6.8263,
+    -8.5166
+   ],
+   "group": "globes",
+   "level": 1.0
+  },
+  {
+   "kind": "pendant",
+   "pos": [
+    0.947,
+    5.4813,
+    -8.1461
+   ],
+   "group": "globes",
+   "level": 1.0
+  },
+  {
+   "kind": "pendant",
+   "pos": [
+    -0.3172,
+    7.6676,
+    -9.6961
+   ],
+   "group": "globes",
+   "level": 1.0
+  },
+  {
+   "kind": "pendant",
+   "pos": [
+    -0.6056,
+    6.2433,
+    -7.6561
+   ],
+   "group": "globes",
+   "level": 0.0
+  },
+  {
+   "kind": "pendant",
+   "pos": [
+    1.3149,
+    8.4839,
+    -9.0875
+   ],
+   "group": "globes",
+   "level": 1.0
+  },
+  {
+   "kind": "pendant",
+   "pos": [
+    -1.3688,
+    7.1196,
+    -9.1614
+   ],
+   "group": "globes",
+   "level": 1.0
+  },
+  {
+   "kind": "pendant",
+   "pos": [
+    0.6601,
+    5.8924,
+    -7.4432
+   ],
+   "group": "globes",
+   "level": 1.0
+  },
+  {
+   "kind": "pendant",
+   "pos": [
+    0.4881,
+    7.9086,
+    -10.0231
+   ],
+   "group": "globes",
+   "level": 1.0
+  },
+  {
+   "kind": "pendant",
+   "pos": [
+    -1.4716,
+    6.6005,
+    -7.9285
+   ],
+   "group": "globes",
+   "level": 1.0
+  },
+  {
+   "kind": "wall lamp",
+   "pos": [
+    -11.915,
+    5.68,
+    11.25
+   ],
+   "group": "galleries",
+   "level": 1.0
+  },
+  {
+   "kind": "wall lamp",
+   "pos": [
+    -11.915,
+    5.68,
+    6.75
+   ],
+   "group": "galleries",
+   "level": 0.0
+  },
+  {
+   "kind": "wall lamp",
+   "pos": [
+    -11.915,
+    5.68,
+    2.25
+   ],
+   "group": "galleries",
+   "level": 0.0
+  },
+  {
+   "kind": "wall lamp",
+   "pos": [
+    -11.915,
+    5.68,
+    -2.25
+   ],
+   "group": "galleries",
+   "level": 1.0
+  },
+  {
+   "kind": "wall lamp",
+   "pos": [
+    -11.915,
+    5.68,
+    -6.75
+   ],
+   "group": "galleries",
+   "level": 1.0
+  },
+  {
+   "kind": "wall lamp",
+   "pos": [
+    -11.915,
+    5.68,
+    -11.25
+   ],
+   "group": "galleries",
+   "level": 0.0
+  },
+  {
+   "kind": "wall lamp",
+   "pos": [
+    -6.75,
+    5.68,
+    -16.415
+   ],
+   "group": "galleries",
+   "level": 1.0
+  },
+  {
+   "kind": "wall lamp",
+   "pos": [
+    -2.25,
+    5.68,
+    -16.415
+   ],
+   "group": "galleries",
+   "level": 0.0
+  },
+  {
+   "kind": "wall lamp",
+   "pos": [
+    2.25,
+    5.68,
+    -16.415
+   ],
+   "group": "galleries",
+   "level": 0.0
+  },
+  {
+   "kind": "wall lamp",
+   "pos": [
+    6.75,
+    5.68,
+    -16.415
+   ],
+   "group": "galleries",
+   "level": 1.0
+  },
+  {
+   "kind": "wall lamp",
+   "pos": [
+    11.915,
+    5.68,
+    -11.25
+   ],
+   "group": "galleries",
+   "level": 1.0
+  },
+  {
+   "kind": "wall lamp",
+   "pos": [
+    11.915,
+    5.68,
+    -6.75
+   ],
+   "group": "galleries",
+   "level": 0.0
+  },
+  {
+   "kind": "wall lamp",
+   "pos": [
+    11.915,
+    5.68,
+    -2.25
+   ],
+   "group": "galleries",
+   "level": 1.0
+  },
+  {
+   "kind": "wall lamp",
+   "pos": [
+    11.915,
+    5.68,
+    2.25
+   ],
+   "group": "galleries",
+   "level": 1.0
+  },
+  {
+   "kind": "wall lamp",
+   "pos": [
+    11.915,
+    5.68,
+    6.75
+   ],
+   "group": "galleries",
+   "level": 1.0
+  },
+  {
+   "kind": "wall lamp",
+   "pos": [
+    11.915,
+    5.68,
+    11.25
+   ],
+   "group": "galleries",
+   "level": 1.0
+  },
+  {
+   "kind": "wall lamp",
+   "pos": [
+    6.75,
+    5.68,
+    16.415
+   ],
+   "group": "galleries",
+   "level": 1.0
+  },
+  {
+   "kind": "wall lamp",
+   "pos": [
+    2.25,
+    5.68,
+    16.415
+   ],
+   "group": "galleries",
+   "level": 1.0
+  },
+  {
+   "kind": "wall lamp",
+   "pos": [
+    -2.25,
+    5.68,
+    16.415
+   ],
+   "group": "galleries",
+   "level": 1.0
+  },
+  {
+   "kind": "wall lamp",
+   "pos": [
+    -6.75,
+    5.68,
+    16.415
+   ],
+   "group": "galleries",
+   "level": 1.0
+  },
+  {
+   "kind": "wall lamp",
+   "pos": [
+    -11.915,
+    9.28,
+    11.25
+   ],
+   "group": "galleries",
+   "level": 1.0
+  },
+  {
+   "kind": "wall lamp",
+   "pos": [
+    -11.915,
+    9.28,
+    6.75
+   ],
+   "group": "galleries",
+   "level": 1.0
+  },
+  {
+   "kind": "wall lamp",
+   "pos": [
+    -11.915,
+    9.28,
+    2.25
+   ],
+   "group": "galleries",
+   "level": 1.0
+  },
+  {
+   "kind": "wall lamp",
+   "pos": [
+    -11.915,
+    9.28,
+    -2.25
+   ],
+   "group": "galleries",
+   "level": 1.0
+  },
+  {
+   "kind": "wall lamp",
+   "pos": [
+    -11.915,
+    9.28,
+    -6.75
+   ],
+   "group": "galleries",
+   "level": 1.0
+  },
+  {
+   "kind": "wall lamp",
+   "pos": [
+    -11.915,
+    9.28,
+    -11.25
+   ],
+   "group": "galleries",
+   "level": 1.0
+  },
+  {
+   "kind": "wall lamp",
+   "pos": [
+    -6.75,
+    9.28,
+    -16.415
+   ],
+   "group": "galleries",
+   "level": 1.0
+  },
+  {
+   "kind": "wall lamp",
+   "pos": [
+    -2.25,
+    9.28,
+    -16.415
+   ],
+   "group": "galleries",
+   "level": 1.0
+  },
+  {
+   "kind": "wall lamp",
+   "pos": [
+    2.25,
+    9.28,
+    -16.415
+   ],
+   "group": "galleries",
+   "level": 1.0
+  },
+  {
+   "kind": "wall lamp",
+   "pos": [
+    6.75,
+    9.28,
+    -16.415
+   ],
+   "group": "galleries",
+   "level": 1.0
+  },
+  {
+   "kind": "wall lamp",
+   "pos": [
+    11.915,
+    9.28,
+    -11.25
+   ],
+   "group": "galleries",
+   "level": 1.0
+  },
+  {
+   "kind": "wall lamp",
+   "pos": [
+    11.915,
+    9.28,
+    -6.75
+   ],
+   "group": "galleries",
+   "level": 1.0
+  },
+  {
+   "kind": "wall lamp",
+   "pos": [
+    11.915,
+    9.28,
+    -2.25
+   ],
+   "group": "galleries",
+   "level": 1.0
+  },
+  {
+   "kind": "wall lamp",
+   "pos": [
+    11.915,
+    9.28,
+    2.25
+   ],
+   "group": "galleries",
+   "level": 1.0
+  },
+  {
+   "kind": "wall lamp",
+   "pos": [
+    11.915,
+    9.28,
+    6.75
+   ],
+   "group": "galleries",
+   "level": 1.0
+  },
+  {
+   "kind": "wall lamp",
+   "pos": [
+    11.915,
+    9.28,
+    11.25
+   ],
+   "group": "galleries",
+   "level": 1.0
+  },
+  {
+   "kind": "wall lamp",
+   "pos": [
+    6.75,
+    9.28,
+    16.415
+   ],
+   "group": "galleries",
+   "level": 0.0
+  },
+  {
+   "kind": "wall lamp",
+   "pos": [
+    2.25,
+    9.28,
+    16.415
+   ],
+   "group": "galleries",
+   "level": 0.0
+  },
+  {
+   "kind": "wall lamp",
+   "pos": [
+    -2.25,
+    9.28,
+    16.415
+   ],
+   "group": "galleries",
+   "level": 1.0
+  },
+  {
+   "kind": "wall lamp",
+   "pos": [
+    -6.75,
+    9.28,
+    16.415
+   ],
+   "group": "galleries",
+   "level": 1.0
+  }
+ ],
+ "lamp_materials": {
+  "galleries": [
+   "lamp_galleries",
+   "lamp_corridor",
+   "exitsign"
+  ],
+  "lobby": [
+   "lamp_lobby",
+   "indicator"
+  ],
+  "globes": [
+   "lamp_globes"
+  ]
+ },
+ "spawn": [
+  -18.6,
+  3.9,
+  4.5
+ ],
+ "look": -1.5708,
+ "lightmap_scale": 1.27107,
+ "exposure": 2.1,
+ "reference_light": 0.16,
+ "far": 900,
+ "mirror_objects": [
+  "lobby_floor"
+ ],
+ "probe": [
+  0.0,
+  1.7,
+  5.2
+ ],
+ "probe_box": {
+  "min": [
+   -12.0,
+   0,
+   -16.5
+  ],
+  "max": [
+   12.0,
+   11.1,
+   16.5
+  ]
+ },
+ "fog": {
+  "color": [
+   0.011,
+   0.0078,
+   0.005
+  ],
+  "density": 0.0032
+ },
+ "triangles": 272514,
+ "views": {
+  "corridor": {
+   "pos": [
+    -17.2,
+    5.5,
+    4.5
+   ],
+   "yaw": -1.5708,
+   "pitch": -0.01829,
+   "fov": 62
+  },
+  "overlook": {
+   "pos": [
+    -9.5,
+    5.52,
+    4.6
+   ],
+   "yaw": -0.95716,
+   "pitch": -0.33647,
+   "fov": 70
+  },
+  "gallery": {
+   "pos": [
+    -10.8,
+    5.5,
+    3.0
+   ],
+   "yaw": -3.11937,
+   "pitch": -0.0444,
+   "fov": 62
+  },
+  "stair": {
+   "pos": [
+    -9.3,
+    5.52,
+    11.1
+   ],
+   "yaw": -1.51063,
+   "pitch": -0.48858,
+   "fov": 68
+  },
+  "lobby": {
+   "pos": [
+    -0.6,
+    1.6,
+    10.4
+   ],
+   "yaw": -0.07677,
+   "pitch": 0.05746,
+   "fov": 66
+  },
+  "model": {
+   "pos": [
+    0.35,
+    1.62,
+    1.45
+   ],
+   "yaw": 0.24498,
+   "pitch": -0.48474,
+   "fov": 52
+  },
+  "lounge": {
+   "pos": [
+    -2.8,
+    1.6,
+    -3.2
+   ],
+   "yaw": -0.53022,
+   "pitch": -0.19101,
+   "fov": 66
+  },
+  "desk": {
+   "pos": [
+    3.5,
+    1.6,
+    5.5
+   ],
+   "yaw": -1.09128,
+   "pitch": -0.01183,
+   "fov": 58
+  },
+  "skylight": {
+   "pos": [
+    0.0,
+    1.6,
+    -12.4
+   ],
+   "yaw": -3.14159,
+   "pitch": 0.43212,
+   "fov": 70
+  }
+ }
+}
