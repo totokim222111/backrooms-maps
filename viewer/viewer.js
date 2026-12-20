@@ -77,7 +77,7 @@ function patch(m, { lit = false, water = false, bend = null } = {}) {
       .replace('#include <envmap_physical_pars_fragment>', THREE.ShaderChunk.envmap_physical_pars_fragment.replace(
         'reflectVec = inverseTransformDirection( reflectVec, viewMatrix );',
         `reflectVec = inverseTransformDirection( reflectVec, viewMatrix );
-         if (boxOn > .5) { vec3 r = reflectVec + vec3(1e-5) * sign(reflectVec + 1e-6), t = (mix(boxLo, boxHi, step(0., r)) - clamp(vWorld, boxLo, boxHi)) / r; reflectVec = normalize(clamp(vWorld, boxLo, boxHi) + r * min(min(t.x, t.y), t.z) - probe); }
+         if (boxOn > .5) { vec3 r = reflectVec + vec3(1e-5) * sign(reflectVec + 1e-6), t = (mix(boxLo, boxHi, step(0., r)) - clamp(vWorld, boxLo, boxHi)) / r; reflectVec = normalize(mix(normalize(clamp(vWorld, boxLo, boxHi) + r * min(min(t.x, t.y), t.z) - probe), normalize(r), min(length(max(max(boxLo - vWorld, vWorld - boxHi), 0.)) / 1.5, 1.))); }
          else { vec3 p = vWorld, r = reflectVec; float sx = p.x < 0. ? -1. : 1.; p.x *= sx; r.x *= sx;
            vec3 lo = vec3(-hall.x, hall.w, -60.), hi = vec3(hall.x, hall.y, 60.); p.z = mod(p.z - probe.z + .5 * lampRow.z, lampRow.z) - .5 * lampRow.z;
            vec3 t = (mix(lo, hi, step(0., r)) - p) / (r + vec3(1e-5) * sign(r + 1e-6)); float k = min(min(max(t.x, 0.), max(t.y, 0.)), max(t.z, 0.)); vec3 q = p + r * k - vec3(probe.x, probe.y, 0.); reflectVec = normalize(q); }`))
@@ -143,8 +143,10 @@ scene.add(station.scene); station.scene.updateMatrixWorld(true); if (spaces) awa
 const lids = []; if (cfg.lid) station.scene.traverse(o => { if (cfg.lid.nodes.includes(o.name)) lids.push(o); });
 if (cfg.nested) { const q = station.scene.clone(true), k = cfg.nested.scale, f = cfg.nested.fixed_point; q.scale.setScalar(k); q.position.set(...f.map(v => v * (1 - k))); q.traverse(o => { if (cfg.lid?.nodes.includes(o.name)) lids.push(o); }); scene.add(q); q.updateMatrixWorld(true); }
 let lidOpen = false, lidAngle = 0; const moveLid = dt => { if (!lids.length) return; const to = lidOpen ? cfg.lid.max : 0; if (Math.abs(to - lidAngle) < 1e-4) return; lidAngle += Math.sign(to - lidAngle) * Math.min(Math.abs(to - lidAngle), dt * cfg.lid.speed); for (const o of lids) { o.rotation.x = -lidAngle; o.updateMatrixWorld(true); } };
-for (const [id, on] of [['train', cfg.train], ['lid', cfg.lid], ['spaces', cfg.spaces]]) document.querySelectorAll(`.${id}`).forEach(e => { e.hidden = !on; });
-const octree = new Octree(); solid.scene.updateMatrixWorld(true); const moving = []; solid.scene.traverse(o => { if ((cfg.spaces?.drum.collision || []).some(n => o.name.startsWith(n))) moving.push(o); }); moving.forEach(o => o.removeFromParent()); octree.fromGraphNode(solid.scene);   // the drum turns, spaces.js handles it
+for (const [id, on] of [['train', cfg.train], ['lid', cfg.lid], ['spaces', cfg.spaces], ['movers', cfg.movers]]) document.querySelectorAll(`.${id}`).forEach(e => { e.hidden = !on; });
+const EYE = 1.6, RAD = 0.24; const body = new Capsule(new THREE.Vector3(), new THREE.Vector3(), RAD);
+solid.scene.updateMatrixWorld(true); const parts = cfg.movers || cfg.loop || cfg.follow || cfg.zones || cfg.flipbook ? (await import('./parts.js')).create({ THREE, Octree, cfg, base, map: station.scene, solid: solid.scene, camera, body }) : null;   // doors, repeating places
+const octree = new Octree(); const moving = []; solid.scene.traverse(o => { if ((cfg.spaces?.drum.collision || []).some(n => o.name.startsWith(n))) moving.push(o); }); moving.forEach(o => o.removeFromParent()); octree.fromGraphNode(solid.scene);   // the drum turns, spaces.js handles it
 
 // ------------------------------------------------------------------ reflections
 const cubeRT = new THREE.WebGLCubeRenderTarget(512, { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter });
@@ -175,17 +177,19 @@ function size() {
 addEventListener('resize', size); size();
 
 // ------------------------------------------------------------------ walking
-const EYE = 1.6, RAD = 0.24; const body = new Capsule(new THREE.Vector3(), new THREE.Vector3(), RAD); const vel = new THREE.Vector3(); let ground = false, bob = 0; const keys = new Set(), spawn = cfg.spawn, look = cfg.look ?? 0;
+const vel = new THREE.Vector3(); let ground = false, bob = 0; const keys = new Set(), spawn = cfg.spawn, look = cfg.look ?? 0;
 function put(x, y, z, yaw, pitch = 0) { body.start.set(x, y + RAD + .01, z); body.end.set(x, y + EYE, z); vel.set(0, 0, 0); camera.position.copy(body.end); camera.rotation.set(pitch, yaw, 0); }
-put(...spawn, look);
+put(...spawn, look); parts?.enter();
 const lock = new PointerLockControls(camera, renderer.domElement); lock.pointerSpeed = 0.8;
 $('enter').addEventListener('click', () => { hum(); lock.lock(); }); lock.addEventListener('lock', () => document.body.classList.add('walking')); lock.addEventListener('unlock', () => document.body.classList.remove('walking'));
-addEventListener('keydown', e => { if (e.repeat) return; keys.add(e.code); if (e.code === 'KeyR') { spaces?.reset(); put(...spawn, look); } if (e.code === 'KeyT') callTrain(); if (e.code === 'KeyL') lidOpen = !lidOpen; spaces?.key(e.code, camera); if (e.code === 'KeyM' && audio) audio.state === 'running' ? audio.suspend() : audio.resume(); });
+addEventListener('keydown', e => { if (e.repeat) return; keys.add(e.code); if (e.code === 'KeyR') { spaces?.reset(); put(...spawn, look); } if (e.code === 'KeyT') callTrain(); if (e.code === 'KeyL') lidOpen = !lidOpen; spaces?.key(e.code, camera); parts?.key(e.code); if (e.code === 'KeyM' && audio) audio.state === 'running' ? audio.suspend() : audio.resume(); });
 addEventListener('keyup', e => keys.delete(e.code)); addEventListener('blur', () => keys.clear());
 function step(dt) {
+  if (parts?.busy) { vel.set(0, 0, 0); camera.position.copy(body.end); return; }
   const f = new THREE.Vector3(); camera.getWorldDirection(f); f.y = 0; f.normalize(); const r = new THREE.Vector3(-f.z, 0, f.x); const k = (a, b) => (keys.has(a) || keys.has(b) ? 1 : 0); const a = k('KeyW', 'ArrowUp') - k('KeyS', 'ArrowDown'), b = k('KeyD', 'ArrowRight') - k('KeyA', 'ArrowLeft'); const v = (keys.has('ShiftLeft') ? 3.6 : 1.7), want = f.multiplyScalar(a).addScaledVector(r, b); if (want.lengthSq() > 1) want.normalize(); want.multiplyScalar(v);
   const q = 1 - Math.exp(-dt * 10); vel.x += (want.x - vel.x) * q; vel.z += (want.z - vel.z) * q; vel.y = ground ? Math.max(vel.y, -.5) : vel.y - 9.8 * dt; if (ground && keys.has('Space')) { vel.y = 4.9; ground = false; }
-  body.translate(new THREE.Vector3().copy(vel).multiplyScalar(dt)); const hit = octree.capsuleIntersect(body); ground = false; if (hit) { ground = hit.normal.y > .5; if (!ground) vel.addScaledVector(hit.normal, -hit.normal.dot(vel)); else vel.y = -.4; body.translate(hit.normal.multiplyScalar(hit.depth)); }
+  body.translate(new THREE.Vector3().copy(vel).multiplyScalar(dt)); const hit = octree.capsuleIntersect(body); ground = false; if (hit) { ground = hit.normal.y > .5; if (!ground) vel.addScaledVector(hit.normal, -hit.normal.dot(vel)); else vel.y = -.4; if (ground && want.lengthSq() < 1e-4) body.translate(new THREE.Vector3(0, hit.depth / hit.normal.y, 0)); else body.translate(hit.normal.multiplyScalar(hit.depth)); }
+  if (parts) { parts.collide(vel); parts.wrap(); }
   if (body.end.y < -20) put(...spawn, look); if (spaces?.update(dt, body, vel, RAD) === 'start') { spaces.reset(); put(...spawn, look); } const sp = Math.hypot(vel.x, vel.z); bob += dt * sp * 4.4; camera.position.copy(body.end); camera.position.y += Math.sin(bob) * .010 * Math.min(sp, 2);
 }
 
@@ -214,7 +218,7 @@ function hum() {
 // ------------------------------------------------------------------ loop
 const clock = new THREE.Clock(); let frames = 0, acc = 0; const shots = cfg.views || {};
 function draw() { let back = null; if (spaces) { spaces.apply(); back = spaces.bendCamera(camera); renderer.toneMappingExposure = (cfg.exposure ?? 1) * spaces.fade(); } camera.updateMatrixWorld(); renderer.info.reset(); mirror(); composer.render(); if (back) { back(); camera.updateMatrixWorld(); } }
-function loop() { const dt = Math.min(clock.getDelta(), 1 / 30); if (!document.hidden && !window.hold) { for (let i = 0; i < 3; i++) step(dt / 3); runTrain(dt); moveLid(dt); spaces?.tick(dt); draw(); acc += dt; if (++frames % 60 === 0) { window.stats = { fps: 60 / acc, calls: renderer.info.render.calls, triangles: renderer.info.render.triangles }; acc = 0; } } requestAnimationFrame(loop); }
-window.viewer = { THREE, scene, camera, renderer, U, put, draw, step, keys, body, shots, callTrain, cfg, bloom, octree, spaces, lid(a) { lidAngle = a; for (const o of lids) { o.rotation.x = -a; o.updateMatrixWorld(true); } }, view(n) { const v = shots[n]; spaces?.set(v.state, camera); camera.position.set(...v.pos); camera.rotation.set(v.pitch, v.yaw, 0); if (v.fov) { camera.fov = v.fov; camera.updateProjectionMatrix(); } } };
+function loop() { const dt = Math.min(clock.getDelta(), 1 / 30); if (!document.hidden && !window.hold) { for (let i = 0; i < 3; i++) step(dt / 3); runTrain(dt); moveLid(dt); parts?.tick(dt); spaces?.tick(dt); draw(); acc += dt; if (++frames % 60 === 0) { window.stats = { fps: 60 / acc, calls: renderer.info.render.calls, triangles: renderer.info.render.triangles }; acc = 0; } } requestAnimationFrame(loop); }
+window.viewer = { THREE, scene, camera, renderer, U, put, draw, step, keys, body, shots, callTrain, cfg, bloom, octree, spaces, parts, lid(a) { lidAngle = a; for (const o of lids) { o.rotation.x = -a; o.updateMatrixWorld(true); } }, view(n) { const v = shots[n]; spaces?.set(v.state, camera); for (const m of v.open || []) parts?.open(m); camera.position.set(...v.pos); camera.rotation.set(v.pitch, v.yaw, 0); if (v.fov) { camera.fov = v.fov; camera.updateProjectionMatrix(); } } };
 if (query.get('view') && shots[query.get('view')]) { window.hold = true; document.body.classList.add('walking'); viewer.view(query.get('view')); draw(); draw(); }
 $('load').remove(); $('enter').hidden = false; document.body.dataset.ready = '1'; loop();

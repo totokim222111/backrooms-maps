@@ -1,0 +1,249 @@
+{
+ "title": "Red Curtains",
+ "files": {
+  "map": "red_curtains.glb",
+  "collision": "red_curtains_collision.glb",
+  "lightmap": "lightmap.png"
+ },
+ "units": "metres",
+ "up": "Y (glTF)",
+ "note": "Blender x, y, z -> glTF x, z, -y. Two corridors and two rooms, then the same again. Leaving at one end brings you in at the other.",
+ "size": {
+  "period": [
+   28.0,
+   3.6
+  ],
+  "corridor": [
+   1.9,
+   7.0
+  ],
+  "room": [
+   7.0,
+   7.4
+  ],
+  "height": 3.5
+ },
+ "loop": [
+  {
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "min": -0.5,
+   "max": 28.5,
+   "shift": [
+    28.0,
+    0.0,
+    -3.6
+   ]
+  }
+ ],
+ "spawn": [
+  1.2,
+  0.0,
+  0.0
+ ],
+ "look": -1.5708,
+ "exposure": 2.4,
+ "far": 90,
+ "mirror_objects": [
+  "floor_shell",
+  "floor_shell_c1",
+  "floor_shell_c2"
+ ],
+ "fog": {
+  "color": [
+   0.012,
+   0.002,
+   0.002
+  ],
+  "density": 0.004
+ },
+ "probe": [
+  10.5,
+  1.7,
+  -0.7
+ ],
+ "probe_box": {
+  "min": [
+   7,
+   0,
+   -4.4
+  ],
+  "max": [
+   14,
+   3.5,
+   3.0
+  ]
+ },
+ "views": {
+  "corridor": {
+   "pos": [
+    0.8,
+    1.58,
+    0.0
+   ],
+   "yaw": -1.5586,
+   "pitch": -0.02804,
+   "fov": 70
+  },
+  "room": {
+   "pos": [
+    7.4,
+    1.58,
+    0.1
+   ],
+   "yaw": -1.67046,
+   "pitch": -0.08537,
+   "fov": 72
+  },
+  "lamp": {
+   "pos": [
+    9.2,
+    1.58,
+    -2.6
+   ],
+   "yaw": -2.60788,
+   "pitch": -0.113,
+   "fov": 66
+  },
+  "second": {
+   "pos": [
+    21.4,
+    1.58,
+    -1.9
+   ],
+   "yaw": -1.87668,
+   "pitch": -0.14453,
+   "fov": 72
+  },
+  "curtain": {
+   "pos": [
+    3.2,
+    1.5,
+    -0.25
+   ],
+   "yaw": -2.27942,
+   "pitch": -0.05418,
+   "fov": 60
+  }
+ },
+ "lightmap_scale": 1.91757,
+ "reference_light": 0.3605,
+ "triangles": 147586,
+ "lamps": [
+  {
+   "type": "point",
+   "pos": [
+    12.2,
+    1.82,
+    1.9
+   ],
+   "power": 55.0,
+   "color": [
+    1.0,
+    0.78,
+    0.5
+   ]
+  },
+  {
+   "type": "area",
+   "pos": [
+    10.5,
+    3.45,
+    -0.7
+   ],
+   "power": 105.0,
+   "color": [
+    1.0,
+    0.86,
+    0.7
+   ]
+  },
+  {
+   "type": "area",
+   "pos": [
+    2.2,
+    3.45,
+    0.0
+   ],
+   "power": 30.0,
+   "color": [
+    1.0,
+    0.84,
+    0.66
+   ]
+  },
+  {
+   "type": "area",
+   "pos": [
+    5.4,
+    3.45,
+    0.0
+   ],
+   "power": 24.0,
+   "color": [
+    1.0,
+    0.84,
+    0.66
+   ]
+  },
+  {
+   "type": "point",
+   "pos": [
+    26.2,
+    1.82,
+    0.1
+   ],
+   "power": 55.0,
+   "color": [
+    1.0,
+    0.78,
+    0.5
+   ]
+  },
+  {
+   "type": "area",
+   "pos": [
+    24.5,
+    3.45,
+    -2.5
+   ],
+   "power": 105.0,
+   "color": [
+    1.0,
+    0.86,
+    0.7
+   ]
+  },
+  {
+   "type": "area",
+   "pos": [
+    16.2,
+    3.45,
+    -1.8
+   ],
+   "power": 30.0,
+   "color": [
+    1.0,
+    0.84,
+    0.66
+   ]
+  },
+  {
+   "type": "area",
+   "pos": [
+    19.4,
+    3.45,
+    -1.8
+   ],
+   "power": 24.0,
+   "color": [
+    1.0,
+    0.84,
+    0.66
+   ]
+  }
+ ]
+}

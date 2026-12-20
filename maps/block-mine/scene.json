@@ -1,0 +1,266 @@
+{
+ "title": "Block Mine",
+ "files": {
+  "map": "block_mine.glb",
+  "collision": "block_mine_collision.glb",
+  "lightmap": "lightmap.png"
+ },
+ "units": "metres",
+ "up": "Y (glTF)",
+ "note": "Blender x, y, z -> glTF x, z, -y. A dug tunnel of one metre blocks with a side room and a long shaft that runs into the dark.",
+ "size": {
+  "block": 1.0,
+  "tunnel": [
+   3,
+   3
+  ],
+  "length": [
+   32,
+   60
+  ]
+ },
+ "spawn": [
+  1.0,
+  0.0,
+  -1.5
+ ],
+ "look": -1.5708,
+ "exposure": 3.6,
+ "far": 90,
+ "fog": {
+  "color": [
+   0.004,
+   0.005,
+   0.008
+  ],
+  "density": 0.012
+ },
+ "probe": [
+  11.5,
+  1.7,
+  -1.6
+ ],
+ "probe_box": {
+  "min": [
+   -7,
+   0,
+   -3
+  ],
+  "max": [
+   22,
+   3,
+   0
+  ]
+ },
+ "views": {
+  "tunnel": {
+   "pos": [
+    1.0,
+    1.62,
+    -1.5
+   ],
+   "yaw": -1.5708,
+   "pitch": -0.03816,
+   "fov": 72
+  },
+  "side_room": {
+   "pos": [
+    10.6,
+    1.62,
+    -1.0
+   ],
+   "yaw": -0.33474,
+   "pitch": -0.1867,
+   "fov": 74
+  },
+  "turn": {
+   "pos": [
+    18.6,
+    1.62,
+    -0.8
+   ],
+   "yaw": -0.98693,
+   "pitch": -0.04764,
+   "fov": 74
+  },
+  "shaft": {
+   "pos": [
+    23.5,
+    1.62,
+    -4.2
+   ],
+   "yaw": -0.0,
+   "pitch": -0.02025,
+   "fov": 70
+  },
+  "end": {
+   "pos": [
+    23.2,
+    1.62,
+    -33.5
+   ],
+   "yaw": -0.02424,
+   "pitch": -0.02544,
+   "fov": 70
+  }
+ },
+ "lightmap_scale": 1.94444,
+ "reference_light": 0.0148,
+ "triangles": 5182,
+ "lamps": [
+  {
+   "type": "point",
+   "pos": [
+    2.6033,
+    2.7229,
+    -2.82
+   ],
+   "power": 62.0,
+   "color": [
+    1.0,
+    0.66,
+    0.36
+   ]
+  },
+  {
+   "type": "point",
+   "pos": [
+    7.6033,
+    2.7229,
+    -0.18
+   ],
+   "power": 62.0,
+   "color": [
+    1.0,
+    0.66,
+    0.36
+   ]
+  },
+  {
+   "type": "point",
+   "pos": [
+    12.6033,
+    2.7229,
+    -2.82
+   ],
+   "power": 62.0,
+   "color": [
+    1.0,
+    0.66,
+    0.36
+   ]
+  },
+  {
+   "type": "point",
+   "pos": [
+    17.6033,
+    2.7229,
+    -0.18
+   ],
+   "power": 62.0,
+   "color": [
+    1.0,
+    0.66,
+    0.36
+   ]
+  },
+  {
+   "type": "point",
+   "pos": [
+    24.82,
+    2.7229,
+    -4.6033
+   ],
+   "power": 62.0,
+   "color": [
+    1.0,
+    0.66,
+    0.36
+   ]
+  },
+  {
+   "type": "point",
+   "pos": [
+    22.18,
+    2.7229,
+    -9.6033
+   ],
+   "power": 62.0,
+   "color": [
+    1.0,
+    0.66,
+    0.36
+   ]
+  },
+  {
+   "type": "point",
+   "pos": [
+    24.82,
+    2.7229,
+    -14.6033
+   ],
+   "power": 62.0,
+   "color": [
+    1.0,
+    0.66,
+    0.36
+   ]
+  },
+  {
+   "type": "point",
+   "pos": [
+    22.18,
+    2.7229,
+    -19.6033
+   ],
+   "power": 62.0,
+   "color": [
+    1.0,
+    0.66,
+    0.36
+   ]
+  },
+  {
+   "type": "point",
+   "pos": [
+    24.82,
+    2.7229,
+    -24.6033
+   ],
+   "power": 62.0,
+   "color": [
+    1.0,
+    0.66,
+    0.36
+   ]
+  },
+  {
+   "type": "point",
+   "pos": [
+    22.18,
+    2.7229,
+    -29.6033
+   ],
+   "power": 62.0,
+   "color": [
+    1.0,
+    0.66,
+    0.36
+   ]
+  },
+  {
+   "type": "point",
+   "pos": [
+    24.82,
+    2.7229,
+    -34.6033
+   ],
+   "power": 62.0,
+   "color": [
+    1.0,
+    0.66,
+    0.36
+   ]
+  }
+ ]
+}

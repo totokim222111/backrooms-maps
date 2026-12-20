@@ -1,0 +1,615 @@
+{
+ "title": "Hotel Corridors",
+ "files": {
+  "map": "hotel_corridors.glb",
+  "collision": "hotel_corridors_collision.glb",
+  "lightmap": "lightmap.png"
+ },
+ "units": "metres",
+ "up": "Y (glTF)",
+ "note": "Blender x, y, z -> glTF x, z, -y. Four halls around a square, a short hall to a lift, and behind the lift doors another corridor that runs through the place where a hall already is. It is shown and solid only while it can be reached.",
+ "movers": {
+  "room_door": {
+   "kind": "turn",
+   "open": 1.75,
+   "seconds": 1.8,
+   "at": [
+    5.1,
+    1.1,
+    -9.2
+   ],
+   "pivot": [
+    5.1,
+    0.0,
+    -9.64
+   ]
+  },
+  "lift_door_left": {
+   "kind": "slide",
+   "open": [
+    -0.79,
+    0.0,
+    0.0
+   ],
+   "seconds": 3.0,
+   "at": [
+    14.0,
+    1.1,
+    -7.1
+   ],
+   "with": [
+    "lift_door_right"
+   ],
+   "pivot": [
+    14.0,
+    0.0,
+    -7.1
+   ]
+  },
+  "lift_door_right": {
+   "kind": "slide",
+   "open": [
+    0.79,
+    0.0,
+    0.0
+   ],
+   "seconds": 3.0,
+   "at": [
+    14.0,
+    1.1,
+    -7.1
+   ],
+   "with": [
+    "lift_door_left"
+   ],
+   "pivot": [
+    14.0,
+    0.0,
+    -7.1
+   ]
+  }
+ },
+ "size": {
+  "hall_width": 2.2,
+  "height": 2.7,
+  "square": [
+   24.2,
+   20.2
+  ],
+  "behind_the_lift": 40.8
+ },
+ "zones": [
+  {
+   "enter": [
+    {
+     "min": [
+      5.55,
+      -1,
+      -7.15
+     ],
+     "max": [
+      24.5,
+      3,
+      1.2
+     ]
+    },
+    {
+     "min": [
+      12.9,
+      -1,
+      -10
+     ],
+     "max": [
+      15.1,
+      3,
+      -7.2
+     ]
+    }
+   ],
+   "leave": [
+    {
+     "min": [
+      24.6,
+      -1,
+      -19.2
+     ],
+     "max": [
+      27.2,
+      3,
+      1.2
+     ]
+    },
+    {
+     "min": [
+      2.8,
+      -1,
+      -19.2
+     ],
+     "max": [
+      5.45,
+      3,
+      1.2
+     ]
+    }
+   ],
+   "inside": [
+    "hall_e"
+   ],
+   "outside": [
+    "hall_c"
+   ],
+   "start": false
+  }
+ ],
+ "spawn": [
+  1.5,
+  0.0,
+  0.0
+ ],
+ "look": -1.5708,
+ "exposure": 1.9,
+ "far": 80,
+ "fog": {
+  "color": [
+   0.02,
+   0.014,
+   0.008
+  ],
+  "density": 0.004
+ },
+ "probe": [
+  9.5,
+  1.6,
+  0.0
+ ],
+ "probe_box": {
+  "min": [
+   -12,
+   0,
+   -1.1
+  ],
+  "max": [
+   27.1,
+   2.7,
+   1.1
+  ]
+ },
+ "views": {
+  "hall": {
+   "pos": [
+    1.2,
+    1.58,
+    0.0
+   ],
+   "yaw": -1.5708,
+   "pitch": -0.02968,
+   "fov": 72
+  },
+  "crossing": {
+   "pos": [
+    11.4,
+    1.58,
+    0.5
+   ],
+   "yaw": -0.57852,
+   "pitch": -0.06484,
+   "fov": 74
+  },
+  "side_hall": {
+   "pos": [
+    26.0,
+    1.58,
+    -8.6
+   ],
+   "yaw": -0.0319,
+   "pitch": -0.06159,
+   "fov": 72
+  },
+  "far_hall": {
+   "pos": [
+    21.4,
+    1.58,
+    -18.0
+   ],
+   "yaw": 1.5708,
+   "pitch": -0.03869,
+   "fov": 72
+  },
+  "room": {
+   "pos": [
+    3.6,
+    1.58,
+    -8.2
+   ],
+   "yaw": -0.99289,
+   "pitch": -0.17306,
+   "fov": 74,
+   "open": [
+    "room_door"
+   ]
+  },
+  "lift": {
+   "pos": [
+    14.0,
+    1.58,
+    -3.4
+   ],
+   "yaw": -0.0,
+   "pitch": -0.03835,
+   "fov": 66,
+   "open": [
+    "lift_door_left",
+    "lift_door_right"
+   ]
+  },
+  "behind": {
+   "pos": [
+    14.0,
+    1.58,
+    -9.4
+   ],
+   "yaw": -0.0,
+   "pitch": -0.01359,
+   "fov": 70,
+   "open": [
+    "lift_door_left",
+    "lift_door_right"
+   ]
+  }
+ },
+ "lightmap_scale": 1.20046,
+ "reference_light": 0.0821,
+ "triangles": 134876,
+ "lamps": [
+  {
+   "type": "area",
+   "pos": [
+    6.8,
+    2.65,
+    -9.2
+   ],
+   "power": 60.0,
+   "color": [
+    0.62,
+    1.0,
+    0.72
+   ]
+  },
+  {
+   "type": "area",
+   "pos": [
+    -3.0,
+    2.57,
+    0.0
+   ],
+   "power": 34.0,
+   "color": [
+    1.0,
+    0.8,
+    0.54
+   ]
+  },
+  {
+   "type": "area",
+   "pos": [
+    2.4,
+    2.57,
+    0.0
+   ],
+   "power": 34.0,
+   "color": [
+    1.0,
+    0.8,
+    0.54
+   ]
+  },
+  {
+   "type": "area",
+   "pos": [
+    7.6,
+    2.57,
+    0.0
+   ],
+   "power": 34.0,
+   "color": [
+    1.0,
+    0.8,
+    0.54
+   ]
+  },
+  {
+   "type": "area",
+   "pos": [
+    14.0,
+    2.57,
+    0.0
+   ],
+   "power": 34.0,
+   "color": [
+    1.0,
+    0.8,
+    0.54
+   ]
+  },
+  {
+   "type": "area",
+   "pos": [
+    19.4,
+    2.57,
+    0.0
+   ],
+   "power": 34.0,
+   "color": [
+    1.0,
+    0.8,
+    0.54
+   ]
+  },
+  {
+   "type": "area",
+   "pos": [
+    24.6,
+    2.57,
+    0.0
+   ],
+   "power": 34.0,
+   "color": [
+    1.0,
+    0.8,
+    0.54
+   ]
+  },
+  {
+   "type": "area",
+   "pos": [
+    26.0,
+    2.57,
+    -4.2
+   ],
+   "power": 34.0,
+   "color": [
+    1.0,
+    0.8,
+    0.54
+   ]
+  },
+  {
+   "type": "area",
+   "pos": [
+    26.0,
+    2.57,
+    -9.2
+   ],
+   "power": 34.0,
+   "color": [
+    1.0,
+    0.8,
+    0.54
+   ]
+  },
+  {
+   "type": "area",
+   "pos": [
+    26.0,
+    2.57,
+    -14.2
+   ],
+   "power": 34.0,
+   "color": [
+    1.0,
+    0.8,
+    0.54
+   ]
+  },
+  {
+   "type": "area",
+   "pos": [
+    26.0,
+    2.57,
+    -18.0
+   ],
+   "power": 34.0,
+   "color": [
+    1.0,
+    0.8,
+    0.54
+   ]
+  },
+  {
+   "type": "area",
+   "pos": [
+    20.6,
+    2.57,
+    -18.0
+   ],
+   "power": 28.0,
+   "color": [
+    1.0,
+    0.8,
+    0.54
+   ]
+  },
+  {
+   "type": "area",
+   "pos": [
+    9.8,
+    2.57,
+    -18.0
+   ],
+   "power": 28.0,
+   "color": [
+    1.0,
+    0.8,
+    0.54
+   ]
+  },
+  {
+   "type": "area",
+   "pos": [
+    4.2,
+    2.57,
+    -18.0
+   ],
+   "power": 28.0,
+   "color": [
+    1.0,
+    0.8,
+    0.54
+   ]
+  },
+  {
+   "type": "area",
+   "pos": [
+    4.0,
+    2.57,
+    -13.4
+   ],
+   "power": 22.0,
+   "color": [
+    1.0,
+    0.8,
+    0.54
+   ]
+  },
+  {
+   "type": "area",
+   "pos": [
+    4.0,
+    2.57,
+    -3.4
+   ],
+   "power": 22.0,
+   "color": [
+    1.0,
+    0.8,
+    0.54
+   ]
+  },
+  {
+   "type": "area",
+   "pos": [
+    14.0,
+    2.57,
+    -4.4
+   ],
+   "power": 24.0,
+   "color": [
+    1.0,
+    0.8,
+    0.54
+   ]
+  },
+  {
+   "type": "area",
+   "pos": [
+    74.0,
+    2.57,
+    -10.0
+   ],
+   "power": 34.0,
+   "color": [
+    1.0,
+    0.8,
+    0.54
+   ]
+  },
+  {
+   "type": "area",
+   "pos": [
+    74.0,
+    2.57,
+    -15.0
+   ],
+   "power": 34.0,
+   "color": [
+    1.0,
+    0.8,
+    0.54
+   ]
+  },
+  {
+   "type": "area",
+   "pos": [
+    74.0,
+    2.57,
+    -20.0
+   ],
+   "power": 34.0,
+   "color": [
+    1.0,
+    0.8,
+    0.54
+   ]
+  },
+  {
+   "type": "area",
+   "pos": [
+    74.0,
+    2.57,
+    -25.0
+   ],
+   "power": 34.0,
+   "color": [
+    1.0,
+    0.8,
+    0.54
+   ]
+  },
+  {
+   "type": "area",
+   "pos": [
+    74.0,
+    2.57,
+    -30.0
+   ],
+   "power": 34.0,
+   "color": [
+    1.0,
+    0.8,
+    0.54
+   ]
+  },
+  {
+   "type": "area",
+   "pos": [
+    74.0,
+    2.57,
+    -35.0
+   ],
+   "power": 34.0,
+   "color": [
+    1.0,
+    0.8,
+    0.54
+   ]
+  },
+  {
+   "type": "area",
+   "pos": [
+    74.0,
+    2.57,
+    -40.0
+   ],
+   "power": 34.0,
+   "color": [
+    1.0,
+    0.8,
+    0.54
+   ]
+  },
+  {
+   "type": "area",
+   "pos": [
+    74.0,
+    2.57,
+    -45.0
+   ],
+   "power": 34.0,
+   "color": [
+    1.0,
+    0.8,
+    0.54
+   ]
+  }
+ ]
+}
