@@ -1,0 +1,10 @@
+{
+ "prompt": "Flat orthographic photograph of a surface for use as a seamless tiling texture, camera exactly perpendicular, perfectly even diffuse overcast light, no shadows, no vignette, no perspective, uniform scale over the whole frame, rich fine natural detail, no text. An old exterior wall of fine-grained painted cement render, pale warm beige, slightly faded, very subtle water stains, fine hairline cracks and a few small repaired patches. Covers about 3 by 3 metres.",
+ "options": {
+  "model": "gpt-image-2.6-sunburst",
+  "size": "1024x1024",
+  "quality": "high",
+  "n": 1,
+  "output_format": "png"
+ }
+}

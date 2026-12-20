@@ -1,0 +1,11 @@
+{
+ "prompt": "Botanical cutout sheet: nine separate leafy twigs of a linden tree arranged in a clean 3 by 3 grid with clear empty space between them, each twig fully inside its own cell and spread flat, about 15 to 25 overlapping natural green leaves with slight colour variation from fresh green to olive and a few yellow autumn leaves, thin brown stems entering from the bottom centre of each cell, even diffuse light, no shadows, sharp edges. Fully transparent background.",
+ "options": {
+  "model": "gpt-image-2.6-sunburst",
+  "size": "1024x1024",
+  "quality": "high",
+  "background": "transparent",
+  "n": 1,
+  "output_format": "png"
+ }
+}

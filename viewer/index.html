@@ -17,11 +17,12 @@
   button { font: inherit; color: #11110d; background: #d8d6cb; border: 0; padding: 11px 20px; min-height: 44px; cursor: pointer; }
   button:hover { background: #fff; } button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
   #load { height: 2px; width: 240px; background: #3a3933; } #bar { height: 100%; background: #d8d6cb; transform: scaleX(0); transform-origin: left; }
+  body:not(.cube) .cube { display: none; }
   body.walking #panel { display: none; }
   #fail { color: #ff9a86; }
 </style>
 <script type="importmap">
-{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/" } }
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/", "three-film": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js" } }
 </script>
 </head>
 <body>
@@ -34,6 +35,9 @@
     <dt class="lid" hidden>L</dt><dd class="lid" hidden>lift or close the lid</dd>
     <dt class="spaces" hidden>F, T</dt><dd class="spaces" hidden>fold the hall, untwist the second corridor</dd>
     <dt class="spaces" hidden>H</dt><dd class="spaces" hidden>at the fifth corner: turn everything through four dimensions</dd>
+    <dt class="cube">1 to 6</dt><dd class="cube">ride to that floor, through the middle</dd>
+    <dt class="cube">G</dt><dd class="cube">in the concourse: the wall you look at becomes the floor</dd>
+    <dt class="cube">F</dt><dd class="cube">fly, or drop again</dd>
     <dt>R, M</dt><dd>back to the start, sound on or off</dd>
     <dt>Esc</dt><dd>release the mouse</dd>
   </dl>
@@ -42,7 +46,10 @@
   <p id="fail" role="alert"></p>
 </section>
 <script type="module">
-  import('./viewer.js').catch(e => { console.error(e); document.getElementById('fail').textContent = 'The map could not be loaded. Serve this folder over HTTP (see README) and check the console. ' + e.message; });
+  // maps whose scene.json names a gravity module have a walker of their own
+  const map = (new URLSearchParams(location.search).get('map') || 'mottom-station').replace(/[^\w-]/g, '');
+  fetch(`../maps/${map}/scene.json`).then(r => r.ok ? r.json() : Promise.reject(Error(`maps/${map}/scene.json ${r.status}`))).then(c => import(c.gravity?.module ? './sixth-floor/main.js' : './viewer.js'))
+    .catch(e => { console.error(e); document.getElementById('fail').textContent = 'The map could not be loaded. Serve this folder over HTTP (see README) and check the console. ' + e.message; });
 </script>
 </body>
 </html>
