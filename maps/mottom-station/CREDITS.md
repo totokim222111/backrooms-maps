@@ -26,3 +26,7 @@ Surface scans mixed into the baked materials:
 ## Made for this map
 
 Everything else, including the station itself, the train, the furniture and all posters, signs and labels, was modelled and drawn with the scripts in `source/`. The station name, adverts and products are invented.
+
+## Licence
+
+The map is licensed under [CC BY 4.0](../../LICENSE-CC-BY-4.0) and the scripts in `source/` under the [MIT License](../../LICENSE-MIT). The Poly Haven scans stay CC0.

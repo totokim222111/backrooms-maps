@@ -15,3 +15,7 @@ Everything else was made for this map: the building, furniture, lamps and plants
 The lettering is drawn with Century Gothic and Georgia as installed with Windows. The fonts themselves are not part of this repository.
 
 The building is invented. It borrows the general look of American atrium hotels of the 1970s and is not a copy of any one of them.
+
+## Licence
+
+The map is licensed under [CC BY 4.0](../../LICENSE-CC-BY-4.0) and the scripts in `source/` under the [MIT License](../../LICENSE-MIT). The Poly Haven scans stay CC0.

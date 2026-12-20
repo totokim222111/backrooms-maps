@@ -52,4 +52,12 @@ viewer/                   the walkable viewer
 
 ## Credits and licence
 
-Third-party material and its licences are listed per map, in [MOTTOM station credits](maps/mottom-station/CREDITS.md) and [Grand Atrium credits](maps/atrium/CREDITS.md). A licence for the maps and code in this repository has not been chosen yet.
+Third-party material and its licences are listed per map, in [MOTTOM station credits](maps/mottom-station/CREDITS.md) and [Grand Atrium credits](maps/atrium/CREDITS.md).
+
+- **Maps**: everything under `maps/` except the scripts is licensed under [CC BY 4.0](LICENSE-CC-BY-4.0). You can use and change the maps in games, films and other work, also commercially, as long as you give credit.
+- **Code**: `viewer/` and the scripts in `maps/*/source/` are licensed under the [MIT License](LICENSE-MIT).
+- **Third-party scans**: the Poly Haven files named in the credits stay CC0.
+
+A credit can look like this:
+
+> "MOTTOM station" from Backrooms maps by totokim222111, https://github.com/totokim222111/backrooms-maps, CC BY 4.0

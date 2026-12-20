@@ -40,4 +40,12 @@ W A S D로 걷고 Shift로 달리고 Space로 뜁니다. 역에서는 T로 열�
 
 ## 출처와 라이선스
 
-외부 자료의 출처는 맵 폴더의 `CREDITS.md`에 있습니다. 이 저장소의 맵과 코드에 적용할 라이선스는 아직 정하지 않았습니다.
+외부 자료의 출처는 맵 폴더의 `CREDITS.md`에 있습니다.
+
+- **맵:** `maps/` 아래에서 스크립트를 뺀 모든 파일은 [CC BY 4.0](LICENSE-CC-BY-4.0)입니다. 출처를 밝히면 게임이나 영상에 쓰고 고칠 수 있으며, 상업적으로 써도 됩니다.
+- **코드:** `viewer/`와 `maps/*/source/`의 스크립트는 [MIT](LICENSE-MIT)입니다.
+- **외부 스캔 자료:** 출처 문서에 적힌 Poly Haven 파일은 그대로 CC0입니다.
+
+출처는 이렇게 적으면 됩니다.
+
+> "MOTTOM station" from Backrooms maps by totokim222111, https://github.com/totokim222111/backrooms-maps, CC BY 4.0
