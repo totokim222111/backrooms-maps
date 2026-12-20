@@ -78,7 +78,7 @@ The other end of the chain is one multiplication as well. `viewer/cold-shelf/mai
 
 - All eight `.glb` files pass the Khronos glTF validator without errors.
 - A walker with a body 1.7 m tall, using only the collision files, went down the shelf to the hole. Along the free lines its feet stayed within 7 cm of the glass. 60 random walks in the kitchen: nobody got out or fell through.
-- The browser viewer was run in Chrome on an NVIDIA RTX A4000, through all five places, without errors. It takes about 600 MB of graphics memory.
+- The browser viewer was run in Chrome on an NVIDIA RTX A4000, through all five places, without errors. It takes about 600 MB of graphics memory. While walking at 1440 x 810 one frame takes 12 ms at the drop, 19 ms on the shelf, 21 ms beside the hole, 36 ms in the kitchen and 48 ms close to the lattice. The viewer uses the renderer of the film, which a game does not need.
 - The files have not been opened in Godot, Unity or Unreal yet.
 
 ## Building it from source
