@@ -5,7 +5,7 @@ import bpy, sys, time, math, pathlib, numpy as np
 ROOT = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(ROOT)); import light
 import ctypes; ctypes.windll.kernel32.SetPriorityClass(ctypes.windll.kernel32.GetCurrentProcess(), 0x4000)
 A = sys.argv[sys.argv.index('--') + 1:]; D = ROOT / 'data'; sc = bpy.context.scene; t0 = time.time()
-VERTEX = ('grid', 'small', 'lamps', 'chairs', 'drum', 'plate', 'base', 'cap', 'rail', 'lens'); ob = {o.name: o for o in bpy.data.objects if o.type == 'MESH'}; part = lambda n: n.split('.')[1]; LM = [o for n, o in sorted(ob.items()) if part(n) not in VERTEX + ('glass',)]; SHEET = dict(corr=[o for o in LM if not o.name.startswith('hall')], hall=[o for o in LM if o.name.startswith('hall')]); VL = [o for n, o in sorted(ob.items()) if part(n) in VERTEX]
+VERTEX = ('grid', 'small', 'lamps', 'chairs', 'drum', 'plate', 'base', 'cap', 'rail', 'lens'); ob = {o.name: o for o in bpy.data.objects if o.type == 'MESH'}; part = lambda n: n.split('.')[1]; LM = [o for n, o in sorted(ob.items()) if part(n) not in VERTEX + ('glass', 'lid')]; SHEET = dict(corr=[o for o in LM if not o.name.startswith('hall')], hall=[o for o in LM if o.name.startswith('hall')]); VL = [o for n, o in sorted(ob.items()) if part(n) in VERTEX]
 def select(L): bpy.ops.object.select_all(action='DESELECT'); [o.select_set(True) for o in L]; bpy.context.view_layer.objects.active = L[0]
 if A[0] == 'unwrap':
     for nm, S in SHEET.items():

@@ -31,6 +31,7 @@ for o in [o for o in bpy.data.objects if o.type == 'MESH']:
         n = len(me.vertices); i = np.searchsorted(src, order[old] * 1000000 + np.arange(n)); assert (src[i] == order[old] * 1000000 + np.arange(n)).all(), old; lit_attr(me, lit[i])
         if 'uv1' in me.uv_layers: me.uv_layers.remove(me.uv_layers['uv1'])
     if old == 'r.glass' and 'uv1' in me.uv_layers: me.uv_layers.remove(me.uv_layers['uv1'])
+    if old.endswith('.lid'): lit_attr(me, np.zeros((len(me.vertices), 3)))                                  # black plates over the ceiling tiles
     a, b = old.split('.'); o.name = me.name = f'{REG[a]}_{b}'; OB[o.name] = o
 root = empty('fifth_corner'); RE = {r: empty(n, root) for r, n in REG.items()}; ALL = [root, *RE.values()]
 axis = Vector((DRUM['x'], DRUM['y'], 0)); dr = OB['room_drum']; dr.data.transform(Matrix.Translation(-axis)); dr.name = 'drum'; dr.location = axis

@@ -30,7 +30,7 @@ The formulas are in [`warps/warps.js`](warps/warps.js), once as GLSL for the ver
 
 | File | Contents |
 | --- | --- |
-| `fifth_corner.glb` | The map with materials, flat and at rest. 94,010 triangles (21 MB) |
+| `fifth_corner.glb` | The map with materials, flat and at rest. 96,740 triangles (21 MB) |
 | `fifth_corner_collision.glb` | 185 simple shapes, 2,412 triangles. The two leaves of the drum are separate (`drum_south`, `drum_north`) because they move |
 | `cells.glb` | The 3 m pieces of the endless corridors with baked light: `open`, `half`, `shut`, `door`, `skin`, and three lighter ones for the distance (`far`, `farshut`, `tiny`) |
 | `variants/corridor_b_twisted.glb` | The second corridor, already bent into plain meshes, for engines without custom vertex shaders. With collision |
@@ -47,7 +47,7 @@ The formulas are in [`warps/warps.js`](warps/warps.js), once as GLSL for the ver
 
 Every part hangs under an empty with the name of its region: `corridor_a`, `corridor_b`, `corridor_d_south`, `corridor_d_north`, `room`, `fifth`, `hall`. Move or hide a region through its empty.
 
-- Meshes are called `<region>_<part>`: `floor`, `walls`, `ceiling`, `grid` (ceiling bars), `lamps`, `lens`, `base` (skirting), `plate`, `small` (clock, sockets). The hall also has `near`, `rail` and `cap`.
+- Meshes are called `<region>_<part>`: `floor`, `walls`, `ceiling`, `grid` (ceiling bars), `lamps`, `lens`, `base` (skirting), `plate`, `small` (clock, sockets), `lid` (black plates above the ceiling tiles, so that nothing shines through the joints). The hall also has `near`, `rail` and `cap`.
 - `drum` has its origin on its own axis. Turn it around Y. Two openings of 76 degrees face east and west while it is shut.
 - Clock hands are single nodes (`clock_a1_hour`, `clock_a1_minute`, `clock_a1_second`, and the same for `a4` and `e4`). At rotation zero they point to 12. Turn them around their own Y axis, clockwise is negative. In `props/clock.glb` the hands are separate too and turn around Z.
 - Props that hang on a wall (plates, clock, socket) have their back at the origin and look along +Z, and so does the row of chairs. Floor and ceiling props have the origin on the floor or at ceiling height.

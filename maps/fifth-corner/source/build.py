@@ -39,6 +39,7 @@ def ceiling(r, ax, c, z0, U, V, lamps, skip=(), vents=()):
         for v0, v1 in zip(V, V[1:]):
             if not inl(u, (v0 + v1) / 2) and abs(u % .6 - .3) < .01: B.append((*bx(ax, u - .012, u + .012, v0 + .012, v1 - .012, H - .0055, H + .004, c, z0), 'z+ y- y+' if ax == 'x' else 'z+ x- x+', None))
     quads(f'{r}.ceil', T, 'ctile'); boxes(f'{r}.grid', B, 'enamel')
+    quads(f'{r}.lid', [(rect(p, u0, u1, v0, v1, H + .06, False), (0., 0.), (0., 0., 0.)) for u0, u1 in zip(U, U[1:]) for v0, v1 in zip(V, V[1:])], 'black')      # the tiles lie unevenly: nothing may shine through the joints. Same grid as the tiles, so that it bends with them
 CV = [-1.5, -.9, -.3, .3, .9, 1.5]
 def line(u0, u1): n = math.ceil((u0 - .3) / .6 - 1e-6); L = [u0]; u = .3 + .6 * n; L += [.3 + .6 * k for k in range(n, n + 400) if u0 + .01 < .3 + .6 * k < u1 - .01]; return L + [u1]
 def run(r, ax, c, z0, cells, group=0, levels=None, skip=(), vents=(), lens=None):
