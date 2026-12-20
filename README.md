@@ -9,6 +9,7 @@ Game-ready 3D maps of places that should not be there. Every map is a set of pla
 | ![MOTTOM station in the browser viewer](maps/mottom-station/preview/platform.jpg) | ![The Grand Atrium in the browser viewer](maps/atrium/preview/overlook.jpg) | ![The Fifth Corner in the browser viewer](maps/fifth-corner/preview/hall_folding.jpg) |
 | ![The room of the Red Curtains](maps/red-curtains/preview/room.jpg) | ![Through a hatch in the Hatch Rooms](maps/hatch-rooms/preview/through.jpg) | ![The lift in the Hotel Corridors](maps/hotel-corridors/preview/lift.jpg) |
 | ![The Looping Hallway under red lamps](maps/looping-hallway/preview/red.jpg) | ![The Endless Stairs](maps/endless-stairs/preview/up.jpg) | ![The Yellow Rooms](maps/yellow-rooms/preview/lamps.jpg) |
+| ![One clap in The Hum brings a piece of the hall back](maps/the-hum/preview/clap.jpg) | ![The figure without a sound in The Hum](maps/the-hum/preview/ink.jpg) | ![The room of The Hum folded open](maps/the-hum/preview/hollow.jpg) |
 
 ## Maps
 
@@ -20,6 +21,7 @@ Game-ready 3D maps of places that should not be there. Every map is a set of pla
 | [The Deep End](maps/deep-end/) | A changing room opens onto an empty pool. Follow the sound of water through the passage behind the shutters. Press P to follow the camera or walk from any point along the way. | 216 m loop, two pools, 28 m apart |
 | [The Sixth Floor](maps/sixth-floor/) | A city on the inside of a cube. The road goes up the wall and over the ceiling, gravity turns with it, and in the concourse three people stand upright in three directions. | 256 m cube, 990 m ring road, 2,391 objects |
 | [The Cold Shelf](maps/cold-shelf/) | A kitchen, and the refrigerator in it. Shrink onto the glass shelf and the milk cartons are houses, with a black hole at the end of the street. Behind it are 360,788 refrigerators in a lattice of ice, inside a drop of water on the kitchen tap. | 86 x 400 m shelf, the kitchen around it 150 times life size |
+| [The Hum](maps/the-hum/) | The yellow office, and it is only real while it can be heard. In silence it is a painting. Steps, claps and thrown balls bring pieces of it back, a room folds open, and something without a sound comes closer. | 62 x 72 m hall, 43 m corridor, one endless loop |
 | [The Yellow Rooms](maps/yellow-rooms/) | Yellow paper, damp carpet, humming lamps, room after room. One chair, and it faces you whenever you look. | 22 x 16 cells, 79 x 58 m |
 | [Hotel Corridors](maps/hotel-corridors/) | Four halls around a square. Behind the lift doors a long corridor runs through the place where one of them already is. | 27 x 20 m, 41 m behind the lift |
 | [White Office](maps/white-office/) | A white corridor, an office with four desks, a corridor that closes in, and the same office again. | 81 m long, two offices of 12 x 12 m |
@@ -43,6 +45,8 @@ Then open `http://localhost:8000/viewer/`. To load another map add `?map=<folder
 
 Walk with W A S D, run with Shift, jump with Space. In the station T calls a train, in the atrium L lifts the lid. At the fifth corner F folds the hall, T untwists the second corridor and H turns everything behind the opening through four dimensions. On the sixth floor the keys 1 to 6 ride to that floor, G makes the wall you look at the floor of the concourse, and F flies. On the cold shelf O opens the refrigerator, E shrinks you onto the shelf or makes you grow, 1 to 5 go to the kitchen, the shelf, the black hole, the lattice and the drop, F flies, T is the torch and P goes the way the film goes. In the hotel, the hallway, the office and the hatch rooms E opens what is in front of you, and in the hatch rooms it also takes you through. R returns to the start, M turns the sound off.
 
+In The Hum Space claps, the mouse throws a ball, E lays your hand on a wall, a door or the window, H stops the lamps or starts them, B gives every sound a colour, and P shows the film from inside the map. It needs a desktop graphics card too, and loads 45 MB.
+
 The viewer loads three.js from jsDelivr, so the first visit needs a connection. The Sixth Floor and The Cold Shelf need a desktop graphics card with about 1 GB of free memory. The Cold Shelf loads 180 MB at the start. Add `&q=low` to their address for a lighter picture.
 
 ## Layout
@@ -58,6 +62,7 @@ maps/<name>/
   light/, gravity/        sixth-floor only: baked light as 3D grids, and the function that says which way is down
   scale/, hole/, far/     cold-shelf only: gravity and size, the black hole as a shader, the refrigerators of the lattice
   film/                   cold-shelf only: the camera path of the film
+  waves/                  the-hum only: the rule that makes a place real where it can be heard, as JavaScript and GLSL
   warps/, variants/       fifth-corner only: the formulas that bend the place, and the bent parts as plain meshes
   source/                 the Blender Python scripts that build the map
 gamekit/                  the Blender scripts that turn a scene into a map: textures, baked light, collision, moving parts. Used by eight of the maps
@@ -73,10 +78,10 @@ viewer/                   the walkable viewer (parts.js holds doors, hatches and
 
 ## Credits and licence
 
-Third-party material and its licences are listed per map, in [MOTTOM station credits](maps/mottom-station/CREDITS.md) and [Grand Atrium credits](maps/atrium/CREDITS.md). [The Fifth Corner](maps/fifth-corner/CREDITS.md), [The Sixth Floor](maps/sixth-floor/CREDITS.md), [The Cold Shelf](maps/cold-shelf/CREDITS.md) and the eight maps made with `gamekit/` use none. Seven surfaces and the leaves of The Sixth Floor, and the surfaces, prints and four foods of The Cold Shelf, start from pictures made with an image model.
+Third-party material and its licences are listed per map, in [MOTTOM station credits](maps/mottom-station/CREDITS.md) and [Grand Atrium credits](maps/atrium/CREDITS.md). [The Fifth Corner](maps/fifth-corner/CREDITS.md), [The Sixth Floor](maps/sixth-floor/CREDITS.md), [The Cold Shelf](maps/cold-shelf/CREDITS.md) and the eight maps made with `gamekit/` use none. Seven surfaces and the leaves of The Sixth Floor, and the surfaces, prints and four foods of The Cold Shelf, start from pictures made with an image model. [The Hum](maps/the-hum/CREDITS.md) uses none either. Its wallpaper, carpet and ceiling, the man in the raincoat and his hand start from pictures made with an image model.
 
 - **Maps**: everything under `maps/` except the scripts is licensed under [CC BY 4.0](LICENSE-CC-BY-4.0). You can use and change the maps in games, films and other work, also commercially, as long as you give credit.
-- **Code**: `viewer/`, `gamekit/`, `maps/*/warps/`, `maps/*/gravity/`, `maps/*/scale/`, `maps/*/hole/` and the scripts in `maps/*/source/` are licensed under the [MIT License](LICENSE-MIT).
+- **Code**: `viewer/`, `gamekit/`, `maps/*/warps/`, `maps/*/gravity/`, `maps/*/scale/`, `maps/*/hole/`, `maps/*/waves/` and the scripts in `maps/*/source/` are licensed under the [MIT License](LICENSE-MIT).
 - **Third-party scans**: the Poly Haven files named in the credits stay CC0.
 
 A credit can look like this:

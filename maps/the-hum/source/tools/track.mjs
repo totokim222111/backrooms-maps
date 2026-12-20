@@ -1,0 +1,5 @@
+// node tools/track.mjs   -> data/track.json: everything the sound needs, taken from the same clock as the picture
+import * as S from '../web/story.js'; import {writeFileSync} from 'node:fs';
+const n = S.DUR * S.FPS, T = []; for (let i = 0; i <= n; i++) { const t = Math.min(i / S.FPS, S.DUR - 1e-4), o = S.at(t), c = o.cam, ink = o.figs.find(f => f.mesh === 'ink'), inC = t > 45.5 && t < 76; T.push([c.p[0], c.p[1], c.yaw, c.v, inC ? S.stateAt(c.p[1], t) : -1, ink ? ink.M[12] : 0, ink ? ink.M[13] : -999, o.hum[2], o.sheet || 0, Math.abs(o.twist || 0) + (o.warp || 0) * .02, o.pap ? o.pap[3] : -9, o.keep ?? 1, o.hum[3]]); }
+writeFileSync(new URL('../data/track.json', import.meta.url), JSON.stringify({dur: S.DUR, fps: S.FPS, C: S.C, steps: S.steps, rows: S.ROWS, drip: S.DRIP, drip2: S.DRIP2, touch: S.TOUCH, open: S.OPEN, thud: S.THUD, spread: S.SPREAD, meet: S.MEET, peak: S.PEAK, implo: S.IMPLO, tick: S.TICK, fr: S.FR, track: T.map(r => r.map(x => +x.toFixed(4)))}));
+console.log(S.steps.length, 'steps', S.FR.length, 'fronts');

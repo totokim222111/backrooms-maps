@@ -17,7 +17,7 @@
   button { font: inherit; color: #11110d; background: #d8d6cb; border: 0; padding: 11px 20px; min-height: 44px; cursor: pointer; }
   button:hover { background: #fff; } button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
   #load { height: 2px; width: 240px; background: #3a3933; } #bar { height: 100%; background: #d8d6cb; transform: scaleX(0); transform-origin: left; }
-  body:not(.cube) .cube, body:not(.cold) .cold { display: none; }
+  body:not(.cube) .cube, body:not(.cold) .cold, body:not(.hum) .hum, body.hum .jump { display: none; }
   #place { position: fixed; left: 32px; bottom: 32px; margin: 0; max-width: 60ch; text-shadow: 0 1px 12px #000; opacity: 0; transition: opacity .8s; pointer-events: none; }
   body.walking #place.on { opacity: 1; }
   body.walking #panel { display: none; }
@@ -32,7 +32,12 @@
   <h1 id="name">Loading</h1>
   <dl>
     <dt>W A S D</dt><dd>walk</dd>
-    <dt>Shift, Space</dt><dd>run, jump</dd>
+    <dt class="jump">Shift, Space</dt><dd class="jump">run, jump</dd>
+    <dt class="hum">Shift, Space</dt><dd class="hum">run, clap</dd>
+    <dt class="hum">Mouse</dt><dd class="hum">throw a ball, every place it hits becomes real</dd>
+    <dt class="hum">E</dt><dd class="hum">lay a hand on the wall, the door, the window</dd>
+    <dt class="hum">H, B</dt><dd class="hum">lamps on or off, a colour for every sound</dd>
+    <dt class="hum">P</dt><dd class="hum">watch the film from inside the map</dd>
     <dt class="train" hidden>T</dt><dd class="train" hidden>call a train</dd>
     <dt class="movers" hidden>E</dt><dd class="movers" hidden>open or close what is in front of you</dd>
     <dt class="lid" hidden>L</dt><dd class="lid" hidden>lift or close the lid</dd>

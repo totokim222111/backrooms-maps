@@ -1,0 +1,70 @@
+{
+ "wall_real": {
+  "size": "2048x2048",
+  "references": [
+   "sheet"
+  ],
+  "prompt": "A flat texture scan for a 3D artist: camera exactly perpendicular to the surface, perfectly even shadowless light, no vignette, no perspective, no border, the surface fills the whole square from edge to edge and goes on beyond it. No text. Photograph of real old office wallpaper printed with exactly the attached pattern: keep every motif in exactly the same place, number and size as the attached sheet. Mustard ochre paper from the 1970s, slightly satin, faintly embossed fibre, ink of the print a little worn and uneven, faint yellowing and old damp marks that stay subtle, two hairline vertical seams. Photographic, high detail, natural colour."
+ },
+ "wall_paint": {
+  "size": "2048x2048",
+  "references": [
+   "sheet",
+   "style"
+  ],
+  "prompt": "Repaint the first attached picture as a hand painted background swatch of a 1990s Japanese theatrical cel animation, in the manner of the painted areas of the second attached picture: opaque gouache on paper, visible directional brush strokes, slightly uneven pigment, simplified shapes, no photographic detail at all. Keep every shape in exactly the same place and size as in the first picture, same framing, straight-on, flat and evenly lit, no vignette, edge to edge. No text. It is mustard ochre wallpaper; the motifs are a darker brown ochre, painted by hand with a loaded brush, edges a little wobbly."
+ },
+ "carpet_real": {
+  "size": "2048x2048",
+  "references": [],
+  "prompt": "A flat texture scan for a 3D artist: camera exactly perpendicular to the surface, perfectly even shadowless light, no vignette, no perspective, no border, the surface fills the whole square from edge to edge and goes on beyond it. No text. Photograph from directly above of one and a half metres of very old short pile office carpet, dark umber brown with beige fibres, trodden flat in places, fine individual fibres visible, a few darker damp patches with soft borders, tiny lint. Even tone over the whole picture, photographic."
+ },
+ "ceil_real": {
+  "size": "1024x1024",
+  "references": [],
+  "prompt": "A flat texture scan for a 3D artist: camera exactly perpendicular to the surface, perfectly even shadowless light, no vignette, no perspective, no border, the surface fills the whole square from edge to edge and goes on beyond it. No text. Photograph of exactly one square mineral fibre ceiling tile of an old office, aged warm cream yellow, small pinholes and short worm-like fissures, a faint brown old water stain near one corner, fills the picture completely without its frame."
+ },
+ "fig": {
+  "size": "1024x1536",
+  "references": [],
+  "prompt": "Full length studio reference photograph for a 3D artist, front view, orthographic feel, whole body from head to shoes visible with margin, plain light grey background, soft even light. An ordinary slim adult man in his thirties standing upright in a relaxed A-pose, arms straight and held about 35 degrees away from the body, palms towards the thighs, fingers slightly apart, feet shoulder width apart pointing forward. Messy black hair, tired neutral face, mouth closed. He wears an unbranded dark navy knee-length hooded raincoat with hood down on the back, closed front, matte fabric with clear folds, dark brown work trousers, worn brown leather lace-up boots. Photorealistic. No text."
+ },
+ "hand": {
+  "size": "1536x1024",
+  "references": [],
+  "prompt": "Studio reference photograph for a 3D artist on a plain light grey background, soft even light, everything inside the frame with margin. One single adult male right forearm and hand, camera exactly above it looking straight down on the back of the hand, the arm lies horizontally and points to the left: palm facing down, hand open and flat with all four fingers long, straight, clearly separated by gaps and fully visible, and the thumb spread away to the side, so five digits can be counted. Knuckles, veins, short nails and skin pores clearly visible. The forearm is covered by the sleeve of a dark brown heavy canvas work jacket with a buttoned cuff, cut off cleanly at the elbow. Photorealistic. No text."
+ },
+ "boot": {
+  "size": "1024x1536",
+  "references": [],
+  "prompt": "Studio reference photograph for a 3D artist on a plain light grey background, soft even light, everything inside the frame with margin. One single right leg from below the knee down: heavy dark brown canvas work trouser leg with folds falling over a worn brown leather lace-up work boot, scuffed toe, thick sole, seen from the front at three-quarter view slightly from above, boot standing flat pointing at the viewer and a little to the left. The trouser leg is cut off cleanly below the knee. Photorealistic. No text."
+ },
+ "leg": {
+  "size": "1024x1536",
+  "references": [],
+  "prompt": "Studio reference photograph for a 3D artist on a plain light grey floor, soft even light. First person view of a standing man looking straight down at his own right leg: only one single leg. The camera is at eye height exactly above, looking straight down. In the lower part of the picture the thigh and knee of heavy dark brown canvas work trousers come towards the camera, large and cut off by the bottom edge; above them the shin gets smaller with folds of cloth, and in the upper half of the picture the worn brown leather lace-up work boot is seen from directly above, full boot visible, laces, scuffed round toe pointing straight up in the picture. The leg is vertical in the frame and centred, free grey floor to the left and right and above the toe. No shadow on the floor. Photorealistic. No text."
+ },
+ "carpet_paint": {
+  "size": "2048x2048",
+  "references": [
+   "carpet_real",
+   "style"
+  ],
+  "prompt": "Repaint the first attached picture as a hand painted background swatch of a 1990s Japanese theatrical cel animation, in the manner of the painted areas of the second attached picture: opaque gouache on paper, visible directional brush strokes, slightly uneven pigment, simplified shapes, no photographic detail at all. Keep every shape in exactly the same place and size as in the first picture, same framing, straight-on, flat and evenly lit, no vignette, edge to edge. No text. It is an old brown carpet: short dry brush strokes in umber, burnt sienna and ochre, broad flat areas of one tone, a few darker damp patches."
+ },
+ "ceil_paint": {
+  "size": "1024x1024",
+  "references": [
+   "ceil_real",
+   "style"
+  ],
+  "prompt": "Repaint the first attached picture as a hand painted background swatch of a 1990s Japanese theatrical cel animation, in the manner of the painted areas of the second attached picture: opaque gouache on paper, visible directional brush strokes, slightly uneven pigment, simplified shapes, no photographic detail at all. Keep every shape in exactly the same place and size as in the first picture, same framing, straight-on, flat and evenly lit, no vignette, edge to edge. No text. It is one cream yellow ceiling tile: almost flat warm ochre cream with a few soft strokes and only a hint of the small holes."
+ },
+ "fig_back": {
+  "size": "1024x1536",
+  "references": [
+   "fig"
+  ],
+  "prompt": "The same man in the same pose, clothes, scale and light as in the attached picture, seen exactly from behind. The hood lies folded on his back. Whole body visible with margin, plain light grey background. Photorealistic. No text."
+ }
+}
