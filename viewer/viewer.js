@@ -66,9 +66,9 @@ vec3 lampSpec(vec3 N, vec3 V, vec3 f0, float rough, float side) {
 }
 `;
 
-function patch(m, { lit = false, water = false } = {}) {
+function patch(m, { lit = false, water = false, bend = null } = {}) {
   m.onBeforeCompile = s => {
-    Object.assign(s.uniforms, U);
+    Object.assign(s.uniforms, U); if (bend) spaces.shader(s, bend);
     s.vertexShader = s.vertexShader
       .replace('#include <common>', `#include <common>\n varying vec3 vWorld; varying vec3 vBaked; ${lit ? 'attribute vec4 _light;' : ''}`)
       .replace('#include <fog_vertex>', `#include <fog_vertex>\n vWorld = (modelMatrix * vec4(transformed, 1.)).xyz; vBaked = ${lit ? '_light.rgb' : 'vec3(0.)'};`);
@@ -100,7 +100,7 @@ function patch(m, { lit = false, water = false } = {}) {
         if (trainLight > 0.) { vec3 tl = vec3(clamp(vWorld.x, trainPos.x - 1.2, trainPos.x + 1.2), 1.2, clamp(vWorld.z, trainPos.z - trainPos.y, trainPos.z)) - vWorld; float td = length(tl); irradiance += vec3(1., .86, .62) * trainLight * max(dot(wN, tl / td), 0.) / (td * td + 1.); }`);
     m.userData.shader = s;
   };
-  m.customProgramCacheKey = () => `map:${lit}:${water}`;
+  m.customProgramCacheKey = () => `map:${lit}:${water}:${bend}`;
   m.needsUpdate = true;
 }
 
@@ -110,8 +110,9 @@ const load = (path, bar) => new Promise((ok, no) => gltf.load(base + path, ok, e
 const cfg = await fetch(base + 'scene.json').then(r => { if (!r.ok) throw new Error(`scene.json: ${r.status}`); return r.json(); });
 const tex = new THREE.TextureLoader();
 $('name').textContent = cfg.title || mapName;
-const [station, solid, lightmap] = await Promise.all([load(cfg.files.map, true), load(cfg.files.collision), cfg.files.lightmap ? tex.loadAsync(base + cfg.files.lightmap) : null]);
-if (lightmap) { lightmap.flipY = false; lightmap.channel = 1; lightmap.colorSpace = THREE.SRGBColorSpace; lightmap.anisotropy = 8; lightmap.generateMipmaps = true; lightmap.minFilter = THREE.LinearMipmapLinearFilter; }
+const sheets = cfg.files.lightmaps || (cfg.files.lightmap ? [{ file: cfg.files.lightmap, scale: cfg.lightmap_scale }] : []);   // several sheets: the first one whose "nodes" prefix fits the object
+const [station, solid, spaces, ...lightmaps] = await Promise.all([load(cfg.files.map, true), load(cfg.files.collision), cfg.spaces ? import('./spaces.js').then(m => m.create({ THREE, cfg, base, load, U })) : null, ...sheets.map(s => tex.loadAsync(base + s.file))]);
+for (const lightmap of lightmaps) { lightmap.flipY = false; lightmap.channel = 1; lightmap.colorSpace = THREE.SRGBColorSpace; lightmap.anisotropy = 8; lightmap.generateMipmaps = true; lightmap.minFilter = THREE.LinearMipmapLinearFilter; }
 
 const R = cfg.lamp;
 if (R) {
@@ -124,26 +125,26 @@ if (cfg.far) { camera.far = cfg.far; camera.updateProjectionMatrix(); } U.refLig
 
 if (cfg.passage_lamp) U.spot.value.set(...cfg.passage_lamp);
 const seen = new Map(); let water = []; const aniso = renderer.capabilities.getMaxAnisotropy();
-station.scene.traverse(o => {
-  if (!o.isMesh) return;
-  const g = o.geometry, lit = !!g.attributes._light, mapped = !lit && !!g.attributes.uv1 && !!lightmap, isWater = /water/.test(o.material.name + o.name) || /overlay/.test(o.material.name) || (cfg.mirror_objects || []).some(n => n === o.name || n === o.parent?.name);
-  const key = `${o.material.uuid}:${lit}:${mapped}:${isWater}`;
+function dress(o, bend = null) {
+  const g = o.geometry, lit = !!g.attributes._light, sheet = !lit && !!g.attributes.uv1 ? sheets.findIndex(s => !s.nodes || s.nodes.some(n => o.name.startsWith(n))) : -1, mapped = sheet >= 0, isWater = /water/.test(o.material.name + o.name) || /overlay/.test(o.material.name) || (cfg.mirror_objects || []).some(n => n === o.name || n === o.parent?.name);
+  const key = `${o.material.uuid}:${lit}:${sheet}:${isWater}:${bend}`;
   if (!seen.has(key)) {
     const m = o.material.clone();
-    if (mapped) { m.lightMap = lightmap; m.lightMapIntensity = Math.PI * cfg.lightmap_scale; }
+    if (mapped) { m.lightMap = lightmaps[sheet]; m.lightMapIntensity = Math.PI * sheets[sheet].scale; }
     for (const k of ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'emissiveMap']) if (m[k]) m[k].anisotropy = Math.min(aniso, 8);
     if (m.transparent) { m.depthWrite = false; if (isWater) { m.polygonOffset = true; m.polygonOffsetFactor = -1; m.polygonOffsetUnits = -2; } }
-    patch(m, { lit, water: isWater }); seen.set(key, m);
+    patch(m, { lit, water: isWater, bend }); seen.set(key, m);
   }
-  o.material = seen.get(key); o.matrixAutoUpdate = false; o.updateMatrix(); if (isWater) { water.push(o); o.renderOrder = 1; }
-});
-scene.add(station.scene); station.scene.updateMatrixWorld(true);
+  if (isWater) water.push(o); return seen.get(key);
+}
+station.scene.traverse(o => { if (!o.isMesh) return; o.material = dress(o, spaces?.modeOf(o)); o.matrixAutoUpdate = false; o.updateMatrix(); if (water.includes(o)) o.renderOrder = 1; });
+scene.add(station.scene); station.scene.updateMatrixWorld(true); if (spaces) await spaces.attach(station.scene, dress, scene);
 // the map again, larger by a fixed factor around a fixed point, for places that contain themselves
 const lids = []; if (cfg.lid) station.scene.traverse(o => { if (cfg.lid.nodes.includes(o.name)) lids.push(o); });
 if (cfg.nested) { const q = station.scene.clone(true), k = cfg.nested.scale, f = cfg.nested.fixed_point; q.scale.setScalar(k); q.position.set(...f.map(v => v * (1 - k))); q.traverse(o => { if (cfg.lid?.nodes.includes(o.name)) lids.push(o); }); scene.add(q); q.updateMatrixWorld(true); }
 let lidOpen = false, lidAngle = 0; const moveLid = dt => { if (!lids.length) return; const to = lidOpen ? cfg.lid.max : 0; if (Math.abs(to - lidAngle) < 1e-4) return; lidAngle += Math.sign(to - lidAngle) * Math.min(Math.abs(to - lidAngle), dt * cfg.lid.speed); for (const o of lids) { o.rotation.x = -lidAngle; o.updateMatrixWorld(true); } };
-for (const [id, on] of [['train', cfg.train], ['lid', cfg.lid]]) document.querySelectorAll(`.${id}`).forEach(e => { e.hidden = !on; });
-const octree = new Octree(); solid.scene.updateMatrixWorld(true); octree.fromGraphNode(solid.scene);
+for (const [id, on] of [['train', cfg.train], ['lid', cfg.lid], ['spaces', cfg.spaces]]) document.querySelectorAll(`.${id}`).forEach(e => { e.hidden = !on; });
+const octree = new Octree(); solid.scene.updateMatrixWorld(true); const moving = []; solid.scene.traverse(o => { if ((cfg.spaces?.drum.collision || []).some(n => o.name.startsWith(n))) moving.push(o); }); moving.forEach(o => o.removeFromParent()); octree.fromGraphNode(solid.scene);   // the drum turns, spaces.js handles it
 
 // ------------------------------------------------------------------ reflections
 const cubeRT = new THREE.WebGLCubeRenderTarget(512, { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter });
@@ -179,13 +180,13 @@ function put(x, y, z, yaw, pitch = 0) { body.start.set(x, y + RAD + .01, z); bod
 put(...spawn, look);
 const lock = new PointerLockControls(camera, renderer.domElement); lock.pointerSpeed = 0.8;
 $('enter').addEventListener('click', () => { hum(); lock.lock(); }); lock.addEventListener('lock', () => document.body.classList.add('walking')); lock.addEventListener('unlock', () => document.body.classList.remove('walking'));
-addEventListener('keydown', e => { if (e.repeat) return; keys.add(e.code); if (e.code === 'KeyR') put(...spawn, look); if (e.code === 'KeyT') callTrain(); if (e.code === 'KeyL') lidOpen = !lidOpen; if (e.code === 'KeyM' && audio) audio.state === 'running' ? audio.suspend() : audio.resume(); });
+addEventListener('keydown', e => { if (e.repeat) return; keys.add(e.code); if (e.code === 'KeyR') { spaces?.reset(); put(...spawn, look); } if (e.code === 'KeyT') callTrain(); if (e.code === 'KeyL') lidOpen = !lidOpen; spaces?.key(e.code, camera); if (e.code === 'KeyM' && audio) audio.state === 'running' ? audio.suspend() : audio.resume(); });
 addEventListener('keyup', e => keys.delete(e.code)); addEventListener('blur', () => keys.clear());
 function step(dt) {
   const f = new THREE.Vector3(); camera.getWorldDirection(f); f.y = 0; f.normalize(); const r = new THREE.Vector3(-f.z, 0, f.x); const k = (a, b) => (keys.has(a) || keys.has(b) ? 1 : 0); const a = k('KeyW', 'ArrowUp') - k('KeyS', 'ArrowDown'), b = k('KeyD', 'ArrowRight') - k('KeyA', 'ArrowLeft'); const v = (keys.has('ShiftLeft') ? 3.6 : 1.7), want = f.multiplyScalar(a).addScaledVector(r, b); if (want.lengthSq() > 1) want.normalize(); want.multiplyScalar(v);
   const q = 1 - Math.exp(-dt * 10); vel.x += (want.x - vel.x) * q; vel.z += (want.z - vel.z) * q; vel.y = ground ? Math.max(vel.y, -.5) : vel.y - 9.8 * dt; if (ground && keys.has('Space')) { vel.y = 4.9; ground = false; }
   body.translate(new THREE.Vector3().copy(vel).multiplyScalar(dt)); const hit = octree.capsuleIntersect(body); ground = false; if (hit) { ground = hit.normal.y > .5; if (!ground) vel.addScaledVector(hit.normal, -hit.normal.dot(vel)); else vel.y = -.4; body.translate(hit.normal.multiplyScalar(hit.depth)); }
-  if (body.end.y < -20) put(...spawn, look); const sp = Math.hypot(vel.x, vel.z); bob += dt * sp * 4.4; camera.position.copy(body.end); camera.position.y += Math.sin(bob) * .010 * Math.min(sp, 2);
+  if (body.end.y < -20) put(...spawn, look); if (spaces?.update(dt, body, vel, RAD) === 'start') { spaces.reset(); put(...spawn, look); } const sp = Math.hypot(vel.x, vel.z); bob += dt * sp * 4.4; camera.position.copy(body.end); camera.position.y += Math.sin(bob) * .010 * Math.min(sp, 2);
 }
 
 // ------------------------------------------------------------------ train (separate props put together here)
@@ -212,8 +213,8 @@ function hum() {
 
 // ------------------------------------------------------------------ loop
 const clock = new THREE.Clock(); let frames = 0, acc = 0; const shots = cfg.views || {};
-function draw() { camera.updateMatrixWorld(); renderer.info.reset(); mirror(); composer.render(); }
-function loop() { const dt = Math.min(clock.getDelta(), 1 / 30); if (!document.hidden && !window.hold) { for (let i = 0; i < 3; i++) step(dt / 3); runTrain(dt); moveLid(dt); draw(); acc += dt; if (++frames % 60 === 0) { window.stats = { fps: 60 / acc, calls: renderer.info.render.calls, triangles: renderer.info.render.triangles }; acc = 0; } } requestAnimationFrame(loop); }
-window.viewer = { THREE, scene, camera, renderer, U, put, draw, step, keys, body, shots, callTrain, cfg, bloom, octree, lid(a) { lidAngle = a; for (const o of lids) { o.rotation.x = -a; o.updateMatrixWorld(true); } }, view(n) { const v = shots[n]; camera.position.set(...v.pos); camera.rotation.set(v.pitch, v.yaw, 0); if (v.fov) { camera.fov = v.fov; camera.updateProjectionMatrix(); } } };
+function draw() { let back = null; if (spaces) { spaces.apply(); back = spaces.bendCamera(camera); renderer.toneMappingExposure = (cfg.exposure ?? 1) * spaces.fade(); } camera.updateMatrixWorld(); renderer.info.reset(); mirror(); composer.render(); if (back) { back(); camera.updateMatrixWorld(); } }
+function loop() { const dt = Math.min(clock.getDelta(), 1 / 30); if (!document.hidden && !window.hold) { for (let i = 0; i < 3; i++) step(dt / 3); runTrain(dt); moveLid(dt); spaces?.tick(dt); draw(); acc += dt; if (++frames % 60 === 0) { window.stats = { fps: 60 / acc, calls: renderer.info.render.calls, triangles: renderer.info.render.triangles }; acc = 0; } } requestAnimationFrame(loop); }
+window.viewer = { THREE, scene, camera, renderer, U, put, draw, step, keys, body, shots, callTrain, cfg, bloom, octree, spaces, lid(a) { lidAngle = a; for (const o of lids) { o.rotation.x = -a; o.updateMatrixWorld(true); } }, view(n) { const v = shots[n]; spaces?.set(v.state, camera); camera.position.set(...v.pos); camera.rotation.set(v.pitch, v.yaw, 0); if (v.fov) { camera.fov = v.fov; camera.updateProjectionMatrix(); } } };
 if (query.get('view') && shots[query.get('view')]) { window.hold = true; document.body.classList.add('walking'); viewer.view(query.get('view')); draw(); draw(); }
 $('load').remove(); $('enter').hidden = false; document.body.dataset.ready = '1'; loop();
