@@ -1,5 +1,7 @@
 # The High Path
 
+[Watch the 9 minute walk on MUSE MODE](https://www.youtube.com/watch?v=wSYAosBIj28)
+
 A royal tomb of the Joseon kings in autumn, and nobody has come for a long time. Behind the red gate the stone path is split. The high side is for the spirits, the low side is for the living. The road goes on through the maples to the lodge of the keeper, where the kitchen fire is burning, and to a pond of dry lotus. At the blue hour the low side is gone and there are houses behind the hill. At night the stone figures have left their places, and a third mound with an apartment door stands on the maple road.
 
 The place is invented. The layout and the buildings follow the royal tombs of the Joseon dynasty in Korea, above all Jangneung in Gimpo.
