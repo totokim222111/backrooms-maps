@@ -1,0 +1,1331 @@
+{
+ "title": "Level Water",
+ "walker": "level-water-liner",
+ "files": {
+  "ship": "ship.glb",
+  "dry_ship": "dry_ship.glb",
+  "hull": "hull.glb",
+  "passengers": "passengers.glb",
+  "collision": "ship_collision.glb",
+  "dry_collision": "dry_ship_collision.glb"
+ },
+ "units": "metres",
+ "up": "Y",
+ "note": "The frame of the ship: +X starboard, +Y up when she stands straight, -Z aft. Origin: the water of the pool, in the middle of the ship, at the bow end of the hall. Blender x, y, z -> glTF x, z, -y",
+ "roll": {
+  "module": "water/level.js",
+  "axis": [
+   0,
+   0,
+   -1
+  ],
+  "comment": "Turn the whole ship about this axis by `roll` (starboard side down is +) and leave gravity and the water alone, or keep the ship still and use the up vector (-sin roll, cos roll, 0). Both are the same",
+  "hold": [
+   0,
+   35,
+   90,
+   180
+  ],
+  "speed": {
+   "slow": 0.035,
+   "fall": 0.6
+  }
+ },
+ "water": {
+  "comment": "The water never turns. Its surface always goes through the origin, square to the up vector: dot(up, p) = 0. Whatever of the hall is below that plane is under water. The passages have a level of their own (passage_level)",
+  "level": 0.0,
+  "absorb": [
+   0.2,
+   0.032,
+   0.028
+  ],
+  "scatter": [
+   0.0035,
+   0.019,
+   0.017
+  ],
+  "passage_level": {
+   "roll_from": 20,
+   "dry": -99
+  },
+  "second_ship": {
+   "lean": 0.575,
+   "comment": "The second ship stands straight, but the water in her still leans as if she had rolled by this angle. Use it in place of roll for the plane, and keep gravity straight"
+  }
+ },
+ "capsule": {
+  "height": 1.8,
+  "radius": 0.35
+ },
+ "sizes": {
+  "hall": {
+   "x": [
+    -22,
+    22
+   ],
+   "y": [
+    0.3,
+    34
+   ],
+   "z": [
+    -104,
+    0
+   ]
+  },
+  "pool": {
+   "x": [
+    -9,
+    9
+   ],
+   "z": [
+    -80,
+    -22
+   ],
+   "depth": [
+    1.4,
+    4.6
+   ]
+  },
+  "passage": {
+   "width": 2.2,
+   "height": 2.5
+  },
+  "cabin_doors": {
+   "width": 0.94,
+   "height": 2.09
+  },
+  "great_doors": {
+   "width": 3.4,
+   "height": 3.32
+  },
+  "stair": {
+   "width": 12,
+   "steps": 22
+  }
+ },
+ "operators": [
+  {
+   "name": "clinometer",
+   "node": "clinometer_needle",
+   "position": [
+    0.0,
+    9.6,
+    -103.7
+   ],
+   "use": "turn the needle by -roll about +Z: it always hangs"
+  },
+  {
+   "name": "chandeliers",
+   "nodes": [
+    "chandelier_0",
+    "chandelier_1",
+    "chandelier_2",
+    "chandelier_3",
+    "chandelier_4"
+   ],
+   "hooks": [
+    [
+     0.0,
+     34.0,
+     -13.0
+    ],
+    [
+     0.0,
+     34.0,
+     -32.5
+    ],
+    [
+     0.0,
+     34.0,
+     -52.0
+    ],
+    [
+     0.0,
+     34.0,
+     -71.5
+    ],
+    [
+     0.0,
+     34.0,
+     -91.0
+    ]
+   ],
+   "use": "hang along gravity from the hook, at most 48 degrees out of the straight"
+  },
+  {
+   "name": "hatches",
+   "nodes": [
+    "hatch_0",
+    "hatch_1",
+    "hatch_2",
+    "hatch_3",
+    "hatch_4",
+    "hatch_5",
+    "hatch_6",
+    "hatch_7",
+    "hatch_8",
+    "hatch_9",
+    "hatch_10"
+   ],
+   "use": "doors of the port passage. On her side they are the floor; number 5 gives way at roll 90"
+  },
+  {
+   "name": "door",
+   "node": "door_starboard",
+   "use": "stands open towards the balcony"
+  },
+  {
+   "name": "great_doors",
+   "nodes": [
+    "great_door_left",
+    "great_door_right"
+   ],
+   "use": "slide or swing open to the lounge in the second ship"
+  },
+  {
+   "name": "loose_things",
+   "nodes": [
+    "deck_bed_0",
+    "deck_bed_1",
+    "deck_bed_2",
+    "deck_bed_3",
+    "deck_bed_4",
+    "deck_bed_5",
+    "deck_bed_6",
+    "deck_bed_7",
+    "deck_bed_8",
+    "deck_bed_9",
+    "deck_bed_10",
+    "deck_bed_11",
+    "deck_bed_12",
+    "deck_bed_13",
+    "table",
+    "piano",
+    "life_ring_0",
+    "life_ring_1",
+    "life_ring_2",
+    "life_ring_3"
+   ],
+   "use": "slide from roll 12 on; the rings float"
+  }
+ ],
+ "exit": {
+  "ship": 1,
+  "position": [
+   0.0,
+   3.96,
+   -133.5
+  ],
+  "radius": 2.5
+ },
+ "bounds": {
+  "min": [
+   -32,
+   -20,
+   -140
+  ],
+  "max": [
+   32,
+   38,
+   8
+  ],
+  "comment": "outside of this: back to the last checkpoint"
+ },
+ "light": {
+  "volumes": [
+   {
+    "name": "hall",
+    "file": "light/hall.bin",
+    "size": [
+     21,
+     18,
+     49
+    ],
+    "origin": [
+     -21.5,
+     -4.2,
+     -104.0
+    ],
+    "step": 2.15,
+    "groups": [
+     "wall_lamps",
+     "pool_lamps",
+     "chandeliers_hanging_straight",
+     "chandeliers_35_to_starboard",
+     "chandeliers_35_to_port",
+     "office_lamps"
+    ]
+   },
+   {
+    "name": "passage_starboard",
+    "file": "light/passage_starboard.bin",
+    "size": [
+     4,
+     4,
+     127
+    ],
+    "origin": [
+     22.75,
+     4.25,
+     -83.75
+    ],
+    "step": 0.7,
+    "groups": [
+     "passage_lamps"
+    ]
+   },
+   {
+    "name": "passage_across",
+    "file": "light/passage_across.bin",
+    "size": [
+     72,
+     4,
+     4
+    ],
+    "origin": [
+     -24.7,
+     4.25,
+     2.35
+    ],
+    "step": 0.7,
+    "groups": [
+     "passage_lamps"
+    ]
+   },
+   {
+    "name": "passage_port",
+    "file": "light/passage_port.bin",
+    "size": [
+     4,
+     4,
+     93
+    ],
+    "origin": [
+     -24.7,
+     4.25,
+     -59.95
+    ],
+    "step": 0.7,
+    "groups": [
+     "passage_lamps"
+    ]
+   },
+   {
+    "name": "cabin",
+    "file": "light/cabin.bin",
+    "size": [
+     6,
+     4,
+     7
+    ],
+    "origin": [
+     25.15,
+     4.2,
+     -48.6
+    ],
+    "step": 0.7,
+    "groups": [
+     "passage_lamps"
+    ]
+   },
+   {
+    "name": "stern",
+    "file": "light/stern.bin",
+    "size": [
+     17,
+     6,
+     20
+    ],
+    "origin": [
+     -13.2,
+     4.3,
+     -136.35
+    ],
+    "step": 1.65,
+    "groups": [
+     "lounge_lamps",
+     "terrace_lamps"
+    ]
+   }
+  ],
+  "layout": "half float RGB, x fastest, then y, then z. for every light source (groups) seven slabs: light arriving on a surface that faces +x -x +y -y +z -z, and the mean",
+  "vertex": "_LIGHT0.. are RGBE bytes per vertex: colour = rgb / 255 * 2^(e - 128). ship.glb: hall 0 wall lamps, 1 pool lamps, 2 3 4 chandeliers (straight, 35 to starboard, 35 to port); passages 0. dry_ship.glb: hall 0 office lamps, stern 0 lounge and 1 terrace. hull.glb: 0 lit windows",
+  "mix": "chandeliers: blend 2 with 3 (roll above 0) or 4 (roll below 0) by |roll| / 35 degrees"
+ },
+ "layers": [
+  "wallpaper",
+  "paint",
+  "teak",
+  "walnut",
+  "carpet",
+  "pile",
+  "tile",
+  "deck",
+  "fine",
+  "cloth",
+  "board"
+ ],
+ "materials": [
+  "paint",
+  "teak",
+  "walnut",
+  "carpet",
+  "pile",
+  "wallpaper",
+  "tile",
+  "deck",
+  "brass",
+  "steel",
+  "chrome",
+  "black",
+  "rubber",
+  "porcelain",
+  "cloth",
+  "paper",
+  "glassdark",
+  "emit",
+  "crystal",
+  "plaster",
+  "ceil",
+  "leaf",
+  "ivory",
+  "hullred",
+  "hullblack",
+  "plastic",
+  "mirror",
+  "grate",
+  "cream",
+  "wood",
+  "oxide",
+  "cardb"
+ ],
+ "bytes": [
+  69655964,
+  50512152,
+  8060700,
+  4570244
+ ],
+ "surfaces": {
+  "first": [
+   {
+    "layer": 1,
+    "tile": 2.3,
+    "col": [
+     1,
+     1,
+     1
+    ],
+    "rough": -1,
+    "metal": 0,
+    "bump": 1.0
+   },
+   {
+    "layer": 2,
+    "tile": 1.15,
+    "col": [
+     0.92,
+     0.88,
+     0.84
+    ],
+    "rough": -1,
+    "metal": 0,
+    "bump": 1.2
+   },
+   {
+    "layer": 3,
+    "tile": 1.5,
+    "col": [
+     1,
+     1,
+     1
+    ],
+    "rough": -1,
+    "metal": 0,
+    "bump": 0.5
+   },
+   {
+    "layer": 4,
+    "tile": 1.05,
+    "col": [
+     1,
+     1,
+     1
+    ],
+    "rough": -1,
+    "metal": 0,
+    "bump": 1.6
+   },
+   {
+    "layer": 5,
+    "tile": 1.8,
+    "col": [
+     1,
+     1,
+     1
+    ],
+    "rough": -1,
+    "metal": 0,
+    "bump": 1.8
+   },
+   {
+    "layer": 0,
+    "tile": 1.35,
+    "col": [
+     1,
+     1,
+     1
+    ],
+    "rough": -1,
+    "metal": 0,
+    "bump": 1.3
+   },
+   {
+    "layer": 6,
+    "tile": 1.2,
+    "col": [
+     1,
+     1,
+     1
+    ],
+    "rough": -1,
+    "metal": 0,
+    "bump": 1.0
+   },
+   {
+    "layer": 7,
+    "tile": 1.6,
+    "col": [
+     1,
+     1,
+     1
+    ],
+    "rough": -1,
+    "metal": 0,
+    "bump": 0.9
+   },
+   {
+    "layer": 8,
+    "tile": 0.5,
+    "col": [
+     1.0,
+     0.72,
+     0.34
+    ],
+    "rough": 0.26,
+    "metal": 1,
+    "bump": 0.8
+   },
+   {
+    "layer": 8,
+    "tile": 0.45,
+    "col": [
+     0.72,
+     0.73,
+     0.76
+    ],
+    "rough": 0.34,
+    "metal": 1,
+    "bump": 0.9
+   },
+   {
+    "layer": 8,
+    "tile": 0.9,
+    "col": [
+     1.02,
+     1.02,
+     1.05
+    ],
+    "rough": 0.1,
+    "metal": 1,
+    "bump": 0.5
+   },
+   {
+    "layer": 8,
+    "tile": 0.7,
+    "col": [
+     0.035,
+     0.035,
+     0.038
+    ],
+    "rough": 0.4,
+    "metal": 0,
+    "bump": 1.0
+   },
+   {
+    "layer": 5,
+    "tile": 0.3,
+    "col": [
+     0.1,
+     0.1,
+     0.1
+    ],
+    "rough": 0.65,
+    "metal": 0,
+    "bump": 0.5
+   },
+   {
+    "layer": 10,
+    "tile": 1.9,
+    "col": [
+     0.96,
+     0.94,
+     0.88
+    ],
+    "rough": 0.16,
+    "metal": 0,
+    "bump": 0.5
+   },
+   {
+    "layer": 9,
+    "tile": 0.24,
+    "col": [
+     1.3,
+     1.3,
+     1.3
+    ],
+    "rough": 0.9,
+    "metal": 0,
+    "bump": 1.2
+   },
+   {
+    "layer": 10,
+    "tile": 0.5,
+    "col": [
+     1,
+     1,
+     1
+    ],
+    "rough": 0.62,
+    "metal": 0,
+    "bump": 1.0
+   },
+   {
+    "layer": 8,
+    "tile": 1.0,
+    "col": [
+     0.02,
+     0.022,
+     0.025
+    ],
+    "rough": 0.06,
+    "metal": 0,
+    "bump": 0.3
+   },
+   {
+    "layer": 8,
+    "tile": 1.0,
+    "col": [
+     0.6,
+     0.6,
+     0.6
+    ],
+    "rough": 0.3,
+    "metal": 0,
+    "bump": 0.2
+   },
+   {
+    "layer": 8,
+    "tile": 1.0,
+    "col": [
+     0.9,
+     0.9,
+     0.9
+    ],
+    "rough": 0.04,
+    "metal": 0,
+    "bump": 0.1
+   },
+   {
+    "layer": 10,
+    "tile": 2.2,
+    "col": [
+     0.93,
+     0.9,
+     0.82
+    ],
+    "rough": 0.72,
+    "metal": 0,
+    "bump": 1.2
+   },
+   {
+    "layer": 10,
+    "tile": 1.2,
+    "col": [
+     0.93,
+     0.92,
+     0.88
+    ],
+    "rough": 0.5,
+    "metal": 0,
+    "bump": 0.6
+   },
+   {
+    "layer": 9,
+    "tile": 0.5,
+    "col": [
+     0.12,
+     0.26,
+     0.09
+    ],
+    "rough": 0.42,
+    "metal": 0,
+    "bump": 0.7
+   },
+   {
+    "layer": 10,
+    "tile": 0.8,
+    "col": [
+     1.0,
+     0.96,
+     0.86
+    ],
+    "rough": 0.32,
+    "metal": 0,
+    "bump": 0.4
+   },
+   {
+    "layer": 1,
+    "tile": 5.5,
+    "col": [
+     0.62,
+     0.15,
+     0.11
+    ],
+    "rough": 0.5,
+    "metal": 0,
+    "bump": 1.2
+   },
+   {
+    "layer": 1,
+    "tile": 5.5,
+    "col": [
+     0.06,
+     0.062,
+     0.068
+    ],
+    "rough": 0.46,
+    "metal": 0,
+    "bump": 1.4
+   },
+   {
+    "layer": 8,
+    "tile": 0.8,
+    "col": [
+     1.0,
+     0.99,
+     0.95
+    ],
+    "rough": 0.24,
+    "metal": 0,
+    "bump": 0.12
+   },
+   {
+    "layer": 8,
+    "tile": 1.0,
+    "col": [
+     0.62,
+     0.62,
+     0.6
+    ],
+    "rough": 0.05,
+    "metal": 1,
+    "bump": 0.15
+   },
+   {
+    "layer": 8,
+    "tile": 0.4,
+    "col": [
+     0.3,
+     0.31,
+     0.32
+    ],
+    "rough": 0.45,
+    "metal": 1,
+    "bump": 1.0
+   },
+   {
+    "layer": 1,
+    "tile": 1.7,
+    "col": [
+     1.0,
+     0.97,
+     0.9
+    ],
+    "rough": 0.3,
+    "metal": 0,
+    "bump": 0.55
+   },
+   {
+    "layer": 2,
+    "tile": 0.7,
+    "col": [
+     0.6,
+     0.5,
+     0.4
+    ],
+    "rough": 0.6,
+    "metal": 0,
+    "bump": 1.3
+   },
+   {
+    "layer": 1,
+    "tile": 2.0,
+    "col": [
+     0.55,
+     0.22,
+     0.12
+    ],
+    "rough": 0.7,
+    "metal": 0,
+    "bump": 1.4
+   },
+   {
+    "layer": 10,
+    "tile": 0.9,
+    "col": [
+     0.62,
+     0.46,
+     0.3
+    ],
+    "rough": 0.8,
+    "metal": 0,
+    "bump": 1.2
+   }
+  ],
+  "second": [
+   {
+    "layer": 1,
+    "tile": 2.3,
+    "col": [
+     1.0,
+     0.95,
+     0.78
+    ],
+    "rough": -1,
+    "metal": 0,
+    "bump": 1.0
+   },
+   {
+    "layer": 2,
+    "tile": 1.15,
+    "col": [
+     0.92,
+     0.86,
+     0.74
+    ],
+    "rough": -1,
+    "metal": 0,
+    "bump": 1.2
+   },
+   {
+    "layer": 0,
+    "tile": 1.35,
+    "col": [
+     1,
+     1,
+     1
+    ],
+    "rough": -1,
+    "metal": 0,
+    "bump": 1.3
+   },
+   {
+    "layer": 5,
+    "tile": 1.8,
+    "col": [
+     1,
+     1,
+     1
+    ],
+    "rough": -1,
+    "metal": 0,
+    "bump": 1.8
+   },
+   {
+    "layer": 5,
+    "tile": 1.8,
+    "col": [
+     1,
+     1,
+     1
+    ],
+    "rough": -1,
+    "metal": 0,
+    "bump": 1.8
+   },
+   {
+    "layer": 0,
+    "tile": 1.35,
+    "col": [
+     1,
+     1,
+     1
+    ],
+    "rough": -1,
+    "metal": 0,
+    "bump": 1.3
+   },
+   {
+    "layer": 6,
+    "tile": 1.2,
+    "col": [
+     1,
+     1,
+     1
+    ],
+    "rough": -1,
+    "metal": 0,
+    "bump": 1.0
+   },
+   {
+    "layer": 5,
+    "tile": 1.8,
+    "col": [
+     1,
+     1,
+     1
+    ],
+    "rough": -1,
+    "metal": 0,
+    "bump": 1.8
+   },
+   {
+    "layer": 8,
+    "tile": 0.5,
+    "col": [
+     1.0,
+     0.72,
+     0.34
+    ],
+    "rough": 0.26,
+    "metal": 1,
+    "bump": 0.8
+   },
+   {
+    "layer": 8,
+    "tile": 0.45,
+    "col": [
+     0.72,
+     0.73,
+     0.76
+    ],
+    "rough": 0.34,
+    "metal": 1,
+    "bump": 0.9
+   },
+   {
+    "layer": 8,
+    "tile": 0.9,
+    "col": [
+     1.02,
+     1.02,
+     1.05
+    ],
+    "rough": 0.1,
+    "metal": 1,
+    "bump": 0.5
+   },
+   {
+    "layer": 8,
+    "tile": 0.7,
+    "col": [
+     0.035,
+     0.035,
+     0.038
+    ],
+    "rough": 0.4,
+    "metal": 0,
+    "bump": 1.0
+   },
+   {
+    "layer": 5,
+    "tile": 0.3,
+    "col": [
+     0.1,
+     0.1,
+     0.1
+    ],
+    "rough": 0.65,
+    "metal": 0,
+    "bump": 0.5
+   },
+   {
+    "layer": 10,
+    "tile": 1.9,
+    "col": [
+     0.96,
+     0.94,
+     0.88
+    ],
+    "rough": 0.16,
+    "metal": 0,
+    "bump": 0.5
+   },
+   {
+    "layer": 9,
+    "tile": 0.24,
+    "col": [
+     1.3,
+     1.3,
+     1.3
+    ],
+    "rough": 0.9,
+    "metal": 0,
+    "bump": 1.2
+   },
+   {
+    "layer": 10,
+    "tile": 0.5,
+    "col": [
+     1,
+     1,
+     1
+    ],
+    "rough": 0.62,
+    "metal": 0,
+    "bump": 1.0
+   },
+   {
+    "layer": 8,
+    "tile": 1.0,
+    "col": [
+     0.02,
+     0.022,
+     0.025
+    ],
+    "rough": 0.06,
+    "metal": 0,
+    "bump": 0.3
+   },
+   {
+    "layer": 8,
+    "tile": 1.0,
+    "col": [
+     0.6,
+     0.6,
+     0.6
+    ],
+    "rough": 0.3,
+    "metal": 0,
+    "bump": 0.2
+   },
+   {
+    "layer": 8,
+    "tile": 1.0,
+    "col": [
+     0.9,
+     0.9,
+     0.9
+    ],
+    "rough": 0.04,
+    "metal": 0,
+    "bump": 0.1
+   },
+   {
+    "layer": 10,
+    "tile": 2.2,
+    "col": [
+     0.95,
+     0.9,
+     0.74
+    ],
+    "rough": 0.75,
+    "metal": 0,
+    "bump": 1.2
+   },
+   {
+    "layer": 10,
+    "tile": 1.2,
+    "col": [
+     0.93,
+     0.92,
+     0.88
+    ],
+    "rough": 0.5,
+    "metal": 0,
+    "bump": 0.6
+   },
+   {
+    "layer": 9,
+    "tile": 0.5,
+    "col": [
+     0.12,
+     0.26,
+     0.09
+    ],
+    "rough": 0.42,
+    "metal": 0,
+    "bump": 0.7
+   },
+   {
+    "layer": 10,
+    "tile": 0.8,
+    "col": [
+     1.0,
+     0.96,
+     0.86
+    ],
+    "rough": 0.32,
+    "metal": 0,
+    "bump": 0.4
+   },
+   {
+    "layer": 1,
+    "tile": 5.5,
+    "col": [
+     0.62,
+     0.15,
+     0.11
+    ],
+    "rough": 0.5,
+    "metal": 0,
+    "bump": 1.2
+   },
+   {
+    "layer": 1,
+    "tile": 5.5,
+    "col": [
+     0.06,
+     0.062,
+     0.068
+    ],
+    "rough": 0.46,
+    "metal": 0,
+    "bump": 1.4
+   },
+   {
+    "layer": 8,
+    "tile": 0.8,
+    "col": [
+     1.0,
+     0.99,
+     0.95
+    ],
+    "rough": 0.24,
+    "metal": 0,
+    "bump": 0.12
+   },
+   {
+    "layer": 8,
+    "tile": 1.0,
+    "col": [
+     0.62,
+     0.62,
+     0.6
+    ],
+    "rough": 0.05,
+    "metal": 1,
+    "bump": 0.15
+   },
+   {
+    "layer": 8,
+    "tile": 0.4,
+    "col": [
+     0.3,
+     0.31,
+     0.32
+    ],
+    "rough": 0.45,
+    "metal": 1,
+    "bump": 1.0
+   },
+   {
+    "layer": 1,
+    "tile": 1.7,
+    "col": [
+     1.0,
+     0.94,
+     0.74
+    ],
+    "rough": 0.34,
+    "metal": 0,
+    "bump": 0.6
+   },
+   {
+    "layer": 2,
+    "tile": 0.7,
+    "col": [
+     0.6,
+     0.5,
+     0.4
+    ],
+    "rough": 0.6,
+    "metal": 0,
+    "bump": 1.3
+   },
+   {
+    "layer": 1,
+    "tile": 2.0,
+    "col": [
+     0.55,
+     0.22,
+     0.12
+    ],
+    "rough": 0.7,
+    "metal": 0,
+    "bump": 1.4
+   },
+   {
+    "layer": 10,
+    "tile": 0.9,
+    "col": [
+     0.62,
+     0.46,
+     0.3
+    ],
+    "rough": 0.8,
+    "metal": 0,
+    "bump": 1.2
+   }
+  ]
+ },
+ "film": {
+  "path": "film/track.bin",
+  "fps": 24,
+  "frames": 13213,
+  "floats": 13,
+  "layout": "float32: position 3, forward 3, up 3, angle of view (radians, across), roll (radians), level of the water in the passages, ship (0 first, 1 second)"
+ },
+ "spawn": [
+  {
+   "name": "The pool hall",
+   "position": [
+    0.0,
+    0.3,
+    -6.0
+   ],
+   "forward": [
+    0.0,
+    0.02,
+    -1.0
+   ],
+   "roll": 0.0,
+   "ship": 0,
+   "checkpoint": true
+  },
+  {
+   "name": "The after landing",
+   "position": [
+    0.0,
+    4.0,
+    -96.0
+   ],
+   "forward": [
+    0.0,
+    -0.1,
+    1.0
+   ],
+   "roll": 0.0,
+   "ship": 0,
+   "checkpoint": true
+  },
+  {
+   "name": "The starboard passage",
+   "position": [
+    23.7,
+    4.0,
+    -70.0
+   ],
+   "forward": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "roll": 0.0,
+   "ship": 0,
+   "checkpoint": true
+  },
+  {
+   "name": "The door that gives way",
+   "position": [
+    -23.7,
+    4.0,
+    -40.0
+   ],
+   "forward": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "roll": 0.0,
+   "ship": 0,
+   "checkpoint": true
+  },
+  {
+   "name": "On the wall",
+   "position": [
+    -22.62,
+    5.25,
+    -10.4
+   ],
+   "forward": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "roll": 90.0,
+   "ship": 0
+  },
+  {
+   "name": "On the glass, under the water",
+   "position": [
+    0.0,
+    33.9,
+    -60.0
+   ],
+   "forward": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "roll": 180.0,
+   "ship": 0
+  },
+  {
+   "name": "The second ship",
+   "position": [
+    -11.6,
+    0.3,
+    -84.0
+   ],
+   "forward": [
+    0.12,
+    0.02,
+    1.0
+   ],
+   "roll": 0.0,
+   "ship": 1,
+   "checkpoint": true
+  },
+  {
+   "name": "The lounge",
+   "position": [
+    0.0,
+    4.0,
+    -107.0
+   ],
+   "forward": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "roll": 0.0,
+   "ship": 1
+  },
+  {
+   "name": "The terrace",
+   "position": [
+    0.0,
+    3.96,
+    -126.0
+   ],
+   "forward": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "roll": 0.0,
+   "ship": 1
+  }
+ ]
+}

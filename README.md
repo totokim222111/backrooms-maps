@@ -23,6 +23,7 @@ Game-ready 3D maps of places that should not be there. Every map is a set of pla
 | [18 cm](maps/blue-tape/) | Two windows are farther apart indoors. Pin the measurements before a rainy street folds back into the tape. | 145 m from the living room to the far door |
 | [The Sixth Floor](maps/sixth-floor/) | A city on the inside of a cube. The road goes up the wall and over the ceiling, gravity turns with it, and in the concourse three people stand upright in three directions. | 256 m cube, 990 m ring road, 2,391 objects |
 | [The Cold Shelf](maps/cold-shelf/) | A kitchen, and the refrigerator in it. Shrink onto the glass shelf and the milk cartons are houses, with a black hole at the end of the street. Behind it are 360,788 refrigerators in a lattice of ice, inside a drop of water on the kitchen tap. | 86 x 400 m shelf, the kitchen around it 150 times life size |
+| [Level Water](maps/level-water-liner/) | An old cruise ship with a pool in her great hall. She rolls and the water stays level, until the cabin doors are the floor and the glass roof is the bottom of a lake. Under the glass there is a second ship. | 44 x 104 m hall, 34 m high, 200 m of passages, a second ship |
 | [The Hum](maps/the-hum/) | The yellow office, and it is only real while it can be heard. In silence it is a painting. Steps, claps and thrown balls bring pieces of it back, a room folds open, and something without a sound comes closer. | 62 x 72 m hall, 43 m corridor, one endless loop |
 | [The Yellow Rooms](maps/yellow-rooms/) | Yellow paper, damp carpet, humming lamps, room after room. One chair, and it faces you whenever you look. | 22 x 16 cells, 79 x 58 m |
 | [Hotel Corridors](maps/hotel-corridors/) | Four halls around a square. Behind the lift doors a long corridor runs through the place where one of them already is. | 27 x 20 m, 41 m behind the lift |
@@ -45,7 +46,7 @@ python -m http.server 8000
 
 Then open `http://localhost:8000/viewer/`. To load another map add `?map=<folder name>`, for example `http://localhost:8000/viewer/?map=atrium`.
 
-Walk with W A S D, run with Shift, jump with Space. In the station T calls a train, in the atrium L lifts the lid. At the fifth corner F folds the hall, T untwists the second corridor and H turns everything behind the opening through four dimensions. On the sixth floor the keys 1 to 6 ride to that floor, G makes the wall you look at the floor of the concourse, and F flies. On the cold shelf O opens the refrigerator, E shrinks you onto the shelf or makes you grow, 1 to 5 go to the kitchen, the shelf, the black hole, the lattice and the drop, F flies, T is the torch and P goes the way the film goes. In the hotel, the hallway, the office and the hatch rooms E opens what is in front of you, and in the hatch rooms it also takes you through. R returns to the start, M turns the sound off.
+Walk with W A S D, run with Shift, jump with Space. In the station T calls a train, in the atrium L lifts the lid. At the fifth corner F folds the hall, T untwists the second corridor and H turns everything behind the opening through four dimensions. On the sixth floor the keys 1 to 6 ride to that floor, G makes the wall you look at the floor of the concourse, and F flies. On the cold shelf O opens the refrigerator, E shrinks you onto the shelf or makes you grow, 1 to 5 go to the kitchen, the shelf, the black hole, the lattice and the drop, F flies, T is the torch and P goes the way the film goes. In the hotel, the hallway, the office and the hatch rooms E opens what is in front of you, and in the hatch rooms it also takes you through. On the ship hold Q or E to roll her, 1 to 9 go to the places, T is the torch, G brings the passengers and P goes the way the film goes. R returns to the start, M turns the sound off.
 
 In [The Last Dry Spot](http://127.0.0.1:8000/viewer/?map=wrong-gravity) E operates the locker, wheel and exit. P follows the camera or returns you to your walk. The stage loads about 46 MB.
 
@@ -68,26 +69,27 @@ maps/<name>/
   light/, gravity/        sixth-floor only: baked light as 3D grids, and the function that says which way is down
   scale/, hole/, far/     cold-shelf only: gravity and size, the black hole as a shader, the refrigerators of the lattice
   film/                   cold-shelf only: the camera path of the film
+  water/, light/, film/   level-water-liner only: the rule that keeps the water level, baked light as 3D grids, the camera path with the roll of the ship
   waves/                  the-hum only: the rule that makes a place real where it can be heard, as JavaScript and GLSL
   warps/, variants/       fifth-corner only: the formulas that bend the place, and the bent parts as plain meshes
   source/                 the Blender Python scripts that build the map
 gamekit/                  the Blender scripts that turn a scene into a map: textures, baked light, collision, moving parts. Used by eight of the maps
-viewer/                   the walkable viewer (parts.js holds doors, hatches and places that repeat or overlap, spaces.js holds the logic for places that bend, sixth-floor/ the walker for places with more than one gravity, cold-shelf/ the one for places with more than one size)
+viewer/                   the walkable viewer (parts.js holds doors, hatches and places that repeat or overlap, spaces.js holds the logic for places that bend, sixth-floor/ the walker for places with more than one gravity, cold-shelf/ the one for places with more than one size, level-water-liner/ the one for a ship that rolls)
 ```
 
 ## Conventions
 
-- 1 unit is 1 metre. glTF axes: Y up, floor at y = 0. On the sixth floor the origin is the middle of the cube. On the cold shelf 1 unit is 1 metre for somebody 150 times smaller, and the origin is the front edge of the shelf.
+- 1 unit is 1 metre. glTF axes: Y up, floor at y = 0. On the sixth floor the origin is the middle of the cube. On the cold shelf 1 unit is 1 metre for somebody 150 times smaller, and the origin is the front edge of the shelf. On the ship the origin is the middle of the forward edge of the hall, on the line the water never leaves.
 - `*_orm` textures: red is occlusion, green is roughness, blue is metalness. Normal maps are OpenGL (green up).
 - Names in `scene.json`: `loop` is a place that repeats, `movers` are doors and hatches, `follow` are things that keep their distance, `zones` are two places in one space. `viewer/parts.js` explains each of them.
 - No file is larger than 100 MB, so a plain `git clone` is enough.
 
 ## Credits and licence
 
-Third-party material and its licences are listed per map, in [MOTTOM station credits](maps/mottom-station/CREDITS.md) and [Grand Atrium credits](maps/atrium/CREDITS.md). [The Fifth Corner](maps/fifth-corner/CREDITS.md), [The Sixth Floor](maps/sixth-floor/CREDITS.md), [The Cold Shelf](maps/cold-shelf/CREDITS.md) and the eight maps made with `gamekit/` use none. Seven surfaces and the leaves of The Sixth Floor, and the surfaces, prints and four foods of The Cold Shelf, start from pictures made with an image model. [The Hum](maps/the-hum/CREDITS.md) uses none either. Its wallpaper, carpet and ceiling, the man in the raincoat and his hand start from pictures made with an image model.
+Third-party material and its licences are listed per map, in [MOTTOM station credits](maps/mottom-station/CREDITS.md) and [Grand Atrium credits](maps/atrium/CREDITS.md). [The Fifth Corner](maps/fifth-corner/CREDITS.md), [The Sixth Floor](maps/sixth-floor/CREDITS.md), [The Cold Shelf](maps/cold-shelf/CREDITS.md), [Level Water](maps/level-water-liner/CREDITS.md) and the eight maps made with `gamekit/` use none. Seven surfaces and the leaves of The Sixth Floor, the surfaces, prints and four foods of The Cold Shelf, and the surfaces and the two passengers of Level Water, start from pictures made with an image model. [The Hum](maps/the-hum/CREDITS.md) uses none either. Its wallpaper, carpet and ceiling, the man in the raincoat and his hand start from pictures made with an image model.
 
 - **Maps**: everything under `maps/` except the scripts is licensed under [CC BY 4.0](LICENSE-CC-BY-4.0). You can use and change the maps in games, films and other work, also commercially, as long as you give credit.
-- **Code**: `viewer/`, `gamekit/`, `maps/*/warps/`, `maps/*/gravity/`, `maps/*/scale/`, `maps/*/hole/`, `maps/*/waves/` and the scripts in `maps/*/source/` are licensed under the [MIT License](LICENSE-MIT).
+- **Code**: `viewer/`, `gamekit/`, `maps/*/warps/`, `maps/*/gravity/`, `maps/*/scale/`, `maps/*/hole/`, `maps/*/waves/`, `maps/*/water/` and the scripts in `maps/*/source/` are licensed under the [MIT License](LICENSE-MIT).
 - **Third-party scans**: the Poly Haven files named in the credits stay CC0.
 
 A credit can look like this:
