@@ -10,6 +10,7 @@ Game-ready 3D maps of places that should not be there. Every map is a set of pla
 | ![The room of the Red Curtains](maps/red-curtains/preview/room.jpg) | ![Through a hatch in the Hatch Rooms](maps/hatch-rooms/preview/through.jpg) | ![The lift in the Hotel Corridors](maps/hotel-corridors/preview/lift.jpg) |
 | ![The Looping Hallway under red lamps](maps/looping-hallway/preview/red.jpg) | ![The Endless Stairs](maps/endless-stairs/preview/up.jpg) | ![The Yellow Rooms](maps/yellow-rooms/preview/lamps.jpg) |
 | ![One clap in The Hum brings a piece of the hall back](maps/the-hum/preview/clap.jpg) | ![The figure without a sound in The Hum](maps/the-hum/preview/ink.jpg) | ![The room of The Hum folded open](maps/the-hum/preview/hollow.jpg) |
+| ![The yellow rooms of The One Hour Walk](maps/one-hour-walk/preview/rooms.jpg) | ![The flooded hall of The One Hour Walk](maps/one-hour-walk/preview/island.jpg) | ![The hall without a ceiling in The One Hour Walk](maps/one-hour-walk/preview/atrium.jpg) |
 
 ## Maps
 
@@ -25,6 +26,7 @@ Game-ready 3D maps of places that should not be there. Every map is a set of pla
 | [The Cold Shelf](maps/cold-shelf/) | A kitchen, and the refrigerator in it. Shrink onto the glass shelf and the milk cartons are houses, with a black hole at the end of the street. Behind it are 360,788 refrigerators in a lattice of ice, inside a drop of water on the kitchen tap. | 86 x 400 m shelf, the kitchen around it 150 times life size |
 | [Level Water](maps/level-water-liner/) | An old cruise ship with a pool in her great hall. She rolls and the water stays level, until the cabin doors are the floor and the glass roof is the bottom of a lake. Under the glass there is a second ship. | 44 x 104 m hall, 34 m high, 200 m of passages, a second ship |
 | [The Hum](maps/the-hum/) | The yellow office, and it is only real while it can be heard. In silence it is a painting. Steps, claps and thrown balls bring pieces of it back, a room folds open, and something without a sound comes closer. | 62 x 72 m hall, 43 m corridor, one endless loop |
+| [The One Hour Walk](maps/one-hour-walk/) | Twelve places in a ring with an armchair in each: yellow rooms, corridors, water on the floor, one lamp at a time in the dark, an empty office, rooms that are upside down. It takes an hour to come back to the first chair. | 440 x 330 m, 3.6 km once round, 5,301 lamps |
 | [The Yellow Rooms](maps/yellow-rooms/) | Yellow paper, damp carpet, humming lamps, room after room. One chair, and it faces you whenever you look. | 22 x 16 cells, 79 x 58 m |
 | [Hotel Corridors](maps/hotel-corridors/) | Four halls around a square. Behind the lift doors a long corridor runs through the place where one of them already is. | 27 x 20 m, 41 m behind the lift |
 | [White Office](maps/white-office/) | A white corridor, an office with four desks, a corridor that closes in, and the same office again. | 81 m long, two offices of 12 x 12 m |
@@ -54,6 +56,8 @@ In [18 cm](http://127.0.0.1:8000/viewer/?map=blue-tape), use E to set a pin at e
 
 In The Hum Space claps, the mouse throws a ball, E lays your hand on a wall, a door or the window, H stops the lamps or starts them, B gives every sound a colour, and P shows the film from inside the map. It needs a desktop graphics card too, and loads 45 MB.
 
+In The One Hour Walk E sits down in a chair, the keys 1 to 9, 0, - and = go to the twelve places, and P follows the camera of the film from where you stand. It needs a desktop graphics card with about 1 GB of free memory and loads 100 MB at the start, then about 10 MB for each new place. `&q=low` works here too.
+
 The viewer loads three.js from jsDelivr, so the first visit needs a connection. The Sixth Floor and The Cold Shelf need a desktop graphics card with about 1 GB of free memory. The Cold Shelf loads 180 MB at the start. Add `&q=low` to their address for a lighter picture.
 
 ## Layout
@@ -71,10 +75,11 @@ maps/<name>/
   film/                   cold-shelf only: the camera path of the film
   water/, light/, film/   level-water-liner only: the rule that keeps the water level, baked light as 3D grids, the camera path with the roll of the ship
   waves/                  the-hum only: the rule that makes a place real where it can be heard, as JavaScript and GLSL
+  light/, plan/, film/    one-hour-walk only: baked light per place, the building as a height map, the camera path of the film
   warps/, variants/       fifth-corner only: the formulas that bend the place, and the bent parts as plain meshes
   source/                 the Blender Python scripts that build the map
 gamekit/                  the Blender scripts that turn a scene into a map: textures, baked light, collision, moving parts. Used by eight of the maps
-viewer/                   the walkable viewer (parts.js holds doors, hatches and places that repeat or overlap, spaces.js holds the logic for places that bend, sixth-floor/ the walker for places with more than one gravity, cold-shelf/ the one for places with more than one size, level-water-liner/ the one for a ship that rolls)
+viewer/                   the walkable viewer (parts.js holds doors, hatches and places that repeat or overlap, spaces.js holds the logic for places that bend, sixth-floor/ the walker for places with more than one gravity, cold-shelf/ the one for places with more than one size, level-water-liner/ the one for a ship that rolls, one-hour-walk/ the one for twelve places that load one after the other)
 ```
 
 ## Conventions
@@ -86,7 +91,7 @@ viewer/                   the walkable viewer (parts.js holds doors, hatches and
 
 ## Credits and licence
 
-Third-party material and its licences are listed per map, in [MOTTOM station credits](maps/mottom-station/CREDITS.md) and [Grand Atrium credits](maps/atrium/CREDITS.md). [The Fifth Corner](maps/fifth-corner/CREDITS.md), [The Sixth Floor](maps/sixth-floor/CREDITS.md), [The Cold Shelf](maps/cold-shelf/CREDITS.md), [Level Water](maps/level-water-liner/CREDITS.md) and the eight maps made with `gamekit/` use none. Seven surfaces and the leaves of The Sixth Floor, the surfaces, prints and four foods of The Cold Shelf, and the surfaces and the two passengers of Level Water, start from pictures made with an image model. [The Hum](maps/the-hum/CREDITS.md) uses none either. Its wallpaper, carpet and ceiling, the man in the raincoat and his hand start from pictures made with an image model.
+Third-party material and its licences are listed per map, in [MOTTOM station credits](maps/mottom-station/CREDITS.md) and [Grand Atrium credits](maps/atrium/CREDITS.md). [The Fifth Corner](maps/fifth-corner/CREDITS.md), [The Sixth Floor](maps/sixth-floor/CREDITS.md), [The Cold Shelf](maps/cold-shelf/CREDITS.md), [Level Water](maps/level-water-liner/CREDITS.md) and the eight maps made with `gamekit/` use none. Seven surfaces and the leaves of The Sixth Floor, the surfaces, prints and four foods of The Cold Shelf, and the surfaces and the two passengers of Level Water, start from pictures made with an image model. [The Hum](maps/the-hum/CREDITS.md) uses none either. Its wallpaper, carpet and ceiling, the man in the raincoat and his hand start from pictures made with an image model. [The One Hour Walk](maps/one-hour-walk/CREDITS.md) uses none. Seven of its surfaces start from pictures made with an image model.
 
 - **Maps**: everything under `maps/` except the scripts is licensed under [CC BY 4.0](LICENSE-CC-BY-4.0). You can use and change the maps in games, films and other work, also commercially, as long as you give credit.
 - **Code**: `viewer/`, `gamekit/`, `maps/*/warps/`, `maps/*/gravity/`, `maps/*/scale/`, `maps/*/hole/`, `maps/*/waves/`, `maps/*/water/` and the scripts in `maps/*/source/` are licensed under the [MIT License](LICENSE-MIT).

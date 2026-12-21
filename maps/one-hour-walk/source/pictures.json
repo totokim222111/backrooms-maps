@@ -1,0 +1,39 @@
+{
+ "wall_real": {
+  "size": "2048x2048",
+  "references": [
+   "sheet"
+  ],
+  "prompt": "A flat texture scan for a 3D artist: camera exactly perpendicular to the surface, perfectly even shadowless light, no vignette, no perspective, no border, the surface fills the whole square from edge to edge and goes on beyond it. No text. Photograph of real old office wallpaper printed with exactly the attached pattern: keep every motif in exactly the same place, number and size as the attached sheet. Mustard ochre paper from the 1970s, slightly satin, faintly embossed fibre, ink of the print a little worn and uneven, faint yellowing and old damp marks that stay subtle, two hairline vertical seams. Photographic, high detail, natural colour."
+ },
+ "carpet_real": {
+  "size": "2048x2048",
+  "references": [],
+  "prompt": "A flat texture scan for a 3D artist: camera exactly perpendicular to the surface, perfectly even shadowless light, no vignette, no perspective, no border, the surface fills the whole square from edge to edge and goes on beyond it. No text. Photograph from directly above of one and a half metres of very old short pile office carpet, dark umber brown with beige fibres, trodden flat in places, fine individual fibres visible, a few darker damp patches with soft borders, tiny lint. Even tone over the whole picture, photographic."
+ },
+ "ceil_real": {
+  "size": "1024x1024",
+  "references": [],
+  "prompt": "A flat texture scan for a 3D artist: camera exactly perpendicular to the surface, perfectly even shadowless light, no vignette, no perspective, no border, the surface fills the whole square from edge to edge and goes on beyond it. No text. Photograph of exactly one square mineral fibre ceiling tile of an old office, aged warm cream yellow, small pinholes and short worm-like fissures, a faint brown old water stain near one corner, fills the picture completely without its frame."
+ },
+ "wallb_real": {
+  "size": "2048x2048",
+  "references": [],
+  "prompt": "Old commercial wallpaper from about 1990, pale mustard yellow, printed with thin vertical stripes made of tiny faint chevrons in a slightly darker yellow-brown, stripes about 8 centimetres apart and perfectly vertical. The paper has a fine woven emboss, light fading, a few hairline seams, small scuffs, very faint damp clouding. Flat orthographic scan of one surface, camera exactly square to it, even shadowless light, no perspective, no vignette, no objects, no edges of the surface visible, no text, no logo. Fills the whole frame. Photographic, sharp, true material detail, 1.6 metres wide in reality."
+ },
+ "white_real": {
+  "size": "2048x2048",
+  "references": [],
+  "prompt": "Interior wall painted with off-white latex paint by roller over drywall, orange-peel roller texture, faint joint compound ridges, a few pencil marks and small scuffs, slightly yellowed. Flat orthographic scan of one surface, camera exactly square to it, even shadowless light, no perspective, no vignette, no objects, no edges of the surface visible, no text, no logo. Fills the whole frame. Photographic, sharp, true material detail, 1.6 metres wide in reality."
+ },
+ "tile_real": {
+  "size": "2048x2048",
+  "references": [],
+  "prompt": "Old vinyl composition floor tiles, exactly 5 by 5 square tiles in the frame, each tile 32 centimetres, aligned to the frame edges, dull beige with fine darker flecks, thin dark seams, worn wax, light scratches, two tiles slightly different in tone. Flat orthographic scan of one surface, camera exactly square to it, even shadowless light, no perspective, no vignette, no objects, no edges of the surface visible, no text, no logo. Fills the whole frame. Photographic, sharp, true material detail, 1.6 metres wide in reality."
+ },
+ "fabric_real": {
+  "size": "2048x2048",
+  "references": [],
+  "prompt": "Upholstery fabric of a 1980s office sofa, coarse woven wool blend, dull olive brown with small ochre flecks, even weave, slightly worn and pilled. Flat orthographic scan of one surface, camera exactly square to it, even shadowless light, no perspective, no vignette, no objects, no edges of the surface visible, no text, no logo. Fills the whole frame. Photographic, sharp, true material detail, 1.6 metres wide in reality."
+ }
+}
