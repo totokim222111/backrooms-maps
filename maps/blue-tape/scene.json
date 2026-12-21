@@ -1,0 +1,64 @@
+{
+  "title": "18 cm",
+  "id": "B003",
+  "sheet": 103,
+  "walker": "blue-tape",
+  "units": "metres",
+  "up": "Y",
+  "files": {
+    "model": "blue_tape.glb",
+    "collision": "blue_tape_collision.glb",
+    "gateCollision": "props/gate_collision.glb"
+  },
+  "spawn": [
+    0,
+    0,
+    28
+  ],
+  "route": [
+    [
+      0,
+      0,
+      28
+    ],
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      -64
+    ],
+    [
+      0,
+      0.49,
+      -117
+    ]
+  ],
+  "triggers": {
+    "left": [
+      -1.119,
+      1.62,
+      24.42
+    ],
+    "right": [
+      1.119,
+      1.62,
+      24.42
+    ],
+    "jamb": [
+      -0.593,
+      1.5,
+      -116.85
+    ]
+  },
+  "timeLimit": 116,
+  "retry": [
+    0,
+    0,
+    0
+  ],
+  "film": "film/route.json"
+}
