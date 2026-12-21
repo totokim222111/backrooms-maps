@@ -1,0 +1,17 @@
+{
+ "comment": "height_*.raw: unsigned 16 bit, little endian, rows from south (y0) to north (y1), columns from west (x0) to east (x1). metres = low + value / 65535 * (high - low). x is glTF x, y is glTF -z",
+ "size": [
+  1361,
+  1697
+ ],
+ "x": [
+  -140.0,
+  200.0
+ ],
+ "y": [
+  -372.0,
+  52.0
+ ],
+ "low": -1.0,
+ "high": 43.0
+}

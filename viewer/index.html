@@ -17,7 +17,7 @@
   button { font: inherit; color: #11110d; background: #d8d6cb; border: 0; padding: 11px 20px; min-height: 44px; cursor: pointer; }
   button:hover { background: #fff; } button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
   #load { height: 2px; width: 240px; background: #3a3933; } #bar { height: 100%; background: #d8d6cb; transform: scaleX(0); transform-origin: left; }
-  body:not(.cube) .cube, body:not(.cold) .cold, body:not(.hum) .hum, body:not(.liner) .liner, body:not(.walk) .walk, body.hum .jump { display: none; }
+  body:not(.cube) .cube, body:not(.cold) .cold, body:not(.hum) .hum, body:not(.liner) .liner, body:not(.tomb) .tomb, body:not(.walk) .walk, body.hum .jump { display: none; }
   #place { position: fixed; left: 32px; bottom: 32px; margin: 0; max-width: 60ch; text-shadow: 0 1px 12px #000; opacity: 0; transition: opacity .8s; pointer-events: none; }
   body.walking #place.on { opacity: 1; }
   body.walking #panel { display: none; }
@@ -54,6 +54,10 @@
     <dt class="liner">Space, C</dt><dd class="liner">in the water: up, down</dd>
     <dt class="liner">1 to 9</dt><dd class="liner">hall, landing, two passages, on her side, on the glass, second ship, lounge, terrace</dd>
     <dt class="liner">T, G, F, P</dt><dd class="liner">torch, passengers, fly, go the way the film goes</dd>
+    <dt class="tomb">1 to 9</dt><dd class="tomb">gate, low path, shrine, maple road, lodge, pond, blue hour, tomb, the mound with a door</dd>
+    <dt class="tomb">N, L</dt><dd class="tomb">next hour of the day, hold the falling leaves</dd>
+    <dt class="tomb">E, T</dt><dd class="tomb">open or shut the doors near you, lamp</dd>
+    <dt class="tomb">F, P</dt><dd class="tomb">fly, go the way the film goes</dd>
     <dt class="walk">E</dt><dd class="walk">sit down in a chair, and stand up again</dd>
     <dt class="walk">1 to 9, 0, -, =</dt><dd class="walk">the twelve places</dd>
     <dt class="walk">P</dt><dd class="walk">go the way the film goes, or stop</dd>
