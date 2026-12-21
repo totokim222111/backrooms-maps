@@ -1,0 +1,139 @@
+{
+  "title": "The Last Dry Spot",
+  "id": "B017",
+  "walker": "wrong-gravity",
+  "units": "metres",
+  "up": "Y",
+  "files": {
+    "model": "wrong_gravity.glb",
+    "collision": "wrong_gravity_collision.glb"
+  },
+  "zones": {
+    "bath": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "catwalk": [
+      [
+        0.0,
+        -0.0,
+        -1.0,
+        8.0
+      ],
+      [
+        1.0,
+        -0.0,
+        -0.0,
+        1.18
+      ],
+      [
+        0.0,
+        -1.0,
+        -0.0,
+        1.35
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "canyon": [
+      [
+        -1.0,
+        0.0,
+        0.0,
+        17.0
+      ],
+      [
+        0.0,
+        0.0,
+        -1.0,
+        12.18
+      ],
+      [
+        0.0,
+        -1.0,
+        0.0,
+        1.35
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "gravity": {
+    "module": "gravity/gravity.js",
+    "bend": [
+      2.1,
+      8.0
+    ],
+    "firstDown": [
+      0,
+      -1,
+      0
+    ],
+    "secondDown": [
+      0,
+      0,
+      1
+    ]
+  },
+  "film": {
+    "path": "film/path.bin",
+    "frames": 5688,
+    "fps": 24,
+    "props": "film/props.bin",
+    "nodes": [
+      "hatch",
+      "towel",
+      "wheel",
+      "needle",
+      "red",
+      "C_flood",
+      "cloth-1",
+      "cloth1"
+    ]
+  },
+  "start": [
+    -0.51,
+    1.542,
+    4.17
+  ],
+  "valve": [
+    16.502,
+    49.104,
+    4.447
+  ],
+  "exit": [
+    22.43,
+    53.28,
+    5.26
+  ]
+}
