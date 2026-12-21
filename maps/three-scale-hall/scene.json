@@ -1,0 +1,289 @@
+{
+ "title": "Three-Scale Hall",
+ "walker": "three-scale-hall",
+ "units": "metres",
+ "up": "Y (glTF)",
+ "note": "Every room has its way in at 0, 0, 0 (middle of the lower opening of a throat) and says in its room.json where its way out is. Put the throat with its top on the way out, and the next room 7.8 m below it. Rooms may share the same space: only one of them is ever visible.",
+ "connector": "connector/connector.json",
+ "keep": 4,
+ "spawn": {
+  "room": "corridor",
+  "position": [
+   0,
+   -3,
+   1.9
+  ],
+  "look": [
+   0,
+   -0.62,
+   -1
+  ]
+ },
+ "rooms": [
+  {
+   "name": "corridor",
+   "title": "The yellow corridor",
+   "folder": "rooms/corridor",
+   "fall": 2.6,
+   "cell": 1.5
+  },
+  {
+   "name": "shelves",
+   "title": "The growing shelves",
+   "folder": "rooms/shelves",
+   "fall": 3.6,
+   "cell": 2.5
+  },
+  {
+   "name": "great-hall",
+   "title": "The great hall",
+   "folder": "rooms/great-hall",
+   "fall": 4.2,
+   "cell": 4
+  },
+  {
+   "name": "eight-storeys",
+   "title": "Eight storeys of one corridor",
+   "folder": "rooms/eight-storeys",
+   "fall": 2.6,
+   "cell": 1.5
+  },
+  {
+   "name": "still-room",
+   "title": "The still room",
+   "folder": "rooms/still-room",
+   "fall": 2.4,
+   "cell": 1.5
+  },
+  {
+   "name": "picture-shaft",
+   "title": "The picture shaft",
+   "folder": "rooms/picture-shaft",
+   "fall": 3.0,
+   "cell": 2
+  },
+  {
+   "name": "blue-shelves",
+   "title": "The blue shelves",
+   "folder": "rooms/blue-shelves",
+   "fall": 1.5,
+   "cell": 1
+  },
+  {
+   "name": "sideways-hall",
+   "title": "The sideways hall",
+   "folder": "rooms/sideways-hall",
+   "fall": 2.6,
+   "cell": 1.5
+  },
+  {
+   "name": "flooded-hall",
+   "title": "The flooded hall",
+   "folder": "rooms/flooded-hall",
+   "fall": 3.0,
+   "cell": 2.5
+  }
+ ],
+ "order": {
+  "first": "corridor",
+  "round": 3,
+  "rule": "the seed shuffles all the other rooms; after every third of them the first room comes again. when all have been there, they are shuffled anew"
+ },
+ "views": [
+  {
+   "name": "corridor",
+   "room": "corridor",
+   "position": [
+    0.35,
+    -1.35,
+    2.6
+   ],
+   "look": [
+    -0.1,
+    -0.42,
+    -1
+   ],
+   "fov": 86
+  },
+  {
+   "name": "shelves",
+   "room": "shelves",
+   "position": [
+    6,
+    -120,
+    8
+   ],
+   "look": [
+    -0.8,
+    -0.5,
+    -1
+   ],
+   "fov": 86
+  },
+  {
+   "name": "table",
+   "room": "shelves",
+   "position": [
+    14,
+    -157,
+    16
+   ],
+   "look": [
+    -0.9,
+    -0.75,
+    -1
+   ],
+   "fov": 86
+  },
+  {
+   "name": "great_hall",
+   "room": "great-hall",
+   "position": [
+    -4,
+    -58,
+    46
+   ],
+   "look": [
+    0.35,
+    -0.3,
+    -1
+   ],
+   "fov": 86
+  },
+  {
+   "name": "storeys",
+   "room": "eight-storeys",
+   "position": [
+    0.6,
+    -18.9,
+    4.5
+   ],
+   "look": [
+    -0.1,
+    -0.2,
+    -1
+   ],
+   "fov": 86
+  },
+  {
+   "name": "still_room",
+   "room": "still-room",
+   "position": [
+    -1.15,
+    -1.1,
+    1.0
+   ],
+   "look": [
+    0.5,
+    -0.9,
+    -0.9
+   ],
+   "fov": 90
+  },
+  {
+   "name": "picture_shaft",
+   "room": "picture-shaft",
+   "position": [
+    -0.41,
+    -7.36,
+    0.27
+   ],
+   "look": [
+    0.617,
+    -0.474,
+    -0.628
+   ],
+   "fov": 92
+  },
+  {
+   "name": "shaft_in_shaft",
+   "room": "picture-shaft",
+   "position": [
+    0.4,
+    -30.7,
+    1.7
+   ],
+   "look": [
+    -0.1,
+    0.06,
+    -1
+   ],
+   "fov": 86
+  },
+  {
+   "name": "blue_shelves",
+   "room": "blue-shelves",
+   "position": [
+    0.2,
+    -1.2,
+    0.2
+   ],
+   "look": [
+    0.12,
+    -1,
+    -0.42
+   ],
+   "fov": 88
+  },
+  {
+   "name": "candle",
+   "room": "blue-shelves",
+   "position": [
+    0.55,
+    -11.1,
+    0.75
+   ],
+   "look": [
+    -1,
+    -0.38,
+    -0.48
+   ],
+   "fov": 70
+  },
+  {
+   "name": "sideways_hall",
+   "room": "sideways-hall",
+   "position": [
+    0.15,
+    -20.4,
+    0
+   ],
+   "look": [
+    -0.34,
+    -1,
+    0.02
+   ],
+   "fov": 86
+  },
+  {
+   "name": "flooded_hall",
+   "room": "flooded-hall",
+   "position": [
+    2.5,
+    -4.4,
+    2.5
+   ],
+   "look": [
+    -0.55,
+    -0.35,
+    -1
+   ],
+   "fov": 86
+  },
+  {
+   "name": "under_water",
+   "room": "flooded-hall",
+   "position": [
+    -2.4,
+    -11.5,
+    3.2
+   ],
+   "look": [
+    0.58,
+    -0.1,
+    -1
+   ],
+   "fov": 80
+  }
+ ]
+}

@@ -1,0 +1,726 @@
+{
+ "name": "picture-shaft",
+ "title": "The picture shaft",
+ "about": "A black shaft hung with gilt frames. Behind every frame there is a place, and one of them shows the shaft itself. The way out leads through the largest frame, at the bottom, into a yellow corridor and its hole",
+ "files": {
+  "model": "picture-shaft.glb",
+  "collision": "picture-shaft_collision.glb",
+  "air": "air.bin"
+ },
+ "triangles": 627573,
+ "triangles_in_the_film": 5338337,
+ "bounds": {
+  "min": [
+   -26.46,
+   -40.732,
+   -26.46
+  ],
+  "max": [
+   29.55,
+   0.2,
+   29.55
+  ]
+ },
+ "entry": {
+  "position": [
+   0,
+   0,
+   0
+  ],
+  "turn": 0
+ },
+ "exit": {
+  "position": [
+   0.0,
+   -40.22,
+   0.0
+  ],
+  "turn": 0.0
+ },
+ "fall_speed": 3.0,
+ "air": {
+  "kind": "box",
+  "n": [
+   18,
+   18,
+   35
+  ],
+  "origin": [
+   -9.349999999999998,
+   -9.349999999999994,
+   -39.72
+  ],
+  "step": [
+   1.0999999999999996,
+   1.0999999999999996,
+   1.15
+  ],
+  "layout": "half floats, r g b. order: up, away from you (z up, y), x, then +x -x +y -y +z -z mean. axes z up",
+  "axes": "x, y, z up"
+ },
+ "fog": {
+  "density": 0.006,
+  "light": 0.05,
+  "tint": [
+   1.0,
+   0.9,
+   0.72
+  ]
+ },
+ "white": [
+  0.96,
+  1.0,
+  1.12
+ ],
+ "lights": [
+  {
+   "kind": "wall",
+   "position": [
+    0.0,
+    -3.6943,
+    -2.388
+   ],
+   "color": [
+    1.0,
+    0.8,
+    0.5
+   ],
+   "strength": 0.42,
+   "size": 1.0,
+   "radius": 0.03
+  },
+  {
+   "kind": "wall",
+   "position": [
+    0.0,
+    -22.2693,
+    -2.388
+   ],
+   "color": [
+    1.0,
+    0.8,
+    0.5
+   ],
+   "strength": 0.42,
+   "size": 1.0,
+   "radius": 0.03
+  },
+  {
+   "kind": "wall",
+   "position": [
+    -0.45,
+    -12.4212,
+    -2.466
+   ],
+   "color": [
+    1.0,
+    0.8,
+    0.5
+   ],
+   "strength": 0.3,
+   "size": 1.0,
+   "radius": 0.03
+  },
+  {
+   "kind": "wall",
+   "position": [
+    -0.1,
+    -17.4962,
+    -2.466
+   ],
+   "color": [
+    1.0,
+    0.8,
+    0.5
+   ],
+   "strength": 0.3,
+   "size": 1.0,
+   "radius": 0.03
+  },
+  {
+   "kind": "wall",
+   "position": [
+    0.0,
+    -29.5243,
+    -2.388
+   ],
+   "color": [
+    1.0,
+    0.8,
+    0.5
+   ],
+   "strength": 0.42,
+   "size": 1.0,
+   "radius": 0.03
+  },
+  {
+   "kind": "wall",
+   "position": [
+    2.466,
+    -3.3712,
+    -0.35
+   ],
+   "color": [
+    1.0,
+    0.8,
+    0.5
+   ],
+   "strength": 0.3,
+   "size": 1.0,
+   "radius": 0.03
+  },
+  {
+   "kind": "wall",
+   "position": [
+    2.388,
+    -10.3943,
+    -0.0
+   ],
+   "color": [
+    1.0,
+    0.8,
+    0.5
+   ],
+   "strength": 0.42,
+   "size": 1.0,
+   "radius": 0.03
+  },
+  {
+   "kind": "wall",
+   "position": [
+    2.466,
+    -16.8212,
+    -0.0
+   ],
+   "color": [
+    1.0,
+    0.8,
+    0.5
+   ],
+   "strength": 0.3,
+   "size": 1.0,
+   "radius": 0.03
+  },
+  {
+   "kind": "wall",
+   "position": [
+    2.466,
+    -22.3962,
+    -0.2
+   ],
+   "color": [
+    1.0,
+    0.8,
+    0.5
+   ],
+   "strength": 0.3,
+   "size": 1.0,
+   "radius": 0.03
+  },
+  {
+   "kind": "wall",
+   "position": [
+    2.466,
+    -28.5462,
+    -0.0
+   ],
+   "color": [
+    1.0,
+    0.8,
+    0.5
+   ],
+   "strength": 0.3,
+   "size": 1.0,
+   "radius": 0.03
+  },
+  {
+   "kind": "wall",
+   "position": [
+    -0.35,
+    -7.8962,
+    2.466
+   ],
+   "color": [
+    1.0,
+    0.8,
+    0.5
+   ],
+   "strength": 0.3,
+   "size": 1.0,
+   "radius": 0.03
+  },
+  {
+   "kind": "wall",
+   "position": [
+    -0.0,
+    -16.7693,
+    2.388
+   ],
+   "color": [
+    1.0,
+    0.8,
+    0.5
+   ],
+   "strength": 0.42,
+   "size": 1.0,
+   "radius": 0.03
+  },
+  {
+   "kind": "wall",
+   "position": [
+    -0.0,
+    -26.5462,
+    2.466
+   ],
+   "color": [
+    1.0,
+    0.8,
+    0.5
+   ],
+   "strength": 0.3,
+   "size": 1.0,
+   "radius": 0.03
+  },
+  {
+   "kind": "wall",
+   "position": [
+    -0.0,
+    -3.2962,
+    2.466
+   ],
+   "color": [
+    1.0,
+    0.8,
+    0.5
+   ],
+   "strength": 0.3,
+   "size": 1.0,
+   "radius": 0.03
+  },
+  {
+   "kind": "wall",
+   "position": [
+    0.15,
+    -12.6962,
+    2.466
+   ],
+   "color": [
+    1.0,
+    0.8,
+    0.5
+   ],
+   "strength": 0.3,
+   "size": 1.0,
+   "radius": 0.03
+  },
+  {
+   "kind": "wall",
+   "position": [
+    -0.1,
+    -22.1462,
+    2.466
+   ],
+   "color": [
+    1.0,
+    0.8,
+    0.5
+   ],
+   "strength": 0.3,
+   "size": 1.0,
+   "radius": 0.03
+  },
+  {
+   "kind": "wall",
+   "position": [
+    -2.466,
+    -3.4962,
+    -0.0
+   ],
+   "color": [
+    1.0,
+    0.8,
+    0.5
+   ],
+   "strength": 0.3,
+   "size": 1.0,
+   "radius": 0.03
+  },
+  {
+   "kind": "wall",
+   "position": [
+    -2.388,
+    -14.5943,
+    -0.0
+   ],
+   "color": [
+    1.0,
+    0.8,
+    0.5
+   ],
+   "strength": 0.42,
+   "size": 1.0,
+   "radius": 0.03
+  },
+  {
+   "kind": "wall",
+   "position": [
+    -2.388,
+    -23.4443,
+    -0.0
+   ],
+   "color": [
+    1.0,
+    0.8,
+    0.5
+   ],
+   "strength": 0.42,
+   "size": 1.0,
+   "radius": 0.03
+  },
+  {
+   "kind": "wall",
+   "position": [
+    -2.466,
+    -9.1962,
+    -0.0
+   ],
+   "color": [
+    1.0,
+    0.8,
+    0.5
+   ],
+   "strength": 0.3,
+   "size": 1.0,
+   "radius": 0.03
+  },
+  {
+   "kind": "wall",
+   "position": [
+    -2.466,
+    -19.3462,
+    0.2
+   ],
+   "color": [
+    1.0,
+    0.8,
+    0.5
+   ],
+   "strength": 0.3,
+   "size": 1.0,
+   "radius": 0.03
+  },
+  {
+   "kind": "wall",
+   "position": [
+    -2.466,
+    -28.0212,
+    0.1
+   ],
+   "color": [
+    1.0,
+    0.8,
+    0.5
+   ],
+   "strength": 0.3,
+   "size": 1.0,
+   "radius": 0.03
+  },
+  {
+   "kind": "wall",
+   "position": [
+    2.18,
+    -36.4479,
+    -2.38
+   ],
+   "color": [
+    1.0,
+    0.62,
+    0.26
+   ],
+   "strength": 0.3,
+   "size": 1.0,
+   "radius": 0.014
+  },
+  {
+   "kind": "wall",
+   "position": [
+    1.98,
+    -36.5964,
+    -2.52
+   ],
+   "color": [
+    1.0,
+    0.62,
+    0.26
+   ],
+   "strength": 0.3,
+   "size": 1.0,
+   "radius": 0.014
+  },
+  {
+   "kind": "wall",
+   "position": [
+    -2.2,
+    -36.5288,
+    -2.34
+   ],
+   "color": [
+    1.0,
+    0.62,
+    0.26
+   ],
+   "strength": 0.3,
+   "size": 1.0,
+   "radius": 0.014
+  },
+  {
+   "kind": "wall",
+   "position": [
+    -2.12,
+    -36.4074,
+    2.4
+   ],
+   "color": [
+    1.0,
+    0.62,
+    0.26
+   ],
+   "strength": 0.3,
+   "size": 1.0,
+   "radius": 0.014
+  },
+  {
+   "kind": "wall",
+   "position": [
+    -1.92,
+    -36.5829,
+    2.54
+   ],
+   "color": [
+    1.0,
+    0.62,
+    0.26
+   ],
+   "strength": 0.3,
+   "size": 1.0,
+   "radius": 0.014
+  },
+  {
+   "kind": "wall",
+   "position": [
+    2.16,
+    -36.5153,
+    2.42
+   ],
+   "color": [
+    1.0,
+    0.62,
+    0.26
+   ],
+   "strength": 0.3,
+   "size": 1.0,
+   "radius": 0.014
+  },
+  {
+   "kind": "area",
+   "position": [
+    -3.6,
+    -37.34,
+    -9.3
+   ],
+   "color": [
+    1.0,
+    0.92,
+    0.7
+   ],
+   "strength": 1.5,
+   "size": 1.0,
+   "radius": 0.1,
+   "area": [
+    1.16,
+    0.56
+   ],
+   "direction": [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  },
+  {
+   "kind": "area",
+   "position": [
+    -0.0,
+    -37.232,
+    4.8
+   ],
+   "color": [
+    1.0,
+    0.95,
+    0.8
+   ],
+   "strength": 1.84,
+   "size": 1.0,
+   "radius": 0.1,
+   "area": [
+    1.16,
+    0.56
+   ],
+   "direction": [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  },
+  {
+   "kind": "area",
+   "position": [
+    0.0,
+    -37.232,
+    -4.8
+   ],
+   "color": [
+    1.0,
+    0.95,
+    0.8
+   ],
+   "strength": 1.84,
+   "size": 1.0,
+   "radius": 0.1,
+   "area": [
+    1.16,
+    0.56
+   ],
+   "direction": [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  },
+  {
+   "kind": "area",
+   "position": [
+    0.0,
+    -37.232,
+    -7.2
+   ],
+   "color": [
+    1.0,
+    0.95,
+    0.8
+   ],
+   "strength": 1.84,
+   "size": 1.0,
+   "radius": 0.1,
+   "area": [
+    1.16,
+    0.56
+   ],
+   "direction": [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  },
+  {
+   "kind": "area",
+   "position": [
+    0.0,
+    -37.232,
+    -9.6
+   ],
+   "color": [
+    1.0,
+    0.95,
+    0.8
+   ],
+   "strength": 1.84,
+   "size": 1.0,
+   "radius": 0.1,
+   "area": [
+    1.16,
+    0.56
+   ],
+   "direction": [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  },
+  {
+   "kind": "area",
+   "position": [
+    0.0,
+    -37.232,
+    -12.0
+   ],
+   "color": [
+    1.0,
+    0.95,
+    0.8
+   ],
+   "strength": 1.84,
+   "size": 1.0,
+   "radius": 0.1,
+   "area": [
+    1.16,
+    0.56
+   ],
+   "direction": [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  },
+  {
+   "kind": "area",
+   "position": [
+    0.0,
+    -37.232,
+    -14.4
+   ],
+   "color": [
+    1.0,
+    0.95,
+    0.8
+   ],
+   "strength": 1.84,
+   "size": 1.0,
+   "radius": 0.1,
+   "area": [
+    1.16,
+    0.56
+   ],
+   "direction": [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  }
+ ],
+ "way_in": {
+  "pattern": 3,
+  "mist": [
+   1.0,
+   0.66,
+   0.22
+  ],
+  "light": [
+   1.15,
+   1.05,
+   0.8
+  ]
+ },
+ "eye": 1.0,
+ "look": {
+  "ceiling": -10000.0,
+  "black_dust": 0.08,
+  "bole": 0.3
+ },
+ "camera": {
+  "file": "camera.bin",
+  "fps": 24,
+  "frames": 1441,
+  "floats": 11,
+  "layout": "position 3, forward 3, up 3, horizontal angle of view in degrees, exposure. the first and the last frame are in the middle of a throat"
+ }
+}

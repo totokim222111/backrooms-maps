@@ -1,0 +1,220 @@
+{
+ "name": "flooded-hall",
+ "title": "The flooded hall",
+ "about": "A hall at five times its size, a little more than half full of clear water. An umbrella floats on it, a shoal of brass keys swims round in it, and a door that stands open has a key as long as a car. The way out is a hole in the floor, where the water ends like a pane of glass",
+ "files": {
+  "model": "flooded-hall.glb",
+  "collision": "flooded-hall_collision.glb",
+  "air": "air.bin"
+ },
+ "triangles": 150335,
+ "triangles_in_the_film": 1361230,
+ "bounds": {
+  "min": [
+   -10.625,
+   -15.5,
+   -48.1
+  ],
+  "max": [
+   26.9,
+   0.02,
+   16.493
+  ]
+ },
+ "entry": {
+  "position": [
+   0,
+   0,
+   0
+  ],
+  "turn": 0
+ },
+ "exit": {
+  "position": [
+   0.0,
+   -15.0,
+   0.0
+  ],
+  "turn": 0.0
+ },
+ "fall_speed": 3.0,
+ "air": {
+  "kind": "box",
+  "n": [
+   11,
+   32,
+   9
+  ],
+  "origin": [
+   -9.000000000000002,
+   -13.1,
+   -14.4
+  ],
+  "step": [
+   1.7999999999999998,
+   1.85,
+   1.675
+  ],
+  "layout": "half floats, r g b. order: up, away from you (z up, y), x, then +x -x +y -y +z -z mean. axes z up",
+  "axes": "x, y, z up"
+ },
+ "fog": {
+  "density": 0.004,
+  "light": 0.14,
+  "tint": [
+   0.8,
+   1.0,
+   0.96
+  ]
+ },
+ "white": [
+  1.0,
+  1.0,
+  1.0
+ ],
+ "lights": [
+  {
+   "kind": "panel",
+   "position": [
+    -1.35,
+    -12.7,
+    -46.75
+   ],
+   "color": [
+    1.0,
+    0.88,
+    0.42
+   ],
+   "strength": 1.9,
+   "size": 5.0,
+   "radius": 0.12,
+   "area": [
+    1.0,
+    1.0
+   ],
+   "direction": [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  },
+  {
+   "kind": "pendant",
+   "position": [
+    -2.8,
+    -3.375,
+    -4.75
+   ],
+   "color": [
+    1.0,
+    0.95,
+    0.84
+   ],
+   "strength": 1.7,
+   "size": 5.0,
+   "radius": 0.03
+  },
+  {
+   "kind": "pendant",
+   "position": [
+    -2.8,
+    -3.275,
+    -21.25
+   ],
+   "color": [
+    1.0,
+    0.95,
+    0.84
+   ],
+   "strength": 1.7,
+   "size": 5.0,
+   "radius": 0.03
+  },
+  {
+   "kind": "pendant",
+   "position": [
+    -2.8,
+    -3.425,
+    -37.75
+   ],
+   "color": [
+    1.0,
+    0.95,
+    0.84
+   ],
+   "strength": 1.7,
+   "size": 5.0,
+   "radius": 0.03
+  },
+  {
+   "kind": "area",
+   "position": [
+    16.15,
+    -2.15,
+    -3.25
+   ],
+   "color": [
+    1.0,
+    0.27,
+    0.03
+   ],
+   "strength": 36.0,
+   "size": 5.0,
+   "radius": 0.1,
+   "area": [
+    0.56,
+    1.16
+   ],
+   "direction": [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  }
+ ],
+ "way_in": {
+  "pattern": 8,
+  "mist": [
+   0.2,
+   0.85,
+   0.8
+  ],
+  "light": [
+   0.55,
+   1.1,
+   1.15
+  ]
+ },
+ "eye": 1.0,
+ "look": {
+  "enamel_edges": 1,
+  "keys": 1.35
+ },
+ "water": {
+  "node": "water",
+  "level": -6.3,
+  "bottom": -15.0,
+  "min": [
+   -10.0,
+   -6.3,
+   -45.1
+  ],
+  "max": [
+   10.0,
+   -6.3,
+   15.1
+  ],
+  "note": "level and bottom are heights (y). the water lies between them inside the rectangle and does not run out through the hole in the floor"
+ },
+ "animations": {
+  "shoal": 48.0,
+  "drift": 16.0
+ },
+ "camera": {
+  "file": "camera.bin",
+  "fps": 24,
+  "frames": 1441,
+  "floats": 11,
+  "layout": "position 3, forward 3, up 3, horizontal angle of view in degrees, exposure. the first and the last frame are in the middle of a throat"
+ }
+}

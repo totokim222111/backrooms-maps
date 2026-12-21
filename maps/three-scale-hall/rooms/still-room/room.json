@@ -1,0 +1,255 @@
+{
+ "name": "still-room",
+ "title": "The still room",
+ "about": "A room at five times its size in which everything hangs where it was let go: a laid table, a chair, an umbrella in its own rain, an open suitcase, books, a pocket watch. The way out is a missing floor tile",
+ "files": {
+  "model": "still-room.glb",
+  "collision": "still-room_collision.glb",
+  "air": "air.bin"
+ },
+ "triangles": 160521,
+ "triangles_in_the_film": 4221724,
+ "bounds": {
+  "min": [
+   -10.625,
+   -15.5,
+   -48.1
+  ],
+  "max": [
+   26.9,
+   0.12,
+   16.493
+  ]
+ },
+ "entry": {
+  "position": [
+   0,
+   0,
+   0
+  ],
+  "turn": 0
+ },
+ "exit": {
+  "position": [
+   0.0,
+   -15.0,
+   0.0
+  ],
+  "turn": 0.0
+ },
+ "fall_speed": 2.4,
+ "air": {
+  "kind": "box",
+  "n": [
+   11,
+   32,
+   9
+  ],
+  "origin": [
+   -9.250000000000002,
+   -13.1,
+   -14.399999999999999
+  ],
+  "step": [
+   1.85,
+   1.85,
+   1.7249999999999999
+  ],
+  "layout": "half floats, r g b. order: up, away from you (z up, y), x, then +x -x +y -y +z -z mean. axes z up",
+  "axes": "x, y, z up"
+ },
+ "fog": {
+  "density": 0.01,
+  "light": 0.1,
+  "tint": [
+   0.8,
+   1.0,
+   0.86
+  ]
+ },
+ "white": [
+  0.98,
+  1.02,
+  1.0
+ ],
+ "lights": [
+  {
+   "kind": "panel",
+   "position": [
+    -1.35,
+    -12.7,
+    -46.75
+   ],
+   "color": [
+    1.0,
+    0.88,
+    0.42
+   ],
+   "strength": 1.9,
+   "size": 5.0,
+   "radius": 0.12,
+   "area": [
+    5.0,
+    5.0
+   ],
+   "direction": [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  },
+  {
+   "kind": "pendant",
+   "position": [
+    -4.5,
+    -3.375,
+    -6.75
+   ],
+   "color": [
+    0.88,
+    1.0,
+    0.84
+   ],
+   "strength": 1.15,
+   "size": 5.0,
+   "radius": 0.03
+  },
+  {
+   "kind": "pendant",
+   "position": [
+    -4.5,
+    -3.075,
+    -29.75
+   ],
+   "color": [
+    0.88,
+    1.0,
+    0.84
+   ],
+   "strength": 1.15,
+   "size": 5.0,
+   "radius": 0.03
+  },
+  {
+   "kind": "area",
+   "position": [
+    16.15,
+    -2.15,
+    -3.25
+   ],
+   "color": [
+    1.0,
+    0.74,
+    0.24
+   ],
+   "strength": 3.4,
+   "size": 5.0,
+   "radius": 0.1,
+   "area": [
+    2.8000000000000003,
+    5.8
+   ],
+   "direction": [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  }
+ ],
+ "way_in": {
+  "pattern": 4,
+  "mist": [
+   0.72,
+   0.86,
+   0.48
+  ],
+  "light": [
+   0.8,
+   1.15,
+   1.25
+  ]
+ },
+ "eye": 1.0,
+ "look": {
+  "mirror_lamps": false
+ },
+ "small_shadows": [
+  [
+   -1.5,
+   6.5,
+   -14.988,
+   3.1416,
+   0.066,
+   0.0,
+   0.012,
+   1.0,
+   0.2609,
+   -0.0217,
+   0.5,
+   0.016
+  ],
+  [
+   -3.9,
+   4.9,
+   -14.988,
+   5.6416,
+   0.135,
+   0.105,
+   0.03,
+   0.0,
+   0.0522,
+   -0.1609,
+   0.6,
+   0.016
+  ],
+  [
+   -3.1,
+   -1.5,
+   -14.988,
+   4.2416,
+   0.072,
+   0.1,
+   0.008,
+   0.0,
+   0.1217,
+   -0.7174,
+   0.35,
+   0.016
+  ],
+  [
+   4.75,
+   -0.6,
+   -14.988,
+   5.3416,
+   0.072,
+   0.1,
+   0.008,
+   0.0,
+   0.8043,
+   -0.6391,
+   0.35,
+   0.016
+  ],
+  [
+   4.8,
+   2.5,
+   -14.988,
+   4.2416,
+   0.19,
+   0.19,
+   0.42,
+   0.0,
+   -1.11,
+   -0.05,
+   0.5,
+   0.05
+  ]
+ ],
+ "camera": {
+  "file": "camera.bin",
+  "fps": 24,
+  "frames": 982,
+  "floats": 11,
+  "layout": "position 3, forward 3, up 3, horizontal angle of view in degrees, exposure. the first and the last frame are in the middle of a throat"
+ }
+}

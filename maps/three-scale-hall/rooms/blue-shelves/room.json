@@ -1,0 +1,228 @@
+{
+ "name": "blue-shelves",
+ "title": "The blue shelves",
+ "about": "A shaft of blue painted shelves with one tall window in the evening light. On four ledges something has happened: a cup is broken, ink is spilled, books have fallen, a candle has burnt down. Whoever comes near sees it being undone. The way out is the hole in the boards at the bottom",
+ "files": {
+  "model": "blue-shelves.glb",
+  "collision": "blue-shelves_collision.glb",
+  "air": "air.bin"
+ },
+ "triangles": 476263,
+ "triangles_in_the_film": 2404042,
+ "bounds": {
+  "min": [
+   -2.12,
+   -19.56,
+   -2.03
+  ],
+  "max": [
+   2.03,
+   0.06,
+   2.03
+  ]
+ },
+ "entry": {
+  "position": [
+   0,
+   0,
+   0
+  ],
+  "turn": 0
+ },
+ "exit": {
+  "position": [
+   0.0,
+   -19.5,
+   0.0
+  ],
+  "turn": 0.0
+ },
+ "fall_speed": 1.5,
+ "air": {
+  "kind": "box",
+  "n": [
+   11,
+   11,
+   61
+  ],
+  "origin": [
+   -1.5000000000000007,
+   -1.5000000000000002,
+   -19.35
+  ],
+  "step": [
+   0.30000000000000004,
+   0.30000000000000004,
+   0.32
+  ],
+  "layout": "half floats, r g b. order: up, away from you (z up, y), x, then +x -x +y -y +z -z mean. axes z up",
+  "axes": "x, y, z up"
+ },
+ "fog": {
+  "density": 0.022,
+  "light": 0.22,
+  "tint": [
+   0.62,
+   0.8,
+   1.0
+  ]
+ },
+ "white": [
+  0.96,
+  1.0,
+  1.04
+ ],
+ "lights": [
+  {
+   "kind": "wall",
+   "position": [
+    -0.42,
+    -1.848,
+    -1.4308
+   ],
+   "color": [
+    1.0,
+    0.64,
+    0.3
+   ],
+   "strength": 0.62,
+   "size": 1.0,
+   "radius": 0.02
+  },
+  {
+   "kind": "wall",
+   "position": [
+    1.4308,
+    -4.778,
+    0.42
+   ],
+   "color": [
+    1.0,
+    0.64,
+    0.3
+   ],
+   "strength": 0.62,
+   "size": 1.0,
+   "radius": 0.02
+  },
+  {
+   "kind": "wall",
+   "position": [
+    -0.42,
+    -7.938,
+    1.4308
+   ],
+   "color": [
+    1.0,
+    0.64,
+    0.3
+   ],
+   "strength": 0.62,
+   "size": 1.0,
+   "radius": 0.02
+  },
+  {
+   "kind": "wall",
+   "position": [
+    -1.516,
+    -11.695,
+    -0.02
+   ],
+   "color": [
+    1.0,
+    0.56,
+    0.2
+   ],
+   "strength": 0.26,
+   "size": 1.0,
+   "radius": 0.012
+  }
+ ],
+ "way_in": {
+  "pattern": 6,
+  "mist": [
+   0.6,
+   0.86,
+   1.42
+  ],
+  "light": [
+   0.62,
+   0.95,
+   1.6
+  ]
+ },
+ "eye": 1.0,
+ "look": {
+  "picture": {
+   "file": "dusk.jpg",
+   "heading": 270,
+   "width": 120,
+   "highest": 27,
+   "height": 67.5
+  }
+ },
+ "events": [
+  {
+   "name": "cup",
+   "before": "cup_broken",
+   "after": "cup_whole",
+   "animation": "cup",
+   "seconds": 10.25,
+   "position": [
+    0.13,
+    -2.249,
+    -1.72
+   ]
+  },
+  {
+   "name": "ink",
+   "before": "ink_spilled",
+   "after": "ink_back",
+   "animation": "ink",
+   "seconds": 13.08,
+   "position": [
+    1.5755,
+    -5.5469,
+    -0.0502
+   ]
+  },
+  {
+   "name": "books",
+   "before": "books_fallen",
+   "after": "books_back",
+   "animation": "books",
+   "seconds": 7.58,
+   "position": [
+    0.0768,
+    -8.3795,
+    1.64
+   ]
+  },
+  {
+   "name": "candle",
+   "before": "candle_short",
+   "after": "candle_tall",
+   "animation": "candle",
+   "seconds": 6.33,
+   "position": [
+    -1.5214,
+    -11.8542,
+    -0.0177
+   ]
+  }
+ ],
+ "animations": {
+  "cup": 10.25,
+  "ink": 13.08,
+  "books": 7.58,
+  "candle": 6.33,
+  "clock": 62.4
+ },
+ "camera": {
+  "file": "camera.bin",
+  "fps": 24,
+  "frames": 1441,
+  "floats": 11,
+  "layout": "position 3, forward 3, up 3, horizontal angle of view in degrees, exposure. the first and the last frame are in the middle of a throat"
+ }
+}

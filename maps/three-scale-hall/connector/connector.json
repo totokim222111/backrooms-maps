@@ -1,0 +1,40 @@
+{
+ "name": "throat",
+ "files": {
+  "model": "throat.glb",
+  "collision": "throat_collision.glb"
+ },
+ "triangles": 47694,
+ "length": 7.8,
+ "opening": [
+  2.2,
+  2.2
+ ],
+ "origin": "middle of the top opening. the shaft goes straight down (-y) to y = -7.8",
+ "joint": {
+  "depth": 2.7,
+  "direction": [
+   0,
+   -1,
+   0
+  ],
+  "speed": 2.0,
+  "rule": "2.7 m below the top of the throat one room is exchanged for the next. all that can be seen there is boards and mist"
+ },
+ "mist": {
+  "from_depth": 6.0,
+  "to_depth": 7.75,
+  "thickness": 9.0,
+  "color": [
+   1.0,
+   0.55,
+   0.23
+  ],
+  "strength": 0.034,
+  "above": [
+   0.2,
+   2.2
+  ]
+ },
+ "exposure": 2.1
+}

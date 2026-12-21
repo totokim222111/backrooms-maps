@@ -1,0 +1,191 @@
+[
+ {
+  "name": "tea_cup",
+  "triangles": 1160,
+  "size": [
+   0.161,
+   0.072,
+   0.148
+  ]
+ },
+ {
+  "name": "teapot",
+  "triangles": 1008,
+  "size": [
+   0.285,
+   0.162,
+   0.164
+  ]
+ },
+ {
+  "name": "jar",
+  "triangles": 752,
+  "size": [
+   0.093,
+   0.146,
+   0.093
+  ]
+ },
+ {
+  "name": "book_1",
+  "triangles": 2236,
+  "size": [
+   0.166,
+   0.037,
+   0.24
+  ]
+ },
+ {
+  "name": "book_2",
+  "triangles": 1860,
+  "size": [
+   0.136,
+   0.029,
+   0.2
+  ]
+ },
+ {
+  "name": "book_3",
+  "triangles": 2280,
+  "size": [
+   0.186,
+   0.05,
+   0.27
+  ]
+ },
+ {
+  "name": "wall_lamp_down",
+  "triangles": 1924,
+  "size": [
+   0.181,
+   0.211,
+   0.345
+  ]
+ },
+ {
+  "name": "wall_lamp_up",
+  "triangles": 1480,
+  "size": [
+   0.134,
+   0.228,
+   0.327
+  ]
+ },
+ {
+  "name": "chair",
+  "triangles": 4036,
+  "size": [
+   0.4,
+   0.88,
+   0.396
+  ]
+ },
+ {
+  "name": "door",
+  "triangles": 2592,
+  "size": [
+   0.86,
+   2.04,
+   0.108
+  ]
+ },
+ {
+  "name": "table_with_cloth",
+  "triangles": 6408,
+  "size": [
+   1.155,
+   0.745,
+   1.155
+  ]
+ },
+ {
+  "name": "umbrella",
+  "triangles": 2372,
+  "size": [
+   1.098,
+   0.907,
+   1.098
+  ]
+ },
+ {
+  "name": "suitcase",
+  "triangles": 4060,
+  "size": [
+   0.534,
+   0.394,
+   0.613
+  ]
+ },
+ {
+  "name": "small_key",
+  "triangles": 2416,
+  "size": [
+   0.073,
+   0.006,
+   0.024
+  ]
+ },
+ {
+  "name": "large_key",
+  "triangles": 15080,
+  "size": [
+   6.542,
+   0.558,
+   2.187
+  ]
+ },
+ {
+  "name": "red_curtain",
+  "triangles": 22688,
+  "size": [
+   3.963,
+   2.736,
+   0.173
+  ]
+ },
+ {
+  "name": "tall_clock",
+  "triangles": 10844,
+  "size": [
+   0.36,
+   2.29,
+   0.52
+  ]
+ },
+ {
+  "name": "candle",
+  "triangles": 2756,
+  "size": [
+   0.109,
+   0.382,
+   0.109
+  ]
+ },
+ {
+  "name": "ink_bottle",
+  "triangles": 1664,
+  "size": [
+   0.092,
+   0.087,
+   0.092
+  ]
+ },
+ {
+  "name": "open_book",
+  "triangles": 3168,
+  "size": [
+   0.278,
+   0.037,
+   0.213
+  ]
+ },
+ {
+  "name": "umbrella_boat",
+  "triangles": 2372,
+  "size": [
+   1.098,
+   0.903,
+   1.092
+  ]
+ }
+]
