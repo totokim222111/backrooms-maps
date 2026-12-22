@@ -1,0 +1,6 @@
+// node simplify.mjs jobs.bin out.bin : fewer triangles where shape, normal, uv and light stay the same. Needs the package meshoptimizer (npm install meshoptimizer), or its folder in the variable MESHOPT.
+import {readFileSync, writeFileSync} from 'node:fs'; import {createRequire} from 'node:module'; import path from 'node:path';
+const {MeshoptSimplifier: M} = createRequire(process.env.MESHOPT ? path.join(process.env.MESHOPT, 'x.js') : import.meta.url)('meshoptimizer'); await M.ready;
+const b = readFileSync(process.argv[2]), A = b.buffer.slice(b.byteOffset, b.byteOffset + b.length), n = new Uint32Array(A, 0, 1)[0], out = [new Uint32Array(n)]; let o = 4, before = 0, after = 0;
+for (let k = 0; k < n; k++) { const [v, i, a] = new Uint32Array(A, o, 3), err = new Float32Array(A, o + 12, 1)[0]; o += 16; const w = [...new Float32Array(A, o, a)]; o += a * 4; const P = new Float32Array(A, o, v * 3); o += v * 12; const T = new Float32Array(A, o, v * a); o += v * a * 4; const I = new Uint32Array(A, o, i); o += i * 4; const [R] = M.simplifyWithAttributes(I, P, 3, T, a, w, null, 0, err, ['ErrorAbsolute']); out[0][k] = R.length; out.push(new Uint32Array(R)); before += i; after += R.length; }
+writeFileSync(process.argv[3], Buffer.concat(out.map(a => Buffer.from(a.buffer, a.byteOffset, a.byteLength)))); console.log(`  ${before / 3} -> ${after / 3} triangles`);
