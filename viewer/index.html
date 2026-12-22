@@ -17,7 +17,7 @@
   button { font: inherit; color: #11110d; background: #d8d6cb; border: 0; padding: 11px 20px; min-height: 44px; cursor: pointer; }
   button:hover { background: #fff; } button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
   #load { height: 2px; width: 240px; background: #3a3933; } #bar { height: 100%; background: #d8d6cb; transform: scaleX(0); transform-origin: left; }
-  body:not(.cube) .cube, body:not(.cold) .cold, body:not(.hum) .hum, body:not(.liner) .liner, body:not(.tomb) .tomb, body:not(.walk) .walk, body:not(.fall) .fall, body:not(.kan) .kan, body.hum .jump, body.fall .jump, body.kan .jump { display: none; }
+  body:not(.cube) .cube, body:not(.cold) .cold, body:not(.hum) .hum, body:not(.liner) .liner, body:not(.tomb) .tomb, body:not(.walk) .walk, body:not(.fall) .fall, body:not(.duck) .duck, body:not(.kan) .kan, body.hum .jump, body.fall .jump, body.duck .jump, body.kan .jump { display: none; }
   #place { position: fixed; left: 32px; bottom: 32px; margin: 0; max-width: 60ch; text-shadow: 0 1px 12px #000; opacity: 0; transition: opacity .8s; pointer-events: none; }
   body.walking #place.on { opacity: 1; }
   body.walking #panel { display: none; }
@@ -70,6 +70,9 @@
     <dt class="kan">E</dt><dd class="kan">the hanging doors of the hall, the red doors at the end</dd>
     <dt class="kan">1 to 9, 0, -, =</dt><dd class="kan">the twelve places, from the gate to the throne</dd>
     <dt class="kan">F, H</dt><dd class="kan">fly, show or hide this list</dd>
+    <dt class="duck">W S, A D</dt><dd class="duck">paddle, turn the ring. The current takes you to the next slide</dd>
+    <dt class="duck">1 to 8</dt><dd class="duck">the halls, each four times as large as the one before</dd>
+    <dt class="duck">E, F</dt><dd class="duck">squeak, fly (Shift: faster, Space and C: up and down)</dd>
     <dt>R, M</dt><dd>back to the start, sound on or off</dd>
     <dt>Esc</dt><dd>release the mouse</dd>
   </dl>

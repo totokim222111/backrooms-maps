@@ -33,6 +33,7 @@ Game-ready 3D maps of places that should not be there. Every map is a set of pla
 | [The High Path](maps/high-path/) | A royal tomb of old Korea in autumn. The stone path is split, the high side is for the spirits. A lodge with a fire in the kitchen, a lotus pond, houses that are only in the water, stone figures that move while you look away, and a mound with an apartment door. | 340 x 424 m, 30,112 plants, five hours of the day |
 | [The Ninety-Nine Kan](maps/ninety-nine-kan/) | An old Korean house on the longest night, and you count its rooms. Bowls of red porridge, painted shelves with one real shelf, the same room ten times, rooms that shrink until you crawl under the floor, one room for a giant, a well with seven lit floors, and a hundredth kan that only a palace may have. | 100 kan, a walk of 240 m, 2.7 to 37.8 m rooms |
 | [Three-Scale Hall](maps/three-scale-hall/) | Rooms to fall through. A hole in the carpet of a yellow corridor leads to shelves that grow while you fall, a hall of doors twenty-five times too large, the same corridor eight times over, a black shaft of pictures you can look into, a corridor on its end, a flooded hall with a shoal of keys. Every room ends in the same piece of shaft, so they fit together in any order, and your own rooms fit in too. | nine rooms, 4 to 743 m long, up to 176 m deep, 21 props |
+| [Duck Slides](maps/duck-slides/) | Eight tiled halls joined by water slides. You sit in a swim ring, and every slide lets you out in a place four times as large, with the same rubber duck in it. In one hall every wall has a pool, in the last ones the duck is the horizon, and then you are inside it. | from a pool of 6 x 12.6 m to a sea of 1.8 x 1.5 km |
 | [The Yellow Rooms](maps/yellow-rooms/) | Yellow paper, damp carpet, humming lamps, room after room. One chair, and it faces you whenever you look. | 22 x 16 cells, 79 x 58 m |
 | [Hotel Corridors](maps/hotel-corridors/) | Four halls around a square. Behind the lift doors a long corridor runs through the place where one of them already is. | 27 x 20 m, 41 m behind the lift |
 | [White Office](maps/white-office/) | A white corridor, an office with four desks, a corridor that closes in, and the same office again. | 81 m long, two offices of 12 x 12 m |
@@ -91,6 +92,7 @@ maps/<name>/
   terrain/, film/         high-path only: the ground as a height map, the camera path of the film with its light. plants.json says where every plant stands
   film/                   ninety-nine-kan only: the shapes with their light in one packed file for each zone, the collision boxes as numbers
   connector/, rooms/      three-scale-hall only: the piece of shaft between two rooms, and one folder per room with its model, collision, light in the air and joints
+  ride/, light/           duck-slides only: the swim ring on the slides as JavaScript with the lines of the slides, baked light as 3D grids
   warps/, variants/       fifth-corner only: the formulas that bend the place, and the bent parts as plain meshes
   source/                 the Blender Python scripts that build the map
 gamekit/                  the Blender scripts that turn a scene into a map: textures, baked light, collision, moving parts. Used by eight of the maps
@@ -111,7 +113,7 @@ Third-party material and its licences are listed per map, in [MOTTOM station cre
 [The Ninety-Nine Kan](maps/ninety-nine-kan/CREDITS.md) uses no third-party material. Its surfaces and paintings start from pictures made with an image model.
 
 - **Maps**: everything under `maps/` except the scripts is licensed under [CC BY 4.0](LICENSE-CC-BY-4.0). You can use and change the maps in games, films and other work, also commercially, as long as you give credit.
-- **Code**: `viewer/`, `gamekit/`, `maps/*/warps/`, `maps/*/gravity/`, `maps/*/scale/`, `maps/*/hole/`, `maps/*/waves/`, `maps/*/water/`, `maps/high-path/film/*.js` and the scripts in `maps/*/source/` are licensed under the [MIT License](LICENSE-MIT).
+- **Code**: `viewer/`, `gamekit/`, `maps/*/warps/`, `maps/*/gravity/`, `maps/*/scale/`, `maps/*/hole/`, `maps/*/waves/`, `maps/*/water/`, `maps/*/ride/`, `maps/high-path/film/*.js` and the scripts in `maps/*/source/` are licensed under the [MIT License](LICENSE-MIT).
 - **Third-party scans**: the Poly Haven files named in the credits stay CC0.
 
 A credit can look like this:
