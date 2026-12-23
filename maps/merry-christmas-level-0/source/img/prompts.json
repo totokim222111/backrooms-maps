@@ -1,0 +1,22 @@
+{
+ "bark": {
+  "size": "1024x1024",
+  "prompt": "Seamless-looking flat material texture photographed exactly from above, filling the whole frame, no perspective, even light, no shadows, no vignette, realistic, high detail: rough bark of split birch and oak firewood, dark brown furrows with some pale silvery patches."
+ },
+ "brick": {
+  "size": "1024x1024",
+  "prompt": "Seamless-looking flat material texture photographed exactly from above, filling the whole frame, no perspective, even light, no shadows, no vignette, realistic, high detail: old hand-made red brick wall in running bond, twelve courses high, bricks in warm brick red and brown with slightly sooty edges and light grey lime mortar joints, perfectly horizontal courses."
+ },
+ "rug": {
+  "size": "1536x1024",
+  "prompt": "Flat straight-on view from exactly above of one complete rectangular hand-woven wool living room rug filling the whole frame edge to edge, deep red with cream and dark green Nordic Christmas pattern: a border of small fir trees and eight-pointed snowflakes, a calm field in the middle, slightly worn. No perspective, no shadows, no floor visible, no text."
+ },
+ "night": {
+  "size": "1536x1024",
+  "prompt": "Wide natural photograph taken from a window at deep blue dusk in a snowy winter night: a quiet snow-covered garden with a wooden fence, snowy fir trees, and far away in the valley a small village with a few warm lit windows and a church tower under a dark blue cloudy sky. Soft, calm, snow lies thick everywhere. No people, no falling snow in the air, no window frame, no text."
+ },
+ "plaid": {
+  "size": "1024x1024",
+  "prompt": "Seamless-looking flat material texture photographed exactly from above, filling the whole frame, no perspective, even light, no shadows, no vignette, realistic, high detail: a soft thick wool blanket in red, dark green and cream tartan, woven twill visible, large checks, lying perfectly flat."
+ }
+}

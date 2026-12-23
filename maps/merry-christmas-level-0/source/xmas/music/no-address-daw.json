@@ -1,0 +1,2814 @@
+{
+  "version": "acid310.v1",
+  "title": "No Address",
+  "genre": "Christmas lullaby, chamber",
+  "bpm": 72,
+  "key": "D",
+  "scale": "major",
+  "swing": 0.5,
+  "reverb": {
+    "space": "hall",
+    "decay": 0.72,
+    "damping": 0.4,
+    "gain": -5
+  },
+  "delay": {
+    "beats": 0.75,
+    "feedback": 0.36,
+    "gain": -7
+  },
+  "master": {
+    "balance": true,
+    "recordings": true,
+    "legacyTone": false,
+    "ceilingDb": -1.2,
+    "studioGain": 0,
+    "vocalGain": 0,
+    "audioGain": 0,
+    "opendawGain": 0,
+    "sf2Gain": 0,
+    "gain": 0,
+    "targetLufs": -16
+  },
+  "tracks": [
+    {
+      "id": "box",
+      "label": "오르골 첼레스타",
+      "engine": "sf2",
+      "driveMode": "classic",
+      "punch": 0,
+      "volume": -8,
+      "mute": false,
+      "solo": false,
+      "pan": 0.12,
+      "reverbSend": 0.42,
+      "delaySend": 0,
+      "chorusSend": 0,
+      "drive": 0,
+      "sidechain": 0,
+      "filterCutoff": 1,
+      "filterResonance": 0,
+      "humanize": {
+        "timingMs": 9,
+        "velocity": 0.04,
+        "seed": 3
+      },
+      "preset": "celesta"
+    },
+    {
+      "id": "bell",
+      "label": "작은 종",
+      "engine": "sf2",
+      "driveMode": "classic",
+      "punch": 0,
+      "volume": -17,
+      "mute": false,
+      "solo": false,
+      "pan": 0.3,
+      "reverbSend": 0.5,
+      "delaySend": 0,
+      "chorusSend": 0,
+      "drive": 0,
+      "sidechain": 0,
+      "filterCutoff": 1,
+      "filterResonance": 0,
+      "humanize": {
+        "timingMs": 9,
+        "velocity": 0.04,
+        "seed": 4
+      },
+      "preset": "glockenspiel"
+    },
+    {
+      "id": "harp",
+      "label": "하프",
+      "engine": "sf2",
+      "driveMode": "classic",
+      "punch": 0,
+      "volume": -13,
+      "mute": false,
+      "solo": false,
+      "pan": -0.25,
+      "reverbSend": 0.35,
+      "delaySend": 0,
+      "chorusSend": 0,
+      "drive": 0,
+      "sidechain": 0,
+      "filterCutoff": 1,
+      "filterResonance": 0,
+      "humanize": {
+        "timingMs": 9,
+        "velocity": 0.04,
+        "seed": 5
+      },
+      "preset": "harp"
+    },
+    {
+      "id": "violin",
+      "label": "바이올린",
+      "engine": "sf2",
+      "driveMode": "classic",
+      "punch": 0,
+      "volume": -11,
+      "mute": false,
+      "solo": false,
+      "pan": 0.08,
+      "reverbSend": 0.38,
+      "delaySend": 0,
+      "chorusSend": 0,
+      "drive": 0,
+      "sidechain": 0,
+      "filterCutoff": 1,
+      "filterResonance": 0,
+      "humanize": {
+        "timingMs": 9,
+        "velocity": 0.04,
+        "seed": 6
+      },
+      "preset": "violin"
+    },
+    {
+      "id": "strings",
+      "label": "느린 현",
+      "engine": "sf2",
+      "driveMode": "classic",
+      "punch": 0,
+      "volume": -17,
+      "mute": false,
+      "solo": false,
+      "pan": 0,
+      "reverbSend": 0.4,
+      "delaySend": 0,
+      "chorusSend": 0,
+      "drive": 0,
+      "sidechain": 0,
+      "filterCutoff": 1,
+      "filterResonance": 0,
+      "humanize": {
+        "timingMs": 9,
+        "velocity": 0.04,
+        "seed": 7
+      },
+      "preset": "slow_strings"
+    },
+    {
+      "id": "choir",
+      "label": "먼 합창",
+      "engine": "sf2",
+      "driveMode": "classic",
+      "punch": 0,
+      "volume": -21,
+      "mute": false,
+      "solo": false,
+      "pan": 0,
+      "reverbSend": 0.5,
+      "delaySend": 0,
+      "chorusSend": 0,
+      "drive": 0,
+      "sidechain": 0,
+      "filterCutoff": 1,
+      "filterResonance": 0,
+      "humanize": {
+        "timingMs": 9,
+        "velocity": 0.04,
+        "seed": 8
+      },
+      "preset": "concert_choir"
+    },
+    {
+      "id": "cello",
+      "label": "첼로",
+      "engine": "sf2",
+      "driveMode": "classic",
+      "punch": 0,
+      "volume": -13,
+      "mute": false,
+      "solo": false,
+      "pan": -0.06,
+      "reverbSend": 0.28,
+      "delaySend": 0,
+      "chorusSend": 0,
+      "drive": 0,
+      "sidechain": 0,
+      "filterCutoff": 1,
+      "filterResonance": 0,
+      "humanize": {
+        "timingMs": 9,
+        "velocity": 0.04,
+        "seed": 9
+      },
+      "preset": "cello"
+    }
+  ],
+  "patterns": {
+    "intro": {
+      "bars": 4,
+      "tracks": {
+        "box": [
+          {
+            "step": 0,
+            "notes": [
+              90
+            ],
+            "len": 4,
+            "vel": 0.67
+          },
+          {
+            "step": 8,
+            "notes": [
+              81
+            ],
+            "len": 7,
+            "vel": 0.63
+          },
+          {
+            "step": 16,
+            "notes": [
+              83
+            ],
+            "len": 4,
+            "vel": 0.58
+          },
+          {
+            "step": 20,
+            "notes": [
+              86
+            ],
+            "len": 4,
+            "vel": 0.61
+          },
+          {
+            "step": 24,
+            "notes": [
+              90
+            ],
+            "len": 6,
+            "vel": 0.68
+          },
+          {
+            "step": 32,
+            "notes": [
+              86
+            ],
+            "len": 4,
+            "vel": 0.63
+          },
+          {
+            "step": 36,
+            "notes": [
+              83
+            ],
+            "len": 4,
+            "vel": 0.56
+          },
+          {
+            "step": 40,
+            "notes": [
+              79
+            ],
+            "len": 4,
+            "vel": 0.54
+          },
+          {
+            "step": 44,
+            "notes": [
+              83
+            ],
+            "len": 4,
+            "vel": 0.56
+          },
+          {
+            "step": 48,
+            "notes": [
+              81
+            ],
+            "len": 11,
+            "vel": 0.59
+          }
+        ]
+      }
+    },
+    "verse": {
+      "bars": 8,
+      "tracks": {
+        "box": [
+          {
+            "step": 0,
+            "notes": [
+              90
+            ],
+            "len": 4,
+            "vel": 0.74
+          },
+          {
+            "step": 4,
+            "notes": [
+              88
+            ],
+            "len": 2,
+            "vel": 0.62
+          },
+          {
+            "step": 6,
+            "notes": [
+              86
+            ],
+            "len": 2,
+            "vel": 0.64
+          },
+          {
+            "step": 8,
+            "notes": [
+              81
+            ],
+            "len": 7,
+            "vel": 0.7
+          },
+          {
+            "step": 16,
+            "notes": [
+              83
+            ],
+            "len": 4,
+            "vel": 0.64
+          },
+          {
+            "step": 20,
+            "notes": [
+              86
+            ],
+            "len": 4,
+            "vel": 0.68
+          },
+          {
+            "step": 24,
+            "notes": [
+              90
+            ],
+            "len": 6,
+            "vel": 0.76
+          },
+          {
+            "step": 30,
+            "notes": [
+              88
+            ],
+            "len": 2,
+            "vel": 0.6
+          },
+          {
+            "step": 32,
+            "notes": [
+              86
+            ],
+            "len": 4,
+            "vel": 0.7
+          },
+          {
+            "step": 36,
+            "notes": [
+              83
+            ],
+            "len": 4,
+            "vel": 0.62
+          },
+          {
+            "step": 40,
+            "notes": [
+              79
+            ],
+            "len": 4,
+            "vel": 0.6
+          },
+          {
+            "step": 44,
+            "notes": [
+              83
+            ],
+            "len": 4,
+            "vel": 0.62
+          },
+          {
+            "step": 48,
+            "notes": [
+              81
+            ],
+            "len": 11,
+            "vel": 0.66
+          },
+          {
+            "step": 64,
+            "notes": [
+              90
+            ],
+            "len": 4,
+            "vel": 0.74
+          },
+          {
+            "step": 68,
+            "notes": [
+              88
+            ],
+            "len": 2,
+            "vel": 0.62
+          },
+          {
+            "step": 70,
+            "notes": [
+              86
+            ],
+            "len": 2,
+            "vel": 0.64
+          },
+          {
+            "step": 72,
+            "notes": [
+              93
+            ],
+            "len": 8,
+            "vel": 0.8
+          },
+          {
+            "step": 80,
+            "notes": [
+              91
+            ],
+            "len": 6,
+            "vel": 0.74
+          },
+          {
+            "step": 86,
+            "notes": [
+              86
+            ],
+            "len": 2,
+            "vel": 0.6
+          },
+          {
+            "step": 88,
+            "notes": [
+              82
+            ],
+            "len": 8,
+            "vel": 0.66
+          },
+          {
+            "step": 96,
+            "notes": [
+              81
+            ],
+            "len": 4,
+            "vel": 0.62
+          },
+          {
+            "step": 100,
+            "notes": [
+              86
+            ],
+            "len": 4,
+            "vel": 0.68
+          },
+          {
+            "step": 104,
+            "notes": [
+              88
+            ],
+            "len": 6,
+            "vel": 0.72
+          },
+          {
+            "step": 110,
+            "notes": [
+              85
+            ],
+            "len": 2,
+            "vel": 0.6
+          },
+          {
+            "step": 112,
+            "notes": [
+              86
+            ],
+            "len": 11,
+            "vel": 0.68
+          }
+        ],
+        "harp": [
+          {
+            "step": 0,
+            "notes": [
+              57
+            ],
+            "len": 3,
+            "vel": 0.5
+          },
+          {
+            "step": 2,
+            "notes": [
+              62
+            ],
+            "len": 3,
+            "vel": 0.42
+          },
+          {
+            "step": 4,
+            "notes": [
+              66
+            ],
+            "len": 3,
+            "vel": 0.38
+          },
+          {
+            "step": 8,
+            "notes": [
+              69
+            ],
+            "len": 3,
+            "vel": 0.42
+          },
+          {
+            "step": 10,
+            "notes": [
+              66
+            ],
+            "len": 3,
+            "vel": 0.38
+          },
+          {
+            "step": 12,
+            "notes": [
+              62
+            ],
+            "len": 3,
+            "vel": 0.42
+          },
+          {
+            "step": 16,
+            "notes": [
+              54
+            ],
+            "len": 3,
+            "vel": 0.5
+          },
+          {
+            "step": 18,
+            "notes": [
+              62
+            ],
+            "len": 3,
+            "vel": 0.42
+          },
+          {
+            "step": 20,
+            "notes": [
+              59
+            ],
+            "len": 3,
+            "vel": 0.38
+          },
+          {
+            "step": 24,
+            "notes": [
+              66
+            ],
+            "len": 3,
+            "vel": 0.42
+          },
+          {
+            "step": 26,
+            "notes": [
+              59
+            ],
+            "len": 3,
+            "vel": 0.38
+          },
+          {
+            "step": 28,
+            "notes": [
+              62
+            ],
+            "len": 3,
+            "vel": 0.42
+          },
+          {
+            "step": 32,
+            "notes": [
+              55
+            ],
+            "len": 3,
+            "vel": 0.5
+          },
+          {
+            "step": 34,
+            "notes": [
+              59
+            ],
+            "len": 3,
+            "vel": 0.42
+          },
+          {
+            "step": 36,
+            "notes": [
+              62
+            ],
+            "len": 3,
+            "vel": 0.38
+          },
+          {
+            "step": 40,
+            "notes": [
+              67
+            ],
+            "len": 3,
+            "vel": 0.42
+          },
+          {
+            "step": 42,
+            "notes": [
+              62
+            ],
+            "len": 3,
+            "vel": 0.38
+          },
+          {
+            "step": 44,
+            "notes": [
+              59
+            ],
+            "len": 3,
+            "vel": 0.42
+          },
+          {
+            "step": 48,
+            "notes": [
+              57
+            ],
+            "len": 3,
+            "vel": 0.5
+          },
+          {
+            "step": 51,
+            "notes": [
+              64
+            ],
+            "len": 3,
+            "vel": 0.42
+          },
+          {
+            "step": 54,
+            "notes": [
+              61
+            ],
+            "len": 3,
+            "vel": 0.38
+          },
+          {
+            "step": 56,
+            "notes": [
+              69
+            ],
+            "len": 3,
+            "vel": 0.42
+          },
+          {
+            "step": 64,
+            "notes": [
+              57
+            ],
+            "len": 3,
+            "vel": 0.5
+          },
+          {
+            "step": 66,
+            "notes": [
+              62
+            ],
+            "len": 3,
+            "vel": 0.42
+          },
+          {
+            "step": 68,
+            "notes": [
+              66
+            ],
+            "len": 3,
+            "vel": 0.38
+          },
+          {
+            "step": 72,
+            "notes": [
+              69
+            ],
+            "len": 3,
+            "vel": 0.42
+          },
+          {
+            "step": 74,
+            "notes": [
+              66
+            ],
+            "len": 3,
+            "vel": 0.38
+          },
+          {
+            "step": 76,
+            "notes": [
+              62
+            ],
+            "len": 3,
+            "vel": 0.42
+          },
+          {
+            "step": 80,
+            "notes": [
+              58
+            ],
+            "len": 3,
+            "vel": 0.5
+          },
+          {
+            "step": 82,
+            "notes": [
+              64
+            ],
+            "len": 3,
+            "vel": 0.42
+          },
+          {
+            "step": 84,
+            "notes": [
+              62
+            ],
+            "len": 3,
+            "vel": 0.38
+          },
+          {
+            "step": 88,
+            "notes": [
+              70
+            ],
+            "len": 3,
+            "vel": 0.42
+          },
+          {
+            "step": 90,
+            "notes": [
+              62
+            ],
+            "len": 3,
+            "vel": 0.38
+          },
+          {
+            "step": 92,
+            "notes": [
+              64
+            ],
+            "len": 3,
+            "vel": 0.42
+          },
+          {
+            "step": 96,
+            "notes": [
+              57
+            ],
+            "len": 3,
+            "vel": 0.5
+          },
+          {
+            "step": 98,
+            "notes": [
+              62
+            ],
+            "len": 3,
+            "vel": 0.42
+          },
+          {
+            "step": 100,
+            "notes": [
+              64
+            ],
+            "len": 3,
+            "vel": 0.38
+          },
+          {
+            "step": 104,
+            "notes": [
+              69
+            ],
+            "len": 3,
+            "vel": 0.42
+          },
+          {
+            "step": 106,
+            "notes": [
+              64
+            ],
+            "len": 3,
+            "vel": 0.38
+          },
+          {
+            "step": 108,
+            "notes": [
+              62
+            ],
+            "len": 3,
+            "vel": 0.42
+          },
+          {
+            "step": 112,
+            "notes": [
+              57
+            ],
+            "len": 3,
+            "vel": 0.5
+          },
+          {
+            "step": 115,
+            "notes": [
+              66
+            ],
+            "len": 3,
+            "vel": 0.42
+          },
+          {
+            "step": 118,
+            "notes": [
+              62
+            ],
+            "len": 3,
+            "vel": 0.38
+          },
+          {
+            "step": 120,
+            "notes": [
+              69
+            ],
+            "len": 3,
+            "vel": 0.42
+          }
+        ],
+        "cello": [
+          {
+            "step": 0,
+            "notes": [
+              38
+            ],
+            "len": 15,
+            "vel": 0.5
+          },
+          {
+            "step": 16,
+            "notes": [
+              35
+            ],
+            "len": 15,
+            "vel": 0.5
+          },
+          {
+            "step": 32,
+            "notes": [
+              43
+            ],
+            "len": 15,
+            "vel": 0.5
+          },
+          {
+            "step": 48,
+            "notes": [
+              45
+            ],
+            "len": 15,
+            "vel": 0.5
+          },
+          {
+            "step": 64,
+            "notes": [
+              42
+            ],
+            "len": 15,
+            "vel": 0.5
+          },
+          {
+            "step": 80,
+            "notes": [
+              43
+            ],
+            "len": 15,
+            "vel": 0.5
+          },
+          {
+            "step": 96,
+            "notes": [
+              45
+            ],
+            "len": 15,
+            "vel": 0.5
+          },
+          {
+            "step": 112,
+            "notes": [
+              38
+            ],
+            "len": 16,
+            "vel": 0.5
+          }
+        ]
+      }
+    },
+    "bridge": {
+      "bars": 8,
+      "tracks": {
+        "violin": [
+          {
+            "step": 0,
+            "notes": [
+              78
+            ],
+            "len": 6,
+            "vel": 0.74
+          },
+          {
+            "step": 6,
+            "notes": [
+              79
+            ],
+            "len": 2,
+            "vel": 0.64
+          },
+          {
+            "step": 8,
+            "notes": [
+              78
+            ],
+            "len": 4,
+            "vel": 0.7
+          },
+          {
+            "step": 12,
+            "notes": [
+              74
+            ],
+            "len": 4,
+            "vel": 0.64
+          },
+          {
+            "step": 16,
+            "notes": [
+              73
+            ],
+            "len": 8,
+            "vel": 0.68
+          },
+          {
+            "step": 24,
+            "notes": [
+              69
+            ],
+            "len": 7,
+            "vel": 0.62
+          },
+          {
+            "step": 32,
+            "notes": [
+              71
+            ],
+            "len": 4,
+            "vel": 0.62
+          },
+          {
+            "step": 36,
+            "notes": [
+              73
+            ],
+            "len": 4,
+            "vel": 0.66
+          },
+          {
+            "step": 40,
+            "notes": [
+              74
+            ],
+            "len": 4,
+            "vel": 0.7
+          },
+          {
+            "step": 44,
+            "notes": [
+              79
+            ],
+            "len": 4,
+            "vel": 0.76
+          },
+          {
+            "step": 48,
+            "notes": [
+              78
+            ],
+            "len": 12,
+            "vel": 0.74
+          },
+          {
+            "step": 64,
+            "notes": [
+              76
+            ],
+            "len": 6,
+            "vel": 0.7
+          },
+          {
+            "step": 70,
+            "notes": [
+              78
+            ],
+            "len": 2,
+            "vel": 0.66
+          },
+          {
+            "step": 72,
+            "notes": [
+              79
+            ],
+            "len": 4,
+            "vel": 0.74
+          },
+          {
+            "step": 76,
+            "notes": [
+              83
+            ],
+            "len": 4,
+            "vel": 0.8
+          },
+          {
+            "step": 80,
+            "notes": [
+              82
+            ],
+            "len": 6,
+            "vel": 0.8
+          },
+          {
+            "step": 86,
+            "notes": [
+              81
+            ],
+            "len": 2,
+            "vel": 0.7
+          },
+          {
+            "step": 88,
+            "notes": [
+              79
+            ],
+            "len": 8,
+            "vel": 0.74
+          },
+          {
+            "step": 96,
+            "notes": [
+              76
+            ],
+            "len": 8,
+            "vel": 0.7
+          },
+          {
+            "step": 104,
+            "notes": [
+              74
+            ],
+            "len": 8,
+            "vel": 0.66
+          },
+          {
+            "step": 112,
+            "notes": [
+              73
+            ],
+            "len": 9,
+            "vel": 0.64
+          }
+        ],
+        "harp": [
+          {
+            "step": 0,
+            "notes": [
+              54
+            ],
+            "len": 3,
+            "vel": 0.56
+          },
+          {
+            "step": 2,
+            "notes": [
+              59
+            ],
+            "len": 3,
+            "vel": 0.47
+          },
+          {
+            "step": 4,
+            "notes": [
+              62
+            ],
+            "len": 3,
+            "vel": 0.42
+          },
+          {
+            "step": 8,
+            "notes": [
+              66
+            ],
+            "len": 3,
+            "vel": 0.47
+          },
+          {
+            "step": 10,
+            "notes": [
+              62
+            ],
+            "len": 3,
+            "vel": 0.42
+          },
+          {
+            "step": 12,
+            "notes": [
+              59
+            ],
+            "len": 3,
+            "vel": 0.47
+          },
+          {
+            "step": 16,
+            "notes": [
+              54
+            ],
+            "len": 3,
+            "vel": 0.56
+          },
+          {
+            "step": 18,
+            "notes": [
+              61
+            ],
+            "len": 3,
+            "vel": 0.47
+          },
+          {
+            "step": 20,
+            "notes": [
+              57
+            ],
+            "len": 3,
+            "vel": 0.42
+          },
+          {
+            "step": 24,
+            "notes": [
+              66
+            ],
+            "len": 3,
+            "vel": 0.47
+          },
+          {
+            "step": 26,
+            "notes": [
+              57
+            ],
+            "len": 3,
+            "vel": 0.42
+          },
+          {
+            "step": 28,
+            "notes": [
+              61
+            ],
+            "len": 3,
+            "vel": 0.47
+          },
+          {
+            "step": 32,
+            "notes": [
+              55
+            ],
+            "len": 3,
+            "vel": 0.56
+          },
+          {
+            "step": 34,
+            "notes": [
+              59
+            ],
+            "len": 3,
+            "vel": 0.47
+          },
+          {
+            "step": 36,
+            "notes": [
+              62
+            ],
+            "len": 3,
+            "vel": 0.42
+          },
+          {
+            "step": 40,
+            "notes": [
+              67
+            ],
+            "len": 3,
+            "vel": 0.47
+          },
+          {
+            "step": 42,
+            "notes": [
+              62
+            ],
+            "len": 3,
+            "vel": 0.42
+          },
+          {
+            "step": 44,
+            "notes": [
+              59
+            ],
+            "len": 3,
+            "vel": 0.47
+          },
+          {
+            "step": 48,
+            "notes": [
+              57
+            ],
+            "len": 3,
+            "vel": 0.56
+          },
+          {
+            "step": 51,
+            "notes": [
+              66
+            ],
+            "len": 3,
+            "vel": 0.47
+          },
+          {
+            "step": 54,
+            "notes": [
+              62
+            ],
+            "len": 3,
+            "vel": 0.42
+          },
+          {
+            "step": 56,
+            "notes": [
+              69
+            ],
+            "len": 3,
+            "vel": 0.47
+          },
+          {
+            "step": 64,
+            "notes": [
+              55
+            ],
+            "len": 3,
+            "vel": 0.56
+          },
+          {
+            "step": 66,
+            "notes": [
+              59
+            ],
+            "len": 3,
+            "vel": 0.47
+          },
+          {
+            "step": 68,
+            "notes": [
+              64
+            ],
+            "len": 3,
+            "vel": 0.42
+          },
+          {
+            "step": 72,
+            "notes": [
+              67
+            ],
+            "len": 3,
+            "vel": 0.47
+          },
+          {
+            "step": 74,
+            "notes": [
+              64
+            ],
+            "len": 3,
+            "vel": 0.42
+          },
+          {
+            "step": 76,
+            "notes": [
+              59
+            ],
+            "len": 3,
+            "vel": 0.47
+          },
+          {
+            "step": 80,
+            "notes": [
+              58
+            ],
+            "len": 3,
+            "vel": 0.56
+          },
+          {
+            "step": 82,
+            "notes": [
+              67
+            ],
+            "len": 3,
+            "vel": 0.47
+          },
+          {
+            "step": 84,
+            "notes": [
+              62
+            ],
+            "len": 3,
+            "vel": 0.42
+          },
+          {
+            "step": 88,
+            "notes": [
+              70
+            ],
+            "len": 3,
+            "vel": 0.47
+          },
+          {
+            "step": 90,
+            "notes": [
+              62
+            ],
+            "len": 3,
+            "vel": 0.42
+          },
+          {
+            "step": 92,
+            "notes": [
+              67
+            ],
+            "len": 3,
+            "vel": 0.47
+          },
+          {
+            "step": 96,
+            "notes": [
+              57
+            ],
+            "len": 3,
+            "vel": 0.56
+          },
+          {
+            "step": 98,
+            "notes": [
+              62
+            ],
+            "len": 3,
+            "vel": 0.47
+          },
+          {
+            "step": 100,
+            "notes": [
+              64
+            ],
+            "len": 3,
+            "vel": 0.42
+          },
+          {
+            "step": 104,
+            "notes": [
+              69
+            ],
+            "len": 3,
+            "vel": 0.47
+          },
+          {
+            "step": 106,
+            "notes": [
+              64
+            ],
+            "len": 3,
+            "vel": 0.42
+          },
+          {
+            "step": 108,
+            "notes": [
+              62
+            ],
+            "len": 3,
+            "vel": 0.47
+          },
+          {
+            "step": 112,
+            "notes": [
+              57
+            ],
+            "len": 3,
+            "vel": 0.56
+          },
+          {
+            "step": 115,
+            "notes": [
+              64
+            ],
+            "len": 3,
+            "vel": 0.47
+          },
+          {
+            "step": 118,
+            "notes": [
+              61
+            ],
+            "len": 3,
+            "vel": 0.42
+          },
+          {
+            "step": 120,
+            "notes": [
+              69
+            ],
+            "len": 3,
+            "vel": 0.47
+          }
+        ],
+        "cello": [
+          {
+            "step": 0,
+            "notes": [
+              35
+            ],
+            "len": 15,
+            "vel": 0.6
+          },
+          {
+            "step": 16,
+            "notes": [
+              42
+            ],
+            "len": 15,
+            "vel": 0.6
+          },
+          {
+            "step": 32,
+            "notes": [
+              43
+            ],
+            "len": 15,
+            "vel": 0.6
+          },
+          {
+            "step": 48,
+            "notes": [
+              42
+            ],
+            "len": 15,
+            "vel": 0.6
+          },
+          {
+            "step": 64,
+            "notes": [
+              40
+            ],
+            "len": 15,
+            "vel": 0.6
+          },
+          {
+            "step": 80,
+            "notes": [
+              43
+            ],
+            "len": 15,
+            "vel": 0.6
+          },
+          {
+            "step": 96,
+            "notes": [
+              45
+            ],
+            "len": 15,
+            "vel": 0.6
+          },
+          {
+            "step": 112,
+            "notes": [
+              45
+            ],
+            "len": 16,
+            "vel": 0.6
+          }
+        ],
+        "strings": [
+          {
+            "step": 0,
+            "notes": [
+              54,
+              59,
+              62
+            ],
+            "len": 16,
+            "vel": 0.5
+          },
+          {
+            "step": 16,
+            "notes": [
+              54,
+              57,
+              61
+            ],
+            "len": 16,
+            "vel": 0.5
+          },
+          {
+            "step": 32,
+            "notes": [
+              55,
+              59,
+              62
+            ],
+            "len": 16,
+            "vel": 0.5
+          },
+          {
+            "step": 48,
+            "notes": [
+              57,
+              62,
+              66
+            ],
+            "len": 16,
+            "vel": 0.5
+          },
+          {
+            "step": 64,
+            "notes": [
+              55,
+              59,
+              64
+            ],
+            "len": 16,
+            "vel": 0.5
+          },
+          {
+            "step": 80,
+            "notes": [
+              58,
+              62,
+              67
+            ],
+            "len": 16,
+            "vel": 0.5
+          },
+          {
+            "step": 96,
+            "notes": [
+              57,
+              62,
+              64
+            ],
+            "len": 16,
+            "vel": 0.5
+          },
+          {
+            "step": 112,
+            "notes": [
+              57,
+              61,
+              64
+            ],
+            "len": 16,
+            "vel": 0.5
+          }
+        ],
+        "choir": [
+          {
+            "step": 64,
+            "notes": [
+              55,
+              59,
+              64
+            ],
+            "len": 16,
+            "vel": 0.42
+          },
+          {
+            "step": 80,
+            "notes": [
+              58,
+              62,
+              67
+            ],
+            "len": 16,
+            "vel": 0.42
+          },
+          {
+            "step": 96,
+            "notes": [
+              57,
+              62,
+              64
+            ],
+            "len": 16,
+            "vel": 0.42
+          },
+          {
+            "step": 112,
+            "notes": [
+              57,
+              61,
+              64
+            ],
+            "len": 12,
+            "vel": 0.42
+          }
+        ],
+        "bell": [
+          {
+            "step": 0,
+            "notes": [
+              86
+            ],
+            "len": 8,
+            "vel": 0.4
+          },
+          {
+            "step": 48,
+            "notes": [
+              90
+            ],
+            "len": 8,
+            "vel": 0.38
+          },
+          {
+            "step": 80,
+            "notes": [
+              94
+            ],
+            "len": 8,
+            "vel": 0.42
+          }
+        ]
+      }
+    },
+    "return": {
+      "bars": 8,
+      "tracks": {
+        "box": [
+          {
+            "step": 0,
+            "notes": [
+              90
+            ],
+            "len": 4,
+            "vel": 0.78
+          },
+          {
+            "step": 4,
+            "notes": [
+              88
+            ],
+            "len": 2,
+            "vel": 0.65
+          },
+          {
+            "step": 6,
+            "notes": [
+              86
+            ],
+            "len": 2,
+            "vel": 0.67
+          },
+          {
+            "step": 8,
+            "notes": [
+              81
+            ],
+            "len": 7,
+            "vel": 0.73
+          },
+          {
+            "step": 16,
+            "notes": [
+              83
+            ],
+            "len": 4,
+            "vel": 0.67
+          },
+          {
+            "step": 20,
+            "notes": [
+              86
+            ],
+            "len": 4,
+            "vel": 0.71
+          },
+          {
+            "step": 24,
+            "notes": [
+              90
+            ],
+            "len": 6,
+            "vel": 0.8
+          },
+          {
+            "step": 30,
+            "notes": [
+              88
+            ],
+            "len": 2,
+            "vel": 0.63
+          },
+          {
+            "step": 32,
+            "notes": [
+              86
+            ],
+            "len": 4,
+            "vel": 0.73
+          },
+          {
+            "step": 36,
+            "notes": [
+              83
+            ],
+            "len": 4,
+            "vel": 0.65
+          },
+          {
+            "step": 40,
+            "notes": [
+              79
+            ],
+            "len": 4,
+            "vel": 0.63
+          },
+          {
+            "step": 44,
+            "notes": [
+              83
+            ],
+            "len": 4,
+            "vel": 0.65
+          },
+          {
+            "step": 48,
+            "notes": [
+              81
+            ],
+            "len": 11,
+            "vel": 0.69
+          },
+          {
+            "step": 64,
+            "notes": [
+              90
+            ],
+            "len": 4,
+            "vel": 0.78
+          },
+          {
+            "step": 68,
+            "notes": [
+              88
+            ],
+            "len": 2,
+            "vel": 0.65
+          },
+          {
+            "step": 70,
+            "notes": [
+              86
+            ],
+            "len": 2,
+            "vel": 0.67
+          },
+          {
+            "step": 72,
+            "notes": [
+              93
+            ],
+            "len": 8,
+            "vel": 0.84
+          },
+          {
+            "step": 80,
+            "notes": [
+              91
+            ],
+            "len": 6,
+            "vel": 0.78
+          },
+          {
+            "step": 86,
+            "notes": [
+              86
+            ],
+            "len": 2,
+            "vel": 0.63
+          },
+          {
+            "step": 88,
+            "notes": [
+              82
+            ],
+            "len": 8,
+            "vel": 0.69
+          },
+          {
+            "step": 96,
+            "notes": [
+              81
+            ],
+            "len": 4,
+            "vel": 0.65
+          },
+          {
+            "step": 100,
+            "notes": [
+              86
+            ],
+            "len": 4,
+            "vel": 0.71
+          },
+          {
+            "step": 104,
+            "notes": [
+              88
+            ],
+            "len": 6,
+            "vel": 0.76
+          },
+          {
+            "step": 110,
+            "notes": [
+              85
+            ],
+            "len": 2,
+            "vel": 0.63
+          },
+          {
+            "step": 112,
+            "notes": [
+              86
+            ],
+            "len": 11,
+            "vel": 0.71
+          }
+        ],
+        "violin": [
+          {
+            "step": 0,
+            "notes": [
+              66
+            ],
+            "len": 4,
+            "vel": 0.55
+          },
+          {
+            "step": 8,
+            "notes": [
+              57
+            ],
+            "len": 7,
+            "vel": 0.55
+          },
+          {
+            "step": 16,
+            "notes": [
+              59
+            ],
+            "len": 4,
+            "vel": 0.55
+          },
+          {
+            "step": 20,
+            "notes": [
+              62
+            ],
+            "len": 4,
+            "vel": 0.55
+          },
+          {
+            "step": 24,
+            "notes": [
+              66
+            ],
+            "len": 6,
+            "vel": 0.55
+          },
+          {
+            "step": 32,
+            "notes": [
+              62
+            ],
+            "len": 4,
+            "vel": 0.55
+          },
+          {
+            "step": 36,
+            "notes": [
+              59
+            ],
+            "len": 4,
+            "vel": 0.55
+          },
+          {
+            "step": 40,
+            "notes": [
+              55
+            ],
+            "len": 4,
+            "vel": 0.55
+          },
+          {
+            "step": 44,
+            "notes": [
+              59
+            ],
+            "len": 4,
+            "vel": 0.55
+          },
+          {
+            "step": 48,
+            "notes": [
+              57
+            ],
+            "len": 11,
+            "vel": 0.55
+          },
+          {
+            "step": 64,
+            "notes": [
+              66
+            ],
+            "len": 4,
+            "vel": 0.55
+          },
+          {
+            "step": 72,
+            "notes": [
+              69
+            ],
+            "len": 8,
+            "vel": 0.55
+          },
+          {
+            "step": 80,
+            "notes": [
+              67
+            ],
+            "len": 6,
+            "vel": 0.55
+          },
+          {
+            "step": 88,
+            "notes": [
+              58
+            ],
+            "len": 8,
+            "vel": 0.55
+          },
+          {
+            "step": 96,
+            "notes": [
+              57
+            ],
+            "len": 4,
+            "vel": 0.55
+          },
+          {
+            "step": 100,
+            "notes": [
+              62
+            ],
+            "len": 4,
+            "vel": 0.55
+          },
+          {
+            "step": 104,
+            "notes": [
+              64
+            ],
+            "len": 6,
+            "vel": 0.55
+          },
+          {
+            "step": 112,
+            "notes": [
+              62
+            ],
+            "len": 11,
+            "vel": 0.55
+          }
+        ],
+        "harp": [
+          {
+            "step": 0,
+            "notes": [
+              57
+            ],
+            "len": 3,
+            "vel": 0.56
+          },
+          {
+            "step": 2,
+            "notes": [
+              62
+            ],
+            "len": 3,
+            "vel": 0.47
+          },
+          {
+            "step": 4,
+            "notes": [
+              66
+            ],
+            "len": 3,
+            "vel": 0.42
+          },
+          {
+            "step": 8,
+            "notes": [
+              69
+            ],
+            "len": 3,
+            "vel": 0.47
+          },
+          {
+            "step": 10,
+            "notes": [
+              66
+            ],
+            "len": 3,
+            "vel": 0.42
+          },
+          {
+            "step": 12,
+            "notes": [
+              62
+            ],
+            "len": 3,
+            "vel": 0.47
+          },
+          {
+            "step": 16,
+            "notes": [
+              54
+            ],
+            "len": 3,
+            "vel": 0.56
+          },
+          {
+            "step": 18,
+            "notes": [
+              62
+            ],
+            "len": 3,
+            "vel": 0.47
+          },
+          {
+            "step": 20,
+            "notes": [
+              59
+            ],
+            "len": 3,
+            "vel": 0.42
+          },
+          {
+            "step": 24,
+            "notes": [
+              66
+            ],
+            "len": 3,
+            "vel": 0.47
+          },
+          {
+            "step": 26,
+            "notes": [
+              59
+            ],
+            "len": 3,
+            "vel": 0.42
+          },
+          {
+            "step": 28,
+            "notes": [
+              62
+            ],
+            "len": 3,
+            "vel": 0.47
+          },
+          {
+            "step": 32,
+            "notes": [
+              55
+            ],
+            "len": 3,
+            "vel": 0.56
+          },
+          {
+            "step": 34,
+            "notes": [
+              59
+            ],
+            "len": 3,
+            "vel": 0.47
+          },
+          {
+            "step": 36,
+            "notes": [
+              62
+            ],
+            "len": 3,
+            "vel": 0.42
+          },
+          {
+            "step": 40,
+            "notes": [
+              67
+            ],
+            "len": 3,
+            "vel": 0.47
+          },
+          {
+            "step": 42,
+            "notes": [
+              62
+            ],
+            "len": 3,
+            "vel": 0.42
+          },
+          {
+            "step": 44,
+            "notes": [
+              59
+            ],
+            "len": 3,
+            "vel": 0.47
+          },
+          {
+            "step": 48,
+            "notes": [
+              57
+            ],
+            "len": 3,
+            "vel": 0.56
+          },
+          {
+            "step": 51,
+            "notes": [
+              64
+            ],
+            "len": 3,
+            "vel": 0.47
+          },
+          {
+            "step": 54,
+            "notes": [
+              61
+            ],
+            "len": 3,
+            "vel": 0.42
+          },
+          {
+            "step": 56,
+            "notes": [
+              69
+            ],
+            "len": 3,
+            "vel": 0.47
+          },
+          {
+            "step": 64,
+            "notes": [
+              57
+            ],
+            "len": 3,
+            "vel": 0.56
+          },
+          {
+            "step": 66,
+            "notes": [
+              62
+            ],
+            "len": 3,
+            "vel": 0.47
+          },
+          {
+            "step": 68,
+            "notes": [
+              66
+            ],
+            "len": 3,
+            "vel": 0.42
+          },
+          {
+            "step": 72,
+            "notes": [
+              69
+            ],
+            "len": 3,
+            "vel": 0.47
+          },
+          {
+            "step": 74,
+            "notes": [
+              66
+            ],
+            "len": 3,
+            "vel": 0.42
+          },
+          {
+            "step": 76,
+            "notes": [
+              62
+            ],
+            "len": 3,
+            "vel": 0.47
+          },
+          {
+            "step": 80,
+            "notes": [
+              58
+            ],
+            "len": 3,
+            "vel": 0.56
+          },
+          {
+            "step": 82,
+            "notes": [
+              64
+            ],
+            "len": 3,
+            "vel": 0.47
+          },
+          {
+            "step": 84,
+            "notes": [
+              62
+            ],
+            "len": 3,
+            "vel": 0.42
+          },
+          {
+            "step": 88,
+            "notes": [
+              70
+            ],
+            "len": 3,
+            "vel": 0.47
+          },
+          {
+            "step": 90,
+            "notes": [
+              62
+            ],
+            "len": 3,
+            "vel": 0.42
+          },
+          {
+            "step": 92,
+            "notes": [
+              64
+            ],
+            "len": 3,
+            "vel": 0.47
+          },
+          {
+            "step": 96,
+            "notes": [
+              57
+            ],
+            "len": 3,
+            "vel": 0.56
+          },
+          {
+            "step": 98,
+            "notes": [
+              62
+            ],
+            "len": 3,
+            "vel": 0.47
+          },
+          {
+            "step": 100,
+            "notes": [
+              64
+            ],
+            "len": 3,
+            "vel": 0.42
+          },
+          {
+            "step": 104,
+            "notes": [
+              69
+            ],
+            "len": 3,
+            "vel": 0.47
+          },
+          {
+            "step": 106,
+            "notes": [
+              64
+            ],
+            "len": 3,
+            "vel": 0.42
+          },
+          {
+            "step": 108,
+            "notes": [
+              62
+            ],
+            "len": 3,
+            "vel": 0.47
+          },
+          {
+            "step": 112,
+            "notes": [
+              57
+            ],
+            "len": 3,
+            "vel": 0.56
+          },
+          {
+            "step": 115,
+            "notes": [
+              66
+            ],
+            "len": 3,
+            "vel": 0.47
+          },
+          {
+            "step": 118,
+            "notes": [
+              62
+            ],
+            "len": 3,
+            "vel": 0.42
+          },
+          {
+            "step": 120,
+            "notes": [
+              69
+            ],
+            "len": 3,
+            "vel": 0.47
+          }
+        ],
+        "cello": [
+          {
+            "step": 0,
+            "notes": [
+              38
+            ],
+            "len": 15,
+            "vel": 0.6
+          },
+          {
+            "step": 16,
+            "notes": [
+              35
+            ],
+            "len": 15,
+            "vel": 0.6
+          },
+          {
+            "step": 32,
+            "notes": [
+              43
+            ],
+            "len": 15,
+            "vel": 0.6
+          },
+          {
+            "step": 48,
+            "notes": [
+              45
+            ],
+            "len": 15,
+            "vel": 0.6
+          },
+          {
+            "step": 64,
+            "notes": [
+              42
+            ],
+            "len": 15,
+            "vel": 0.6
+          },
+          {
+            "step": 80,
+            "notes": [
+              43
+            ],
+            "len": 15,
+            "vel": 0.6
+          },
+          {
+            "step": 96,
+            "notes": [
+              45
+            ],
+            "len": 15,
+            "vel": 0.6
+          },
+          {
+            "step": 112,
+            "notes": [
+              38
+            ],
+            "len": 16,
+            "vel": 0.6
+          }
+        ],
+        "strings": [
+          {
+            "step": 0,
+            "notes": [
+              57,
+              62,
+              66
+            ],
+            "len": 16,
+            "vel": 0.54
+          },
+          {
+            "step": 16,
+            "notes": [
+              54,
+              59,
+              62
+            ],
+            "len": 16,
+            "vel": 0.54
+          },
+          {
+            "step": 32,
+            "notes": [
+              55,
+              59,
+              62
+            ],
+            "len": 16,
+            "vel": 0.54
+          },
+          {
+            "step": 48,
+            "notes": [
+              57,
+              61,
+              64
+            ],
+            "len": 16,
+            "vel": 0.54
+          },
+          {
+            "step": 64,
+            "notes": [
+              57,
+              62,
+              66
+            ],
+            "len": 16,
+            "vel": 0.54
+          },
+          {
+            "step": 80,
+            "notes": [
+              58,
+              62,
+              64
+            ],
+            "len": 16,
+            "vel": 0.54
+          },
+          {
+            "step": 96,
+            "notes": [
+              57,
+              62,
+              64
+            ],
+            "len": 16,
+            "vel": 0.54
+          },
+          {
+            "step": 112,
+            "notes": [
+              57,
+              62,
+              66
+            ],
+            "len": 16,
+            "vel": 0.54
+          }
+        ],
+        "choir": [
+          {
+            "step": 0,
+            "notes": [
+              57,
+              62,
+              66
+            ],
+            "len": 16,
+            "vel": 0.44
+          },
+          {
+            "step": 16,
+            "notes": [
+              54,
+              59,
+              62
+            ],
+            "len": 16,
+            "vel": 0.44
+          },
+          {
+            "step": 32,
+            "notes": [
+              55,
+              59,
+              62
+            ],
+            "len": 16,
+            "vel": 0.44
+          },
+          {
+            "step": 48,
+            "notes": [
+              57,
+              61,
+              64
+            ],
+            "len": 16,
+            "vel": 0.44
+          },
+          {
+            "step": 64,
+            "notes": [
+              57,
+              62,
+              66
+            ],
+            "len": 16,
+            "vel": 0.44
+          },
+          {
+            "step": 80,
+            "notes": [
+              58,
+              62,
+              64
+            ],
+            "len": 16,
+            "vel": 0.44
+          },
+          {
+            "step": 96,
+            "notes": [
+              57,
+              62,
+              64
+            ],
+            "len": 16,
+            "vel": 0.44
+          },
+          {
+            "step": 112,
+            "notes": [
+              57,
+              62,
+              66
+            ],
+            "len": 16,
+            "vel": 0.44
+          }
+        ],
+        "bell": [
+          {
+            "step": 0,
+            "notes": [
+              90
+            ],
+            "len": 8,
+            "vel": 0.42
+          },
+          {
+            "step": 32,
+            "notes": [
+              86
+            ],
+            "len": 8,
+            "vel": 0.36
+          },
+          {
+            "step": 64,
+            "notes": [
+              93
+            ],
+            "len": 8,
+            "vel": 0.42
+          },
+          {
+            "step": 112,
+            "notes": [
+              86
+            ],
+            "len": 8,
+            "vel": 0.36
+          }
+        ]
+      }
+    },
+    "end": {
+      "bars": 4,
+      "tracks": {
+        "box": [
+          {
+            "step": 0,
+            "notes": [
+              90
+            ],
+            "len": 4,
+            "vel": 0.62
+          },
+          {
+            "step": 4,
+            "notes": [
+              88
+            ],
+            "len": 4,
+            "vel": 0.54
+          },
+          {
+            "step": 8,
+            "notes": [
+              86
+            ],
+            "len": 8,
+            "vel": 0.52
+          },
+          {
+            "step": 24,
+            "notes": [
+              81
+            ],
+            "len": 8,
+            "vel": 0.5
+          },
+          {
+            "step": 36,
+            "notes": [
+              83
+            ],
+            "len": 4,
+            "vel": 0.46
+          },
+          {
+            "step": 40,
+            "notes": [
+              86
+            ],
+            "len": 14,
+            "vel": 0.48
+          }
+        ],
+        "cello": [
+          {
+            "step": 0,
+            "notes": [
+              38
+            ],
+            "len": 30,
+            "vel": 0.45
+          },
+          {
+            "step": 32,
+            "notes": [
+              43
+            ],
+            "len": 14,
+            "vel": 0.4
+          },
+          {
+            "step": 48,
+            "notes": [
+              38
+            ],
+            "len": 10,
+            "vel": 0.4
+          }
+        ],
+        "strings": [
+          {
+            "step": 0,
+            "notes": [
+              57,
+              62,
+              66
+            ],
+            "len": 32,
+            "vel": 0.4
+          },
+          {
+            "step": 32,
+            "notes": [
+              58,
+              62,
+              64
+            ],
+            "len": 14,
+            "vel": 0.36
+          },
+          {
+            "step": 48,
+            "notes": [
+              57,
+              62,
+              66
+            ],
+            "len": 10,
+            "vel": 0.32
+          }
+        ],
+        "harp": [
+          {
+            "step": 48,
+            "notes": [
+              50
+            ],
+            "len": 9,
+            "vel": 0.42
+          },
+          {
+            "step": 49,
+            "notes": [
+              57
+            ],
+            "len": 8,
+            "vel": 0.4
+          },
+          {
+            "step": 50,
+            "notes": [
+              62
+            ],
+            "len": 8,
+            "vel": 0.38
+          },
+          {
+            "step": 51,
+            "notes": [
+              66
+            ],
+            "len": 8,
+            "vel": 0.36
+          }
+        ]
+      }
+    }
+  },
+  "arrangement": [
+    {
+      "name": "오르골 혼자",
+      "bars": 4,
+      "pattern": "intro",
+      "automation": []
+    },
+    {
+      "name": "주제",
+      "bars": 8,
+      "pattern": "verse",
+      "automation": []
+    },
+    {
+      "name": "가운데",
+      "bars": 8,
+      "pattern": "bridge",
+      "automation": []
+    },
+    {
+      "name": "다시 주제",
+      "bars": 8,
+      "pattern": "return",
+      "automation": []
+    },
+    {
+      "name": "끝",
+      "bars": 4,
+      "pattern": "end",
+      "automation": []
+    }
+  ]
+}
