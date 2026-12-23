@@ -1,0 +1,78 @@
+{
+ "koi": {
+  "size": "1024x1024",
+  "prompt": "A single object, photographed straight on as a clean product reference, whole object in the frame with a small margin, soft even studio light with no cast shadow, plain flat light grey background, sharp, realistic materials. No text, no logo, no people. Subject: a living koi carp, white with large orange-red patches, seen exactly from the side, body straight, all fins spread."
+ },
+ "horse": {
+  "size": "1024x1024",
+  "prompt": "A single object, photographed straight on as a clean product reference, whole object in the frame with a small margin, soft even studio light with no cast shadow, plain flat light grey background, sharp, realistic materials. No text, no logo, no people. Subject: a carved wooden carousel horse in mid gallop seen from the side, cream white with gold mane, turquoise and red saddle, glossy old paint, no pole, no base."
+ },
+ "bear": {
+  "size": "1024x1024",
+  "prompt": "A single object, photographed straight on as a clean product reference, whole object in the frame with a small margin, soft even studio light with no cast shadow, plain flat light grey background, sharp, realistic materials. No text, no logo, no people. Subject: a very large sitting plush teddy bear, light brown, with a big red ribbon around the neck, front view."
+ },
+ "w_shoes": {
+  "size": "1536x1024",
+  "prompt": "Flat texture photograph, perfectly straight-on orthographic elevation of the back wall inside a small shop in a late-1980s American style shopping mall, filling the whole frame edge to edge, no perspective, no floor, no ceiling, no people, even soft light, rich real merchandise, realistic, slightly aged colours. No readable words, no brand names, no logos. The wall shows: wooden shelves from bottom to top with many pairs of late-80s sneakers and leather shoes, some shoe boxes."
+ },
+ "w_records": {
+  "size": "1536x1024",
+  "prompt": "Flat texture photograph, perfectly straight-on orthographic elevation of the back wall inside a small shop in a late-1980s American style shopping mall, filling the whole frame edge to edge, no perspective, no floor, no ceiling, no people, even soft light, rich real merchandise, realistic, slightly aged colours. No readable words, no brand names, no logos. The wall shows: a record shop, racks of vinyl album covers with abstract art in many colours, cassettes below, a few plain posters above."
+ },
+ "w_toys": {
+  "size": "1536x1024",
+  "prompt": "Flat texture photograph, perfectly straight-on orthographic elevation of the back wall inside a small shop in a late-1980s American style shopping mall, filling the whole frame edge to edge, no perspective, no floor, no ceiling, no people, even soft light, rich real merchandise, realistic, slightly aged colours. No readable words, no brand names, no logos. The wall shows: a toy shop, shelves crowded with plush animals, wooden trains, dolls houses, coloured balls, toy robots and board game boxes with abstract pictures."
+ },
+ "w_clothes": {
+  "size": "1536x1024",
+  "prompt": "Flat texture photograph, perfectly straight-on orthographic elevation of the back wall inside a small shop in a late-1980s American style shopping mall, filling the whole frame edge to edge, no perspective, no floor, no ceiling, no people, even soft light, rich real merchandise, realistic, slightly aged colours. No readable words, no brand names, no logos. The wall shows: a clothing shop, two rows of hanging pastel sweaters, denim jackets and shirts on chrome rails, folded knitwear on shelves, light wood panels."
+ },
+ "w_tv": {
+  "size": "1536x1024",
+  "prompt": "Flat texture photograph, perfectly straight-on orthographic elevation of the back wall inside a small shop in a late-1980s American style shopping mall, filling the whole frame edge to edge, no perspective, no floor, no ceiling, no people, even soft light, rich real merchandise, realistic, slightly aged colours. No readable words, no brand names, no logos. The wall shows: an electronics shop, a wall of old CRT television sets of different sizes on shelves, all switched on and showing the same soft pale blue empty screen, some hi-fi units."
+ },
+ "w_books": {
+  "size": "1536x1024",
+  "prompt": "Flat texture photograph, perfectly straight-on orthographic elevation of the back wall inside a small shop in a late-1980s American style shopping mall, filling the whole frame edge to edge, no perspective, no floor, no ceiling, no people, even soft light, rich real merchandise, realistic, slightly aged colours. No readable words, no brand names, no logos. The wall shows: a book shop, tall dark wooden shelves packed with book spines and some face-out covers with abstract pictures."
+ },
+ "w_candy": {
+  "size": "1536x1024",
+  "prompt": "Flat texture photograph, perfectly straight-on orthographic elevation of the back wall inside a small shop in a late-1980s American style shopping mall, filling the whole frame edge to edge, no perspective, no floor, no ceiling, no people, even soft light, rich real merchandise, realistic, slightly aged colours. No readable words, no brand names, no logos. The wall shows: a candy shop, white shelves with rows of big glass jars full of coloured sweets, pink and mint striped wall."
+ },
+ "w_lamps": {
+  "size": "1536x1024",
+  "prompt": "Flat texture photograph, perfectly straight-on orthographic elevation of the back wall inside a small shop in a late-1980s American style shopping mall, filling the whole frame edge to edge, no perspective, no floor, no ceiling, no people, even soft light, rich real merchandise, realistic, slightly aged colours. No readable words, no brand names, no logos. The wall shows: a lamp shop, many different lit table lamps, globe lamps and shades on shelves against warm brown wood."
+ },
+ "w_food": {
+  "size": "1536x1024",
+  "prompt": "Flat texture photograph, perfectly straight-on orthographic elevation of the back wall inside a small shop in a late-1980s American style shopping mall, filling the whole frame edge to edge, no perspective, no floor, no ceiling, no people, even soft light, rich real merchandise, realistic, slightly aged colours. No readable words, no brand names, no logos. The wall shows: a mall food court counter seen from the front: a tiled kitchen back wall with ovens, shelves with stacked trays and paper cups, four large back-lit menu panels with photographs of pizza, noodles and ice cream but no words."
+ },
+ "w_perfume": {
+  "size": "1536x1024",
+  "prompt": "Flat texture photograph, perfectly straight-on orthographic elevation of the back wall inside a small shop in a late-1980s American style shopping mall, filling the whole frame edge to edge, no perspective, no floor, no ceiling, no people, even soft light, rich real merchandise, realistic, slightly aged colours. No readable words, no brand names, no logos. The wall shows: a cosmetics hall, glass shelves with many perfume bottles in front of peach coloured mirrors and small round lights."
+ },
+ "f_terrazzo": {
+  "size": "1024x1024",
+  "prompt": "Seamless-looking flat material texture photographed exactly from above, filling the whole frame, no perspective, even light, no shadows, no vignette, realistic, high detail: polished cream terrazzo floor with small chips of ochre, brown and grey marble, very fine and even."
+ },
+ "f_foodtile": {
+  "size": "1024x1024",
+  "prompt": "Seamless-looking flat material texture photographed exactly from above, filling the whole frame, no perspective, even light, no shadows, no vignette, realistic, high detail: a late-80s mall food court floor of small square glazed tiles, 16 by 16 tiles exactly aligned with the frame, cream with scattered coral red, teal and mustard tiles, thin grey joints."
+ },
+ "f_cosmic": {
+  "size": "1024x1024",
+  "prompt": "Seamless-looking flat material texture photographed exactly from above, filling the whole frame, no perspective, even light, no shadows, no vignette, realistic, high detail: arcade carpet of the late 80s, black ground with small neon coloured squiggles, triangles, rings, stars and comets in pink, turquoise, yellow and violet, short pile."
+ },
+ "f_carpet": {
+  "size": "1024x1024",
+  "prompt": "Seamless-looking flat material texture photographed exactly from above, filling the whole frame, no perspective, even light, no shadows, no vignette, realistic, high detail: worn beige mall department store carpet with a small regular woven brown diamond pattern, short pile."
+ },
+ "f_pool": {
+  "size": "1024x1024",
+  "prompt": "Seamless-looking flat material texture photographed exactly from above, filling the whole frame, no perspective, even light, no shadows, no vignette, realistic, high detail: small square white and pale aqua swimming pool tiles, 16 by 16 tiles exactly aligned with the frame, thin white joints, wet."
+ },
+ "arcade": {
+  "size": "1024x1024",
+  "prompt": "Flat texture sheet, straight-on orthographic view: the complete front of one late-80s arcade cabinet from marquee at the top, dark glass screen with a glowing abstract space maze, control panel with two joysticks and buttons, and coin door at the bottom, filling the whole frame edge to edge, no perspective, no words, no logos, realistic."
+ }
+}

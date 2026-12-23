@@ -1,0 +1,20 @@
+"""mats.py: materials. tex layer name or None, nrm layer or None, s = metres per texture repeat (0: uv is 0..1), rough, f0, refl (trace a mirror ray), metal, emis, kind 0 solid 1 thin glass 2 water"""
+T = {}                                                                       # texture name -> layer, filled by tex.py in this order
+TEX = ['f_terrazzo', 'f_foodtile', 'f_cosmic', 'f_carpet', 'f_pool', 'w_shoes', 'w_records', 'w_toys', 'w_clothes', 'w_tv', 'w_books', 'w_candy', 'w_lamps', 'w_food', 'w_perfume', 'arcade', 'paper', 'mosaic', 'leather', 'wood', 'signs', 'signs2', 'clock', 'step', 'rubber', 'awning', 'poster', 'bark', 'check', 'grille', 'wool', 'twill']
+M = {}; NAMES = []
+def m(n, tex=None, nrm=None, s=1., rough=.5, f0=.04, refl=0., metal=0, emis=(0, 0, 0), kind=0, c=(1, 1, 1), sw=1): M[n] = dict(tex=TEX.index(tex) if tex else -1, nrm=TEX.index(nrm) if nrm else -1, s=s, rough=rough, f0=f0, refl=refl, metal=metal, emis=emis, kind=kind, c=c, sw=sw); NAMES.append(n)
+def mid(n): return NAMES.index(n)
+m('paint'); m('gloss', rough=.12, refl=1.); m('plastic', rough=.3)
+m('floor1', 'f_terrazzo', s=2.4, rough=.07, refl=1., c=(.92, .86, .80)); m('floor2', 'f_foodtile', 'f_foodtile', s=2.4, rough=.10, refl=1.); m('floor3', 'check', s=2.4, rough=.09, refl=1.); m('floor4', 'f_pool', 'f_pool', s=1.6, rough=.08, refl=1.); m('floor5', 'f_carpet', 'f_carpet', s=2.0, rough=.9); m('floor6', 'f_cosmic', 'f_carpet', s=3.0, rough=.9, c=(1.5, 1.5, 1.5))
+m('walk5', 'wood', s=1.6, rough=.14, refl=1.); m('marble', 'f_terrazzo', s=3.4, rough=.10, refl=1., c=(.80, .56, .47)); m('shopfloor', 'f_carpet', s=2.2, rough=.9, c=(.8, .75, .7)); m('parquet', 'wood', s=1.8, rough=.25, refl=.0)
+m('brass', rough=.085, metal=1, refl=1., c=(.92, .62, .28), f0=.9); m('steel', rough=.22, metal=1, refl=1., c=(.72, .70, .68), f0=.8); m('chrome', rough=.05, metal=1, refl=1., c=(.86, .86, .87), f0=.9); m('dark', rough=.35, c=(.035, .03, .03)); m('rubber', 'rubber', s=.5, rough=.35, c=(.9, .9, .9))
+m('glass', kind=1, rough=.0, c=(.94, .97, .95)); m('water', kind=2, rough=.0)
+m('mosaic', 'mosaic', 'mosaic', s=.8, rough=.10, refl=1.); m('leather', 'leather', 'leather', s=.9, rough=.35, c=(.95, .95, .95)); m('white', rough=.28, c=(.80, .76, .70)); m('wall', rough=.7, c=(.78, .66, .56)); m('ceil', rough=.8, c=(.72, .70, .66)); m('step', 'step', s=0., rough=.3, metal=0, c=(.8, .8, .8)); m('leaf', rough=.35, c=(.05, .12, .03)); m('bark', 'bark', s=.6, rough=.9); m('soil', rough=.95, c=(.05, .035, .025)); m('awning', 'awning', s=1.2, rough=.8); m('grille', 'grille', s=.6, rough=.35, c=(.7, .7, .7))
+for w in ('shoes', 'records', 'toys', 'clothes', 'tv', 'books', 'candy', 'lamps', 'food', 'perfume'): m('w_' + w, 'w_' + w, s=0., rough=.6)
+m('paper', 'paper', s=1.3, rough=.8); m('arcade', 'arcade', s=0., rough=.3); m('poster', 'poster', s=0., rough=.4)
+m('lit', emis=(1., .86, .68)); m('litcool', emis=(.86, .95, 1.)); m('globe', emis=(1., .80, .56)); m('neonpink', emis=(1., .16, .42)); m('neonteal', emis=(.10, .85, .80)); m('neonamber', emis=(1., .50, .12)); m('neonblue', emis=(.16, .34, 1.)); m('neonviolet', emis=(.62, .18, 1.)); m('neongreen', emis=(.2, 1., .35))
+m('sign', 'signs', s=0., emis=(1, 1, 1)); m('sign2', 'signs2', s=0., emis=(1, 1, 1)); m('clock', 'clock', s=0., emis=(1, 1, 1), sw=0); m('yellowlit', emis=(1., .93, .70), sw=0); m('exit', emis=(.1, 1., .35), sw=0); m('rec', emis=(1., .02, .01), sw=0); m('headlamp', emis=(1., .9, .7), sw=0); m('bulb', emis=(1., .78, .46))
+m('lamp', emis=(1., .74, .40), sw=0); m('skin', rough=.22, refl=1., c=(.80, .77, .71)); m('foam', rough=.6, c=(.9, .93, .92)); m('steam', kind=3); m('jet', kind=3)
+for a in ('red', 'cam', 'dress', 'suit', 'koi', 'horse', 'loco', 'pop', 'bear'): m('a_' + a, s=-1., rough=.45); M['a_' + a]['asset'] = ('red', 'cam', 'dress', 'suit', 'koi', 'horse', 'loco', 'pop', 'bear').index(a)
+M['a_horse'].update(rough=.15, refl=1.); M['a_loco'].update(rough=.12, refl=1.); M['a_koi'].update(rough=.2)
+m('wool', 'wool', 'wool', s=.22, rough=.92); m('twill', 'twill', 'twill', s=.10, rough=.85); m('denim', 'twill', 'twill', s=.12, rough=.78)
