@@ -1,0 +1,17 @@
+"""mats.py: materials. tex layer or None, nrm layer or None, s = metres per repeat (0: uv is 0..1), rough, f0, refl (trace a mirror ray), metal, emis, kind 0 solid 1 glass 5 bake-only light 6 not in the bake, asset = picture of the 2048 px array
+g = light group of something that glows: 0 always, 1 ceiling lamps, 2 string A, 3 string B, 4 village, 5 sky"""
+TEX = ['floor', 'ceil', 'lens', 'peg', 'paper', 'wool', 'twill', 'wood', 'bark', 'signs', 'ends', 'skin', 'knit', 'blocks', 'snow', 'tags', 'wrap', 'mesh']
+ASSET = ['boxes1', 'boxes2', 'boxes3', 'bear', 'horse', 'iris', 'eye']
+M = {}; NAMES = []
+def m(n, tex=None, nrm=None, s=1., rough=.5, f0=.04, refl=0., metal=0, emis=(0, 0, 0), kind=0, c=(1, 1, 1), g=0, asset=None): M[n] = dict(tex=TEX.index(tex) if tex else -1, nrm=TEX.index(nrm) if nrm else -1, s=s, rough=rough, f0=f0, refl=refl, metal=metal, emis=emis, kind=kind, c=c, g=g, asset=ASSET.index(asset) if asset else -1); NAMES.append(n)
+def mid(n): return NAMES.index(n)
+m('paint'); m('gloss', rough=.10, refl=1.); m('plastic', rough=.3); m('dark', rough=.45, c=(.03, .03, .035)); m('metal', rough=.25, f0=.55, refl=1., metal=1, c=(.62, .62, .63)); m('brass', rough=.10, f0=.8, refl=1., metal=1, c=(.92, .62, .28))
+m('floor', 'floor', None, s=4.8, rough=.09, refl=1.); m('ceil', 'ceil', 'ceil', s=2.4, rough=.9, c=(1.6, 1.62, 1.66)); m('grid', rough=.4, c=(.78, .76, .70)); m('lens', 'lens', s=.6, rough=.3, emis=(1., .97, .88), g=1); m('white', rough=.4, c=(.80, .78, .73)); m('peg', 'peg', 'peg', s=.6, rough=.55, c=(1.9, 1.85, 1.75)); m('paper', 'paper', s=1.3, rough=.8)
+m('wool', 'wool', 'wool', s=.16, rough=.95); m('knit', 'knit', 'knit', s=.055, rough=.95); m('twill', 'twill', 'twill', s=.10, rough=.85); m('wood', 'wood', s=1.0, rough=.35); m('bark', 'bark', s=.6, rough=.9); m('needle', rough=.6, c=(.035, .11, .035)); m('snow', 'snow', 'snow', s=.5, rough=.9, c=(.78, .80, .84)); m('blocks', 'blocks', s=0., rough=.35); m('tags', 'tags', s=0., rough=.4); m('wrap', 'wrap', s=0., rough=.25, refl=0.); m('mesh', 'mesh', s=.4, rough=.4)
+m('sign', 'signs', s=0., rough=.4); m('ends', 'ends', s=0., rough=.45); m('exit', 'signs', s=0., emis=(1, 1, 1), g=0)
+for b in ('boxes1', 'boxes2', 'boxes3'): m('a_' + b, rough=.28, asset=b)
+m('a_bear', rough=.9, asset='bear'); m('a_horse', rough=.18, refl=1., asset='horse')
+m('bulbA', emis=(1, 1, 1), kind=6, g=2, rough=.2); m('bulbB', emis=(1, 1, 1), kind=6, g=3, rough=.2); m('stripA', emis=(1, 1, 1), kind=5, g=2); m('stripB', emis=(1, 1, 1), kind=5, g=3)
+m('led', emis=(1, 1, 1), kind=6, g=0, rough=.2); m('window', emis=(1., .62, .25), g=4); m('fire', emis=(1., .45, .12), g=4); m('sky', emis=(1, 1, 1), kind=5, g=5); m('glass', kind=1, rough=0.)
+m('headlamp', emis=(1., .86, .62), g=0); m('taillamp', emis=(1., .05, .02), g=0); m('eye', kind=0, rough=.03, refl=1., f0=.03); m('skin', 'skin', 'skin', s=.022, rough=.42, c=(1.22, 2.05, 2.55)); m('lid', 'skin', 'skin', s=.016, rough=.30, c=(1.18, 1.75, 2.05)); m('hair', rough=.35, c=(.035, .022, .016)); m('wet', rough=.05, refl=1., f0=.03, c=(.75, .35, .32)); m('face', rough=.6, c=(.74, .50, .39)); m('coat', 'twill', 'twill', s=.10, rough=.55, c=(.92, .50, .045)); m('jeans', 'twill', 'twill', s=.08, rough=.9, c=(.07, .10, .17)); m('mitten', 'knit', 'knit', s=.075, rough=.95, c=(.85, .035, .03)); m('fur', rough=.95, c=(.62, .52, .40)); m('soot', rough=.95, c=(.015, .014, .014))
+EMK = dict(lens=7.5, bulbA=3.6, bulbB=3.6, stripA=1., stripB=1., window=7., fire=20., sky=1., headlamp=90., taillamp=25., exit=2., led=5.)

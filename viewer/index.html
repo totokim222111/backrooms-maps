@@ -17,7 +17,7 @@
   button { font: inherit; color: #11110d; background: #d8d6cb; border: 0; padding: 11px 20px; min-height: 44px; cursor: pointer; }
   button:hover { background: #fff; } button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
   #load { height: 2px; width: 240px; background: #3a3933; } #bar { height: 100%; background: #d8d6cb; transform: scaleX(0); transform-origin: left; }
-  body:not(.cube) .cube, body:not(.cold) .cold, body:not(.hum) .hum, body:not(.liner) .liner, body:not(.tomb) .tomb, body:not(.walk) .walk, body:not(.fall) .fall, body:not(.duck) .duck, body:not(.kan) .kan, body:not(.six) .six, body:not(.merry) .merry, body.hum .jump, body.fall .jump, body.duck .jump, body.kan .jump { display: none; }
+  body:not(.cube) .cube, body:not(.cold) .cold, body:not(.hum) .hum, body:not(.liner) .liner, body:not(.tomb) .tomb, body:not(.walk) .walk, body:not(.fall) .fall, body:not(.duck) .duck, body:not(.kan) .kan, body:not(.six) .six, body:not(.merry) .merry, body:not(.toy) .toy, body.hum .jump, body.fall .jump, body.duck .jump, body.kan .jump, body.toy .jump { display: none; }
   #place { position: fixed; left: 32px; bottom: 32px; margin: 0; max-width: 60ch; text-shadow: 0 1px 12px #000; opacity: 0; transition: opacity .8s; pointer-events: none; }
   body.walking #place.on { opacity: 1; }
   body.walking #panel { display: none; }
@@ -81,6 +81,12 @@
     <dt class="merry">E</dt><dd class="merry">sit down, stand up, open, take, play</dd>
     <dt class="merry">1 to 4</dt><dd class="merry">the start, the living room, the sofa, after the nap</dd>
     <dt class="merry">L, F</dt><dd class="merry">tubes on or off, fly</dd>
+    <dt class="toy">Shift</dt><dd class="toy">run</dd>
+    <dt class="toy">Q</dt><dd class="toy">hold it at the snow village: look into the small hole. Then look up</dd>
+    <dt class="toy">E</dt><dd class="toy">fall through the hole into the store inside, 300 times smaller, as often as you like</dd>
+    <dt class="toy">L</dt><dd class="toy">let the lamps go out, or on again</dd>
+    <dt class="toy">1 to 5</dt><dd class="toy">the start, the display, the bears, the robots, one cell further on</dd>
+    <dt class="toy">F</dt><dd class="toy">fly (Space and C: up and down)</dd>
     <dt>R, M</dt><dd>back to the start, sound on or off</dd>
     <dt>Esc</dt><dd>release the mouse</dd>
   </dl>

@@ -1,0 +1,22 @@
+{
+ "boxes1": {
+  "size": "1536x1024",
+  "prompt": "Flat print sheet, seen exactly from the front with no perspective: a strict grid of 4 columns and 3 rows of equal rectangles that touch each other with no gaps and no margins, filling the whole picture edge to edge. Each rectangle is the complete front panel artwork of a different late-1980s / early-1990s American toy box, bright saturated offset print, slightly faded, painted illustration of the toy plus a big playful invented logo word. All names are invented nonsense words, no real brands, no real characters, no age labels, no small print. No people, no faces of children. The twelve toys, left to right, top to bottom: 1 tin robot with chest lights (BOLTO), 2 pink plastic horse with long mane, 3 building bricks castle, 4 red race car on a loop track, 5 yellow rubber duck bath set, 6 green dinosaur (REXO), 7 dollhouse with open front, 8 space rocket and planets, 9 plush teddy bear with bow, 10 spinning top with coloured stripes, 11 toy telephone with dial, 12 wooden train set in the snow."
+ },
+ "boxes2": {
+  "size": "1536x1024",
+  "prompt": "Flat print sheet, seen exactly from the front with no perspective: a strict grid of 4 columns and 3 rows of equal rectangles that touch each other with no gaps and no margins, filling the whole picture edge to edge. Each rectangle is the complete front panel artwork of a different late-1980s / early-1990s American toy box, bright saturated offset print, slightly faded, painted illustration of the toy plus a big playful invented logo word. All names are invented nonsense words, no real brands, no real characters, no age labels, no small print. No people, no faces of children. The twelve toys, left to right, top to bottom: 1 jack-in-the-box with a jester cap, 2 toy fire engine, 3 snow globe making kit, 4 marble run in rainbow colours, 5 blue elephant on wheels, 6 toy xylophone, 7 remote control tank in orange, 8 magic set with top hat and rabbit, 9 ballerina music box, 10 pirate ship model, 11 board game with a spiral path and dice, 12 walkie talkies in the jungle."
+ },
+ "boxes3": {
+  "size": "1536x1024",
+  "prompt": "Flat print sheet, seen exactly from the front with no perspective: a strict grid of 4 columns and 3 rows of equal rectangles that touch each other with no gaps and no margins, filling the whole picture edge to edge. Each rectangle is the complete front panel artwork of a different late-1980s / early-1990s American toy box, bright saturated offset print, slightly faded, painted illustration of the toy plus a big playful invented logo word. All names are invented nonsense words, no real brands, no real characters, no age labels, no small print. No people, no faces of children. The twelve toys, left to right, top to bottom: 1 toy helicopter over a city, 2 play kitchen in pastel colours, 3 knight's helmet and shield, 4 glow stars for the ceiling at night, 5 toy cash register, 6 slot cars, 7 plush penguins, 8 toy piano, 9 bubble machine, 10 yo-yo, 11 microscope science kit in purple, 12 nutcracker soldier with drum."
+ },
+ "iris": {
+  "size": "1024x1024",
+  "prompt": "Extreme macro photograph of a single human iris seen exactly from the front, perfectly round and centred, the iris fills 94 percent of the picture width, small round black pupil exactly in the middle about one quarter of the iris diameter, hazel brown and amber fibres with grey green toward the dark limbal ring, crypts and radial furrows in razor sharp detail, even ring light, absolutely no reflections, no highlight, no eyelids, no lashes. Everything outside the iris is plain off-white."
+ },
+ "skin": {
+  "size": "1024x1024",
+  "prompt": "Seamless flat texture: extreme macro photograph of human facial skin near the eye, fair skin, fine pores, tiny crossing wrinkles, very fine downy hairs, slight redness and small capillaries, perfectly even light, no shadows, no perspective, no vignette, fills the whole frame."
+ }
+}
