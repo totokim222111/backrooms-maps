@@ -17,7 +17,7 @@
   button { font: inherit; color: #11110d; background: #d8d6cb; border: 0; padding: 11px 20px; min-height: 44px; cursor: pointer; }
   button:hover { background: #fff; } button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
   #load { height: 2px; width: 240px; background: #3a3933; } #bar { height: 100%; background: #d8d6cb; transform: scaleX(0); transform-origin: left; }
-  body:not(.cube) .cube, body:not(.cold) .cold, body:not(.hum) .hum, body:not(.liner) .liner, body:not(.tomb) .tomb, body:not(.walk) .walk, body:not(.fall) .fall, body:not(.duck) .duck, body:not(.kan) .kan, body:not(.six) .six, body:not(.merry) .merry, body:not(.toy) .toy, body:not(.hollow) .hollow, body.hollow .jump, body.hum .jump, body.fall .jump, body.duck .jump, body.kan .jump, body.toy .jump { display: none; }
+  body:not(.cube) .cube, body:not(.cold) .cold, body:not(.hum) .hum, body:not(.liner) .liner, body:not(.tomb) .tomb, body:not(.walk) .walk, body:not(.fall) .fall, body:not(.duck) .duck, body:not(.kan) .kan, body:not(.six) .six, body:not(.merry) .merry, body:not(.toy) .toy, body:not(.town) .town, body:not(.hollow) .hollow, body.hollow .jump, body.hum .jump, body.fall .jump, body.duck .jump, body.kan .jump, body.toy .jump, body.town .jump { display: none; }
   #place { position: fixed; left: 32px; bottom: 32px; margin: 0; max-width: 60ch; text-shadow: 0 1px 12px #000; opacity: 0; transition: opacity .8s; pointer-events: none; }
   body.walking #place.on { opacity: 1; }
   body.walking #panel { display: none; }
@@ -87,6 +87,11 @@
     <dt class="toy">L</dt><dd class="toy">let the lamps go out, or on again</dd>
     <dt class="toy">1 to 5</dt><dd class="toy">the start, the display, the bears, the robots, one cell further on</dd>
     <dt class="toy">F</dt><dd class="toy">fly (Space and C: up and down)</dd>
+    <dt class="town">Shift</dt><dd class="town">run</dd>
+    <dt class="town">F, G</dt><dd class="town">fold the town at the next dashed line, unfold it</dd>
+    <dt class="town">U</dt><dd class="town">open every fold, and stand on 1st St again</dd>
+    <dt class="town">1 to 7</dt><dd class="town">the seven streets where it folds</dd>
+    <dt class="town">L</dt><dd class="town">lamps on or off</dd>
     <dt class="hollow">Space</dt><dd class="hollow">jump. Near the axis you weigh little: W A S D and Space (up), C (down) push you the way you look</dd>
     <dt class="hollow">Shift</dt><dd class="hollow">run, swim or float faster</dd>
     <dt class="hollow">E</dt><dd class="hollow">ride the yellow room up to the hole in the ceiling ball, and down. At the globe: go in</dd>

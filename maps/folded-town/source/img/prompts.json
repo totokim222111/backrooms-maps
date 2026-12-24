@@ -1,0 +1,90 @@
+{
+ "curtains": {
+  "size": "1536x1024",
+  "prompt": "A clean contact sheet of exactly six photographs in a strict grid, three columns and two rows, equal rectangles that touch each other with no gaps, no borders, no captions, no text, no people. Each photograph shows only the glass area of a house window at night seen exactly straight on from outside, lit from inside by a warm lamp, with a different covering that fills the frame: closed cream curtains, half open lace curtains, a pulled-down paper roller blind, venetian blinds, closed patterned orange curtains, sheer white net curtains with a lamp glowing behind."
+ },
+ "doors": {
+  "size": "1536x1024",
+  "prompt": "Flat orthographic photograph of exactly six different old American front doors side by side in one row, each door filling exactly one sixth of the width and the full height of the frame, touching each other with no gaps, painted wood with panels and small windows, brass knobs, colours dark green, oxblood red, white, navy blue, varnished oak, black. No walls visible, no text, no numbers, even light."
+ },
+ "rooms1": {
+  "size": "1536x1024",
+  "prompt": "A clean contact sheet of exactly six photographs in a strict grid, three columns and two rows, equal rectangles that touch each other with no gaps, no borders, no captions, no text, no people. Each photograph shows the inside of a different lit living room in an old American house in the evening in the 1980s, seen exactly straight on through its window from outside: back wall with wallpaper, lamp on, sofa or armchair or bookshelf or television or upright piano. Warm lamp light, realistic."
+ },
+ "rooms2": {
+  "size": "1536x1024",
+  "prompt": "A clean contact sheet of exactly six photographs in a strict grid, three columns and two rows, equal rectangles that touch each other with no gaps, no borders, no captions, no text, no people. Each photograph shows the inside of a different lit room in an old American house in the evening in the 1980s, seen exactly straight on through its window from outside: a kitchen with cupboards, a dining room with a laid table, a bedroom, a hallway with a staircase, a child's room, a study. Warm lamp light, realistic."
+ },
+ "t_asphalt": {
+  "size": "1024x1024",
+  "prompt": "Flat material texture photographed exactly straight on, filling the whole frame edge to edge, repeats without visible seams, no perspective, soft even overcast light, no cast shadows, no vignette, photorealistic, fine detail, no text: old dark grey asphalt road surface, damp in winter, fine gravel grain, a few hairline cracks and tar patches."
+ },
+ "t_brick": {
+  "size": "1024x1024",
+  "prompt": "Flat material texture photographed exactly straight on, filling the whole frame edge to edge, repeats without visible seams, no perspective, soft even overcast light, no cast shadows, no vignette, photorealistic, fine detail, no text: old dark red brick house wall in running bond with pale worn mortar, about fourteen courses high."
+ },
+ "t_carpet": {
+  "size": "1024x1024",
+  "prompt": "Flat material texture photographed exactly straight on, filling the whole frame edge to edge, repeats without visible seams, no perspective, soft even overcast light, no cast shadows, no vignette, photorealistic, fine detail, no text: damp brown-beige short pile office carpet, slightly matted, faint darker stains."
+ },
+ "t_clap": {
+  "size": "1024x1024",
+  "prompt": "Flat material texture photographed exactly straight on, filling the whole frame edge to edge, repeats without visible seams, no perspective, soft even overcast light, no cast shadows, no vignette, photorealistic, fine detail, no text: white painted horizontal wooden clapboard siding of an old American house, twelve even boards from bottom to top, slightly weathered paint, thin shadow line under each board."
+ },
+ "t_lawn": {
+  "size": "1024x1024",
+  "prompt": "Flat material texture photographed exactly straight on, filling the whole frame edge to edge, repeats without visible seams, no perspective, soft even overcast light, no cast shadows, no vignette, photorealistic, fine detail, no text: short winter lawn seen from above, yellow-green flattened grass with thin melting snow lying in irregular patches and a few dead brown leaves."
+ },
+ "t_plaster": {
+  "size": "1024x1024",
+  "prompt": "Flat material texture photographed exactly straight on, filling the whole frame edge to edge, repeats without visible seams, no perspective, soft even overcast light, no cast shadows, no vignette, photorealistic, fine detail, no text: old cream coloured interior wall plaster, almost plain, very faint stains."
+ },
+ "t_shingle": {
+  "size": "1024x1024",
+  "prompt": "Flat material texture photographed exactly straight on, filling the whole frame edge to edge, repeats without visible seams, no perspective, soft even overcast light, no cast shadows, no vignette, photorealistic, fine detail, no text: old dark grey-brown asphalt roof shingles in even rows, a little moss."
+ },
+ "t_slab": {
+  "size": "1024x1024",
+  "prompt": "Flat material texture photographed exactly straight on, filling the whole frame edge to edge, repeats without visible seams, no perspective, soft even overcast light, no cast shadows, no vignette, photorealistic, fine detail, no text: pavement of large square light grey concrete slabs, exactly two by two slabs with narrow joints, worn and slightly stained, damp."
+ },
+ "wall_floral": {
+  "size": "1024x1024",
+  "prompt": "Flat material texture photographed exactly straight on, filling the whole frame edge to edge, repeats without visible seams, no perspective, soft even overcast light, no cast shadows, no vignette, photorealistic, fine detail, no text: faded cream wallpaper of the 1970s with small brown and dusty pink flower sprigs in an even pattern."
+ },
+ "wall_town": {
+  "size": "1536x1024",
+  "prompt": "Flat wallpaper pattern photographed exactly straight on, filling the whole frame edge to edge, repeating without seams left to right and top to bottom. Old mustard yellow wallpaper. The printed pattern is exactly four horizontal rows of small detailed American clapboard and brick town houses with porches, chimneys, bare trees, street lamps and hedges, drawn in faded brown, ochre and olive, each row standing on a thin line of street. All windows are dark. Slightly stained old paper, even light, no text."
+ },
+ "car_sedan": {
+  "size": "1024x1024",
+  "prompt": "A single object as a clean product reference photograph, the whole object in the frame with a small margin, soft even studio light, no cast shadow, plain flat light grey background, sharp, realistic slightly worn materials, no text, no logo, no number plate characters, no people. Three-quarter front view from slightly above. Subject: a large boxy four-door American sedan of about 1983, beige-gold metallic paint, chrome bumpers, thin whitewall tyres, vinyl roof."
+ },
+ "car_wagon": {
+  "size": "1024x1024",
+  "prompt": "A single object as a clean product reference photograph, the whole object in the frame with a small margin, soft even studio light, no cast shadow, plain flat light grey background, sharp, realistic slightly worn materials, no text, no logo, no number plate characters, no people. Three-quarter front view from slightly above. Subject: a long American station wagon of about 1981, pale blue-grey paint with plain sides, chrome roof rack and bumpers."
+ },
+ "car_red": {
+  "size": "1024x1024",
+  "prompt": "A single object as a clean product reference photograph, the whole object in the frame with a small margin, soft even studio light, no cast shadow, plain flat light grey background, sharp, realistic slightly worn materials, no text, no logo, no number plate characters, no people. Three-quarter front view from slightly above. Subject: a small boxy two-door European hatchback car of about 1980, bright tomato red paint, black bumpers, round headlights, steel wheels."
+ },
+ "hydrant": {
+  "size": "1024x1024",
+  "prompt": "A single object as a clean product reference photograph, the whole object in the frame with a small margin, soft even studio light, no cast shadow, plain flat light grey background, sharp, realistic slightly worn materials, no text, no logo, no number plate characters, no people. Three-quarter front view from slightly above. Subject: an old red cast iron American fire hydrant with chains."
+ },
+ "mailbox": {
+  "size": "1024x1024",
+  "prompt": "A single object as a clean product reference photograph, the whole object in the frame with a small margin, soft even studio light, no cast shadow, plain flat light grey background, sharp, realistic slightly worn materials, no text, no logo, no number plate characters, no people. Three-quarter front view from slightly above. Subject: a plain dark blue American street collection mailbox with rounded top on four short legs, without any lettering."
+ },
+ "armchair": {
+  "size": "1024x1024",
+  "prompt": "A single object as a clean product reference photograph, the whole object in the frame with a small margin, soft even studio light, no cast shadow, plain flat light grey background, sharp, realistic slightly worn materials, no text, no logo, no number plate characters, no people. Three-quarter front view from slightly above. Subject: an old wingless armchair with dark rose floral upholstery and a small crocheted doily on the backrest."
+ },
+ "sofa": {
+  "size": "1024x1024",
+  "prompt": "A single object as a clean product reference photograph, the whole object in the frame with a small margin, soft even studio light, no cast shadow, plain flat light grey background, sharp, realistic slightly worn materials, no text, no logo, no number plate characters, no people. Three-quarter front view from slightly above. Subject: an old three-seat sofa with beige and brown floral upholstery, rolled arms, a knitted zigzag blanket over the backrest."
+ },
+ "umbrella": {
+  "size": "1024x1024",
+  "prompt": "A single full-length figure as a clean reference photograph: a person seen from behind in a long dark brown wool coat and a hat, dark trousers and boots, standing upright with legs slightly apart, holding an open plain mustard yellow umbrella straight up above the head with one hand. The whole figure and umbrella in the frame with a small margin, soft even studio light, no cast shadow, plain flat light grey background, no text."
+ }
+}
