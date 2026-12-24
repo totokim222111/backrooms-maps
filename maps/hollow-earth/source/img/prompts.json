@@ -1,0 +1,22 @@
+{
+ "siding": {
+  "size": "1024x1024",
+  "prompt": "White painted horizontal wooden clapboard siding of an old American house, eight boards from bottom to top, slightly uneven, thin dirt lines under each board, a few hairline cracks and small paint chips, faint yellowing. Perfectly flat orthographic front view, fills the whole frame edge to edge, even diffuse light, no shadows from outside, no perspective, no text, no logo, no people. Photographic texture scan, sharp fine detail."
+ },
+ "shingle": {
+  "size": "1024x1024",
+  "prompt": "Weathered dark grey-brown architectural asphalt roof shingles, about twelve rows, granular surface, slight colour variation from shingle to shingle. Perfectly flat orthographic front view, fills the whole frame edge to edge, even diffuse light, no shadows from outside, no perspective, no text, no logo, no people. Photographic texture scan, sharp fine detail."
+ },
+ "hedge": {
+  "size": "1024x1024",
+  "prompt": "Dense ground covered by short fallen leaves and grass of late summer lawn beside a fence, natural and slightly dry. Perfectly flat orthographic front view, fills the whole frame edge to edge, even diffuse light, no shadows from outside, no perspective, no text, no logo, no people. Photographic texture scan, sharp fine detail."
+ },
+ "rooms": {
+  "size": "1536x1024",
+  "prompt": "Contact sheet of six rectangular pictures in a strict grid of three columns and two rows without any gaps or borders. Each picture shows what one sees straight on through a window into a different empty room of an American house in the evening: 1 living room with a floor lamp and sofa, 2 kitchen with a hanging lamp, 3 bedroom with a bedside lamp, 4 hallway with a staircase, 5 dining room with a table set for one, 6 a room with completely bare yellow patterned wallpaper, beige carpet and a fluorescent ceiling light. Warm lamplight, no people, no window frames, no curtains, realistic photographs, slightly dim."
+ },
+ "globe": {
+  "size": "1536x1024",
+  "prompt": "Flat rectangular world map in equirectangular projection for printing on a vintage 1970s school globe: pale blue oceans with fine latitude and longitude lines, countries in muted pastel yellow, green, pink and orange, brown shaded mountains, slightly aged varnish. The left edge continues the right edge. The map fills the whole frame to all four edges, no border, no title, no legend, no readable words."
+ }
+}

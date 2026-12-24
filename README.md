@@ -15,6 +15,7 @@ Game-ready 3D maps of places that should not be there. Every map is a set of pla
 | ![A flooded hall in the Three-Scale Hall](maps/three-scale-hall/preview/flooded_hall.jpg) | ![Rooms behind gilt frames in the Three-Scale Hall](maps/three-scale-hall/preview/picture_shaft.jpg) | ![Shelves that grow with depth in the Three-Scale Hall](maps/three-scale-hall/preview/shelves.jpg) |
 | ![The string of lights in Merry Christmas, Level 0](maps/merry-christmas-level-0/preview/lights.jpg) | ![The tree and the fire in Merry Christmas, Level 0](maps/merry-christmas-level-0/preview/tree.jpg) | ![The box in Merry Christmas, Level 0](maps/merry-christmas-level-0/preview/box.jpg) |
 | ![The eye in the round window of The Infinite Toy Store](maps/infinite-toy-store/preview/eye.jpg) | ![The store inside the hole in the snow](maps/infinite-toy-store/preview/hole.jpg) | ![The Infinite Toy Store after the lamps have gone out](maps/infinite-toy-store/preview/eyedark.jpg) |
+| ![The street of The Hollow Earth climbs over the sky](maps/hollow-earth/preview/street.jpg) | ![The sea goes round the pool hall of The Hollow Earth](maps/hollow-earth/preview/sea.jpg) | ![The town passes below the glass floor of The Hollow Earth](maps/hollow-earth/preview/glass.jpg) |
 | ![The gate of The Ninety-Nine Kan in the snow](maps/ninety-nine-kan/preview/gate.jpg) | ![The painted shelves in The Ninety-Nine Kan](maps/ninety-nine-kan/preview/shelves.jpg) | ![The hundredth kan](maps/ninety-nine-kan/preview/throne.jpg) |
 
 ## Maps
@@ -35,6 +36,7 @@ Game-ready 3D maps of places that should not be there. Every map is a set of pla
 | [The High Path](maps/high-path/) | A royal tomb of old Korea in autumn. The stone path is split, the high side is for the spirits. A lodge with a fire in the kitchen, a lotus pond, houses that are only in the water, stone figures that move while you look away, and a mound with an apartment door. | 340 x 424 m, 30,112 plants, five hours of the day |
 | [Merry Christmas, Level 0](maps/merry-christmas-level-0/) | A string of coloured lights in the endless yellow hall, and at its end a small living room: a fire, a tree, cocoa for two, snow in a window that cannot be there. Sit down and wait. When you wake up there is a blanket over you, a red box by the fire, and a tape in it. | hall of 48 x 56 m, room of 6 x 5.5 m, a string of 37 m |
 | [The Infinite Toy Store](maps/infinite-toy-store/) | A toy store on Christmas Eve whose aisles never end. Look into the small hole in the snow village: the same store, 300 times smaller, with somebody looking into a hole. Seven seconds later your own eye is in the round window over your head. | 24 x 24 m that repeat for ever, 6,924 toys |
+| [The Hollow Earth](maps/hollow-earth/) | Three turning shells, one inside the other, and you stand on the inside. A suburb whose street comes back over the sky, in the ball above it a pool hall with a sea all the way round, in its sun Level 0, and in the middle a globe with the suburb inside. The closer to the axis, the less you weigh. | shells of 200, 55 and 14.2 m radius, and again 900 times smaller |
 | [Six Ground Floors](maps/six-ground-floors/) | A shopping mall on the inside of a cube. Every wall is a ground floor with its own down, moving stairs carry you around the edges, and a ball of water with koi in it lights all six from the middle. The mall closes in six minutes, one floor at a time. | 72 m cube, 96 shops, 48 moving stairs |
 | [The Ninety-Nine Kan](maps/ninety-nine-kan/) | An old Korean house on the longest night, and you count its rooms. Bowls of red porridge, painted shelves with one real shelf, the same room ten times, rooms that shrink until you crawl under the floor, one room for a giant, a well with seven lit floors, and a hundredth kan that only a palace may have. | 100 kan, a walk of 240 m, 2.7 to 37.8 m rooms |
 | [Three-Scale Hall](maps/three-scale-hall/) | Rooms to fall through. A hole in the carpet of a yellow corridor leads to shelves that grow while you fall, a hall of doors twenty-five times too large, the same corridor eight times over, a black shaft of pictures you can look into, a corridor on its end, a flooded hall with a shoal of keys. Every room ends in the same piece of shaft, so they fit together in any order, and your own rooms fit in too. | nine rooms, 4 to 743 m long, up to 176 m deep, 21 props |
@@ -76,6 +78,8 @@ In The Ninety-Nine Kan the number in the corner is the kan you stand in. The key
 
 In The Infinite Toy Store hold Q at the snow village to look into the hole, then look up. E lets you fall through it into the smaller store, as often as you like. L switches the lamps off, the keys 1 to 5 go to the places and F flies. It needs a desktop graphics card and loads 100 MB. `&q=low` works here too.
 
+In The Hollow Earth down is always away from the axis. E rides the yellow room up to the hole in the ceiling ball, and at the globe it takes you in. Where you weigh little, W A S D, Space (up) and C (down) push you through the air. G stops the ground, and everything floats. The keys 1 to 3 go to the shells, 4 to 8 to the glass floor, the diving tower, the globe, the north opening and the yellow room, and F flies. It needs a desktop graphics card and loads 125 MB. `&q=low` works here too.
+
 In the Three-Scale Hall you steer with W A S D while you fall, and Space floats up again, also back into the room above. The keys 1 to 9 go to the rooms, F flies and P falls the way the film falls. `&seed=` with a number or a word fixes the order of the rooms. It needs a desktop graphics card and loads 11 MB at the start, then 250 MB in the background.
 
 The viewer loads three.js from jsDelivr, so the first visit needs a connection. The Sixth Floor and The Cold Shelf need a desktop graphics card with about 1 GB of free memory. The Cold Shelf loads 180 MB at the start. Add `&q=low` to their address for a lighter picture.
@@ -108,7 +112,7 @@ viewer/                   the walkable viewer (parts.js holds doors, hatches and
 
 ## Conventions
 
-- 1 unit is 1 metre. glTF axes: Y up, floor at y = 0. On the sixth floor the origin is the middle of the cube. On the cold shelf 1 unit is 1 metre for somebody 150 times smaller, and the origin is the front edge of the shelf. On the ship the origin is the middle of the forward edge of the hall, on the line the water never leaves.
+- 1 unit is 1 metre. glTF axes: Y up, floor at y = 0. On the sixth floor the origin is the middle of the cube. On the cold shelf 1 unit is 1 metre for somebody 150 times smaller, and the origin is the front edge of the shelf. On the ship the origin is the middle of the forward edge of the hall, on the line the water never leaves. In The Hollow Earth the origin is the middle of all three shells and Y is the axis they turn about, so the floor is not at y = 0.
 - `*_orm` textures: red is occlusion, green is roughness, blue is metalness. Normal maps are OpenGL (green up).
 - Names in `scene.json`: `loop` is a place that repeats, `movers` are doors and hatches, `follow` are things that keep their distance, `zones` are two places in one space. `viewer/parts.js` explains each of them.
 - No file is larger than 100 MB, so a plain `git clone` is enough.
@@ -124,6 +128,8 @@ Third-party material and its licences are listed per map, in [MOTTOM station cre
 [Six Ground Floors](maps/six-ground-floors/CREDITS.md) uses no third-party material. Its floors, shop walls and arcade machines, the koi, the horses and the teddy bears start from pictures made with an image model.
 
 [The Infinite Toy Store](maps/infinite-toy-store/CREDITS.md) uses no third-party material. The fronts of its toy boxes, the skin and the iris start from pictures made with an image model.
+
+[The Hollow Earth](maps/hollow-earth/CREDITS.md) uses no third-party material in the map. Its siding, shingles, asphalt, grass, concrete and bark, the rooms behind the windows and the globe start from pictures made with an image model.
 
 - **Maps**: everything under `maps/` except the scripts is licensed under [CC BY 4.0](LICENSE-CC-BY-4.0). You can use and change the maps in games, films and other work, also commercially, as long as you give credit.
 - **Code**: `viewer/`, `gamekit/`, `maps/*/warps/`, `maps/*/gravity/`, `maps/*/scale/`, `maps/*/hole/`, `maps/*/waves/`, `maps/*/water/`, `maps/*/ride/`, `maps/high-path/film/*.js` and the scripts in `maps/*/source/` are licensed under the [MIT License](LICENSE-MIT).

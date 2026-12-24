@@ -1,0 +1,3325 @@
+{
+ "title": "The Hollow Earth",
+ "walker": "hollow-earth",
+ "units": "metres",
+ "up": "Y (glTF). Every shell turns about its own Y axis and the ground is the inside of a drum round that axis",
+ "files": {
+  "collision": "hollow_earth_collision.glb",
+  "plants": "plants.glb",
+  "plant_places": "plants.json",
+  "props": "props.glb",
+  "far": "town_far.glb",
+  "textures": "textures/"
+ },
+ "place": "A place in a shell is an angle, a height above the middle (along) and a distance from the axis (radius): x = radius cos(angle), y = along, z = -radius sin(angle). Up points to the axis.",
+ "shells": {
+  "town": {
+   "ground": 200.0,
+   "outside": 225.0,
+   "inside_of": null,
+   "quaternion": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "speed": 0.0,
+   "gravity": "9.8 * r / 200, away from the Y axis",
+   "ground_steps": [
+    [
+     0.0,
+     200.0
+    ],
+    [
+     46.0,
+     196.5
+    ],
+    [
+     74.0,
+     188.0
+    ],
+    [
+     100.0,
+     175.0
+    ],
+    [
+     124.0,
+     157.0
+    ],
+    [
+     146.0,
+     134.0
+    ],
+    [
+     166.0,
+     108.0
+    ],
+    [
+     184.0,
+     80.0
+    ],
+    [
+     198.0,
+     56.0
+    ],
+    [
+     206.0,
+     42.0
+    ]
+   ],
+   "opening": {
+    "radius": 42.0,
+    "sphere": 225.0,
+    "note": "north and south, on the Y axis"
+   },
+   "cells": [
+    {
+     "file": "town_cell_0.glb",
+     "mesh": "town_cell_0",
+     "turn": 0.0
+    },
+    {
+     "file": "town_cell_2.glb",
+     "mesh": "town_cell_2",
+     "turn": 30.0
+    },
+    {
+     "file": "town_cell_1.glb",
+     "mesh": "town_cell_1",
+     "turn": 60.0
+    },
+    {
+     "file": "town_cell_2.glb",
+     "mesh": "town_cell_2",
+     "turn": 90.0
+    },
+    {
+     "file": "town_cell_1.glb",
+     "mesh": "town_cell_1",
+     "turn": 120.0
+    },
+    {
+     "file": "town_cell_2.glb",
+     "mesh": "town_cell_2",
+     "turn": 150.0
+    },
+    {
+     "file": "town_cell_1.glb",
+     "mesh": "town_cell_1",
+     "turn": 180.0
+    },
+    {
+     "file": "town_cell_2.glb",
+     "mesh": "town_cell_2",
+     "turn": 210.0
+    },
+    {
+     "file": "town_cell_1.glb",
+     "mesh": "town_cell_1",
+     "turn": 240.0
+    },
+    {
+     "file": "town_cell_2.glb",
+     "mesh": "town_cell_2",
+     "turn": 270.0
+    },
+    {
+     "file": "town_cell_1.glb",
+     "mesh": "town_cell_1",
+     "turn": 300.0
+    },
+    {
+     "file": "town_cell_2.glb",
+     "mesh": "town_cell_2",
+     "turn": 330.0
+    },
+    {
+     "file": "terraces_0.glb",
+     "mesh": "terraces_0",
+     "turn": 0.0
+    },
+    {
+     "file": "terraces_1.glb",
+     "mesh": "terraces_1",
+     "turn": 30.0
+    },
+    {
+     "file": "terraces_0.glb",
+     "mesh": "terraces_0",
+     "turn": 60.0
+    },
+    {
+     "file": "terraces_1.glb",
+     "mesh": "terraces_1",
+     "turn": 90.0
+    },
+    {
+     "file": "terraces_0.glb",
+     "mesh": "terraces_0",
+     "turn": 120.0
+    },
+    {
+     "file": "terraces_1.glb",
+     "mesh": "terraces_1",
+     "turn": 150.0
+    },
+    {
+     "file": "terraces_0.glb",
+     "mesh": "terraces_0",
+     "turn": 180.0
+    },
+    {
+     "file": "terraces_1.glb",
+     "mesh": "terraces_1",
+     "turn": 210.0
+    },
+    {
+     "file": "terraces_0.glb",
+     "mesh": "terraces_0",
+     "turn": 240.0
+    },
+    {
+     "file": "terraces_1.glb",
+     "mesh": "terraces_1",
+     "turn": 270.0
+    },
+    {
+     "file": "terraces_0.glb",
+     "mesh": "terraces_0",
+     "turn": 300.0
+    },
+    {
+     "file": "terraces_1.glb",
+     "mesh": "terraces_1",
+     "turn": 330.0
+    }
+   ]
+  },
+  "pool": {
+   "ground": 55.0,
+   "water": 52.3,
+   "deck": 51.7,
+   "water_half_width": 16.5,
+   "outside": 60.0,
+   "inside_of": "town",
+   "quaternion": [
+    0.5,
+    0.5,
+    -0.5,
+    0.5
+   ],
+   "speed": 0.237943,
+   "gravity": "9.8 * r / 55",
+   "ground_steps": [
+    [
+     0.0,
+     55.0
+    ],
+    [
+     16.5,
+     51.7
+    ],
+    [
+     24.0,
+     48.2
+    ],
+    [
+     30.5,
+     43.6
+    ],
+    [
+     36.5,
+     37.4
+    ],
+    [
+     42.0,
+     29.4
+    ],
+    [
+     46.6,
+     19.8
+    ],
+    [
+     50.4,
+     10.8
+    ],
+    [
+     52.6,
+     6.0
+    ]
+   ],
+   "opening": {
+    "radius": 1.6,
+    "note": "north and south"
+   },
+   "cells": [
+    {
+     "file": "pool_cell_0.glb",
+     "mesh": "pool_cell_0",
+     "turn": 0.0
+    },
+    {
+     "file": "pool_cell_2.glb",
+     "mesh": "pool_cell_2",
+     "turn": 45.0
+    },
+    {
+     "file": "pool_cell_1.glb",
+     "mesh": "pool_cell_1",
+     "turn": 90.0
+    },
+    {
+     "file": "pool_cell_2.glb",
+     "mesh": "pool_cell_2",
+     "turn": 135.0
+    },
+    {
+     "file": "pool_cell_1.glb",
+     "mesh": "pool_cell_1",
+     "turn": 180.0
+    },
+    {
+     "file": "pool_cell_2.glb",
+     "mesh": "pool_cell_2",
+     "turn": 225.0
+    },
+    {
+     "file": "pool_cell_1.glb",
+     "mesh": "pool_cell_1",
+     "turn": 270.0
+    },
+    {
+     "file": "pool_cell_2.glb",
+     "mesh": "pool_cell_2",
+     "turn": 315.0
+    },
+    {
+     "file": "ball_ceiling.glb",
+     "mesh": "ball_of_ceiling_tiles",
+     "turn": 0.0
+    }
+   ],
+   "glass_floor": {
+    "angle": -9.376,
+    "along": 20.2,
+    "radius": 51.7,
+    "half": 2.5,
+    "half_below": 4.1
+   }
+  },
+  "level0": {
+   "ground": 14.2,
+   "half_length": 10.0,
+   "outside": 18.0,
+   "inside_of": "pool",
+   "quaternion": [
+    0.5,
+    0.5,
+    -0.5,
+    -0.5
+   ],
+   "speed": 0.475886,
+   "gravity": "9.8 * r / 14.2",
+   "opening": {
+    "radius": 1.3,
+    "note": "north and south"
+   },
+   "cells": [
+    {
+     "file": "level0_drum.glb",
+     "mesh": "drum",
+     "turn": 0.0
+    },
+    {
+     "file": "ball_glass_bricks.glb",
+     "mesh": "ball_of_glass_bricks",
+     "turn": 0.0
+    }
+   ]
+  }
+ },
+ "globe": {
+  "radius": 0.25,
+  "inside_of": "level0",
+  "quaternion": [
+   0.5,
+   0.5,
+   -0.5,
+   0.5
+  ],
+  "speed": 0.15708,
+  "scale": 900.0,
+  "opening": 0.04667,
+  "mesh": "globe",
+  "how": "The globe is the town seen from the outside, 900 times smaller. A point p in the frame of the globe is the point p * 900 in the frame of the town."
+ },
+ "motion": "quaternion of a shell at time t in the frame of the shell round it = quaternion * turn about Y by speed * t",
+ "stop": {
+  "seconds": 9.0,
+  "speed": "1 - 3 u^2 + 2 u^3 with u = seconds since the stop / 9"
+ },
+ "room": {
+  "file": "yellow_room.glb",
+  "mesh": "yellow_room",
+  "angle": 4.0107,
+  "along": 0.0,
+  "radius": 199.97,
+  "rises": 136.4,
+  "seconds": 28.0,
+  "size": [
+   6.0,
+   2.75,
+   4.8
+  ],
+  "quaternion": [
+   -0.482197,
+   0.51719,
+   0.51719,
+   0.482197
+  ],
+  "cables": {
+   "mesh": "cable",
+   "room": [
+    [
+     -3.0,
+     3.3,
+     -2.4
+    ],
+    [
+     -3.0,
+     3.3,
+     2.4
+    ],
+    [
+     3.0,
+     3.3,
+     -2.4
+    ],
+    [
+     3.0,
+     3.3,
+     2.4
+    ]
+   ],
+   "ball": [
+    [
+     59.35,
+     -4.75,
+     8.2272
+    ],
+    [
+     59.35,
+     4.75,
+     8.2272
+    ],
+    [
+     59.35,
+     -5.449,
+     -7.7819
+    ],
+    [
+     59.35,
+     5.449,
+     -7.7819
+    ]
+   ]
+  }
+ },
+ "car": {
+  "mesh": "redcar",
+  "along": 2.05,
+  "radius": 199.995,
+  "seconds_round": 70.0,
+  "colour": [
+   1.15,
+   0.035,
+   0.03
+  ]
+ },
+ "visitor": {
+  "mesh": "visitor",
+  "steps": [
+   "visitor_step_0",
+   "visitor_step_1",
+   "visitor_step_2",
+   "visitor_step_3",
+   "visitor_step_4",
+   "visitor_step_5",
+   "visitor_step_6",
+   "visitor_step_7"
+  ],
+  "where": "always on the other side: angle + 180 degrees, along * -1"
+ },
+ "props": [
+  {
+   "mesh": "desk",
+   "shell": "level0",
+   "position": [
+    -7.0834,
+    2.8,
+    12.3071
+   ],
+   "quaternion": [
+    -0.653464,
+    -0.091822,
+    -0.270157,
+    0.70112
+   ],
+   "light": [
+    1.936,
+    1.729,
+    1.302
+   ]
+  },
+  {
+   "mesh": "desk",
+   "shell": "level0",
+   "position": [
+    -3.091,
+    -3.6,
+    13.8595
+   ],
+   "quaternion": [
+    0.10801,
+    0.705563,
+    -0.698809,
+    0.046693
+   ],
+   "light": [
+    2.031,
+    1.813,
+    1.358
+   ]
+  },
+  {
+   "mesh": "desk",
+   "shell": "level0",
+   "position": [
+    -0.1159,
+    2.6,
+    14.1995
+   ],
+   "quaternion": [
+    0.70558,
+    0.052204,
+    -0.046446,
+    -0.705177
+   ],
+   "light": [
+    1.768,
+    1.568,
+    1.164
+   ]
+  },
+  {
+   "mesh": "desk",
+   "shell": "level0",
+   "position": [
+    2.5698,
+    -2.2,
+    13.9655
+   ],
+   "quaternion": [
+    -0.125379,
+    0.707102,
+    -0.695902,
+    -0.002632
+   ],
+   "light": [
+    1.404,
+    1.219,
+    0.865
+   ]
+  },
+  {
+   "mesh": "desk",
+   "shell": "level0",
+   "position": [
+    -8.0146,
+    -6.2,
+    11.7221
+   ],
+   "quaternion": [
+    0.302405,
+    -0.356963,
+    0.63918,
+    -0.610391
+   ],
+   "light": [
+    2.445,
+    2.205,
+    1.687
+   ]
+  },
+  {
+   "mesh": "chair",
+   "shell": "level0",
+   "position": [
+    -6.7876,
+    3.4856,
+    12.4727
+   ],
+   "quaternion": [
+    -0.656642,
+    -0.083447,
+    -0.262338,
+    0.702166
+   ],
+   "light": [
+    2.379,
+    2.142,
+    1.639
+   ],
+   "loose": true
+  },
+  {
+   "mesh": "crt",
+   "shell": "level0",
+   "position": [
+    -6.519,
+    2.6116,
+    11.7817
+   ],
+   "quaternion": [
+    -0.655718,
+    -0.085909,
+    -0.264639,
+    0.701869
+   ],
+   "light": [
+    1.914,
+    1.703,
+    1.273
+   ],
+   "loose": true
+  },
+  {
+   "mesh": "phone",
+   "shell": "level0",
+   "position": [
+    -7.0812,
+    2.8682,
+    11.4526
+   ],
+   "quaternion": [
+    -0.590569,
+    0.020184,
+    -0.388881,
+    0.706819
+   ],
+   "light": [
+    2.028,
+    1.811,
+    1.364
+   ],
+   "loose": true
+  },
+  {
+   "mesh": "handset",
+   "shell": "level0",
+   "position": [
+    -7.0812,
+    2.8682,
+    11.4526
+   ],
+   "quaternion": [
+    -0.590569,
+    0.020184,
+    -0.388881,
+    0.706819
+   ],
+   "light": [
+    2.028,
+    1.811,
+    1.364
+   ],
+   "loose": true
+  },
+  {
+   "mesh": "mug",
+   "shell": "level0",
+   "position": [
+    -6.7705,
+    2.9418,
+    11.639
+   ],
+   "quaternion": [
+    -0.429543,
+    0.269531,
+    -0.561687,
+    0.653722
+   ],
+   "light": [
+    2.113,
+    1.892,
+    1.431
+   ],
+   "loose": true
+  },
+  {
+   "mesh": "paper0",
+   "shell": "level0",
+   "position": [
+    -6.6237,
+    2.7361,
+    11.7209
+   ],
+   "quaternion": [
+    -0.651622,
+    -0.081552,
+    -0.27457,
+    0.702388
+   ],
+   "light": [
+    2.007,
+    1.791,
+    1.347
+   ],
+   "loose": true
+  },
+  {
+   "mesh": "paper1",
+   "shell": "level0",
+   "position": [
+    -6.9364,
+    3.112,
+    11.5362
+   ],
+   "quaternion": [
+    -0.671177,
+    -0.15514,
+    -0.222534,
+    0.689878
+   ],
+   "light": [
+    2.196,
+    1.971,
+    1.497
+   ],
+   "loose": true
+  },
+  {
+   "mesh": "paper2",
+   "shell": "level0",
+   "position": [
+    -6.8479,
+    3.0863,
+    11.5867
+   ],
+   "quaternion": [
+    0.704686,
+    0.308217,
+    0.058458,
+    -0.636398
+   ],
+   "light": [
+    2.196,
+    1.971,
+    1.497
+   ],
+   "loose": true
+  },
+  {
+   "mesh": "paper0",
+   "shell": "level0",
+   "position": [
+    -6.4693,
+    2.7435,
+    11.8
+   ],
+   "quaternion": [
+    0.693527,
+    0.212471,
+    0.137916,
+    -0.67443
+   ],
+   "light": [
+    2.03,
+    1.813,
+    1.365
+   ],
+   "loose": true
+  },
+  {
+   "mesh": "paper1",
+   "shell": "level0",
+   "position": [
+    -6.8957,
+    2.7661,
+    11.5536
+   ],
+   "quaternion": [
+    -0.550903,
+    0.098311,
+    -0.44329,
+    0.700239
+   ],
+   "light": [
+    1.986,
+    1.77,
+    1.329
+   ],
+   "loose": true
+  },
+  {
+   "mesh": "paper2",
+   "shell": "level0",
+   "position": [
+    -6.5595,
+    2.8675,
+    11.7455
+   ],
+   "quaternion": [
+    -0.656484,
+    -0.090707,
+    -0.262734,
+    0.701265
+   ],
+   "light": [
+    2.076,
+    1.857,
+    1.402
+   ],
+   "loose": true
+  },
+  {
+   "mesh": "paper0",
+   "shell": "level0",
+   "position": [
+    -6.6539,
+    3.0186,
+    11.6899
+   ],
+   "quaternion": [
+    -0.643193,
+    -0.062863,
+    -0.293773,
+    0.704307
+   ],
+   "light": [
+    2.137,
+    1.914,
+    1.45
+   ],
+   "loose": true
+  },
+  {
+   "mesh": "chair",
+   "shell": "level0",
+   "position": [
+    -3.3003,
+    -4.3341,
+    13.8112
+   ],
+   "quaternion": [
+    0.113292,
+    0.70519,
+    -0.697972,
+    0.052028
+   ],
+   "light": [
+    2.34,
+    2.098,
+    1.586
+   ],
+   "loose": true
+  },
+  {
+   "mesh": "crt",
+   "shell": "level0",
+   "position": [
+    -3.1789,
+    -3.4561,
+    13.0844
+   ],
+   "quaternion": [
+    0.114611,
+    0.70509,
+    -0.697757,
+    0.053361
+   ],
+   "light": [
+    2.036,
+    1.812,
+    1.351
+   ],
+   "loose": true
+  },
+  {
+   "mesh": "phone",
+   "shell": "level0",
+   "position": [
+    -2.5106,
+    -3.5894,
+    13.2289
+   ],
+   "quaternion": [
+    0.217017,
+    0.701643,
+    -0.672981,
+    -0.087729
+   ],
+   "light": [
+    2.088,
+    1.861,
+    1.389
+   ],
+   "loose": true
+  },
+  {
+   "mesh": "handset",
+   "shell": "level0",
+   "position": [
+    -2.5106,
+    -3.5894,
+    13.2289
+   ],
+   "quaternion": [
+    0.217017,
+    0.701643,
+    -0.672981,
+    -0.087729
+   ],
+   "light": [
+    2.088,
+    1.861,
+    1.389
+   ],
+   "loose": true
+  },
+  {
+   "mesh": "mug",
+   "shell": "level0",
+   "position": [
+    -2.8484,
+    -3.7283,
+    13.1603
+   ],
+   "quaternion": [
+    0.441211,
+    0.633399,
+    -0.552569,
+    -0.314334
+   ],
+   "light": [
+    2.167,
+    1.935,
+    1.452
+   ],
+   "loose": true
+  },
+  {
+   "mesh": "paper0",
+   "shell": "level0",
+   "position": [
+    -2.6406,
+    -3.5309,
+    13.2015
+   ],
+   "quaternion": [
+    0.053478,
+    -0.680897,
+    0.705082,
+    -0.190733
+   ],
+   "light": [
+    2.054,
+    1.828,
+    1.363
+   ],
+   "loose": true
+  },
+  {
+   "mesh": "paper1",
+   "shell": "level0",
+   "position": [
+    -3.0755,
+    -3.7819,
+    13.1049
+   ],
+   "quaternion": [
+    -0.06541,
+    -0.700396,
+    0.704075,
+    -0.097186
+   ],
+   "light": [
+    2.173,
+    1.941,
+    1.458
+   ],
+   "loose": true
+  },
+  {
+   "mesh": "paper2",
+   "shell": "level0",
+   "position": [
+    -2.4317,
+    -3.5964,
+    13.2375
+   ],
+   "quaternion": [
+    0.251749,
+    0.695384,
+    -0.660774,
+    -0.128223
+   ],
+   "light": [
+    2.088,
+    1.861,
+    1.389
+   ],
+   "loose": true
+  },
+  {
+   "mesh": "paper0",
+   "shell": "level0",
+   "position": [
+    -2.4961,
+    -3.7066,
+    13.2235
+   ],
+   "quaternion": [
+    0.022576,
+    -0.690295,
+    0.706746,
+    -0.153276
+   ],
+   "light": [
+    2.167,
+    1.934,
+    1.451
+   ],
+   "loose": true
+  },
+  {
+   "mesh": "paper1",
+   "shell": "level0",
+   "position": [
+    -2.7882,
+    -3.6699,
+    13.1629
+   ],
+   "quaternion": [
+    0.089477,
+    -0.667656,
+    0.701423,
+    -0.232886
+   ],
+   "light": [
+    2.167,
+    1.935,
+    1.452
+   ],
+   "loose": true
+  },
+  {
+   "mesh": "paper2",
+   "shell": "level0",
+   "position": [
+    -3.1043,
+    -3.7364,
+    13.0899
+   ],
+   "quaternion": [
+    0.086856,
+    0.702856,
+    -0.701752,
+    0.077419
+   ],
+   "light": [
+    2.164,
+    1.932,
+    1.451
+   ],
+   "loose": true
+  },
+  {
+   "mesh": "paper0",
+   "shell": "level0",
+   "position": [
+    -2.441,
+    -3.8959,
+    13.2277
+   ],
+   "quaternion": [
+    0.055059,
+    -0.683263,
+    0.70496,
+    -0.182075
+   ],
+   "light": [
+    2.241,
+    2.002,
+    1.507
+   ],
+   "loose": true
+  },
+  {
+   "mesh": "chair",
+   "shell": "level0",
+   "position": [
+    -0.0718,
+    3.3636,
+    14.1998
+   ],
+   "quaternion": [
+    0.705507,
+    0.051108,
+    -0.047543,
+    -0.705257
+   ],
+   "light": [
+    2.286,
+    2.053,
+    1.56
+   ],
+   "loose": true
+  },
+  {
+   "mesh": "crt",
+   "shell": "level0",
+   "position": [
+    0.1688,
+    2.5201,
+    13.4639
+   ],
+   "quaternion": [
+    -0.705061,
+    -0.044902,
+    0.053747,
+    0.70568
+   ],
+   "light": [
+    1.831,
+    1.623,
+    1.201
+   ],
+   "loose": true
+  },
+  {
+   "mesh": "phone",
+   "shell": "level0",
+   "position": [
+    -0.5257,
+    2.4879,
+    13.4547
+   ],
+   "quaternion": [
+    -0.701656,
+    0.060167,
+    -0.08763,
+    0.704542
+   ],
+   "light": [
+    1.85,
+    1.64,
+    1.216
+   ],
+   "loose": true
+  },
+  {
+   "mesh": "handset",
+   "shell": "level0",
+   "position": [
+    -0.5257,
+    2.4879,
+    13.4547
+   ],
+   "quaternion": [
+    -0.701656,
+    0.060167,
+    -0.08763,
+    0.704542
+   ],
+   "light": [
+    1.85,
+    1.64,
+    1.216
+   ],
+   "loose": true
+  },
+  {
+   "mesh": "mug",
+   "shell": "level0",
+   "position": [
+    -0.2197,
+    2.7049,
+    13.4632
+   ],
+   "quaternion": [
+    -0.632994,
+    0.304781,
+    -0.315149,
+    0.638051
+   ],
+   "light": [
+    1.955,
+    1.74,
+    1.299
+   ],
+   "loose": true
+  },
+  {
+   "mesh": "paper0",
+   "shell": "level0",
+   "position": [
+    -0.5121,
+    2.5532,
+    13.4533
+   ],
+   "quaternion": [
+    0.706236,
+    0.061921,
+    -0.035081,
+    -0.70439
+   ],
+   "light": [
+    1.865,
+    1.655,
+    1.228
+   ],
+   "loose": true
+  },
+  {
+   "mesh": "paper1",
+   "shell": "level0",
+   "position": [
+    -0.2213,
+    2.6758,
+    13.4592
+   ],
+   "quaternion": [
+    0.690198,
+    0.165036,
+    -0.153709,
+    -0.687578
+   ],
+   "light": [
+    1.919,
+    1.706,
+    1.272
+   ],
+   "loose": true
+  },
+  {
+   "mesh": "paper2",
+   "shell": "level0",
+   "position": [
+    -0.2509,
+    2.5055,
+    13.4567
+   ],
+   "quaternion": [
+    0.681698,
+    0.200524,
+    -0.18785,
+    -0.678078
+   ],
+   "light": [
+    1.842,
+    1.633,
+    1.211
+   ],
+   "loose": true
+  },
+  {
+   "mesh": "paper0",
+   "shell": "level0",
+   "position": [
+    -0.0754,
+    2.7688,
+    13.4568
+   ],
+   "quaternion": [
+    0.679364,
+    0.199929,
+    -0.196124,
+    -0.678254
+   ],
+   "light": [
+    1.948,
+    1.732,
+    1.294
+   ],
+   "loose": true
+  },
+  {
+   "mesh": "paper1",
+   "shell": "level0",
+   "position": [
+    -0.428,
+    2.7725,
+    13.4482
+   ],
+   "quaternion": [
+    -0.685117,
+    0.15309,
+    -0.174969,
+    0.690336
+   ],
+   "light": [
+    2.019,
+    1.8,
+    1.349
+   ],
+   "loose": true
+  },
+  {
+   "mesh": "paper2",
+   "shell": "level0",
+   "position": [
+    -0.3892,
+    2.7489,
+    13.4474
+   ],
+   "quaternion": [
+    0.650068,
+    0.296921,
+    -0.27823,
+    -0.641746
+   ],
+   "light": [
+    1.995,
+    1.778,
+    1.33
+   ],
+   "loose": true
+  },
+  {
+   "mesh": "paper0",
+   "shell": "level0",
+   "position": [
+    -0.6444,
+    2.6972,
+    13.4356
+   ],
+   "quaternion": [
+    0.703335,
+    0.106553,
+    -0.072941,
+    -0.699032
+   ],
+   "light": [
+    1.962,
+    1.746,
+    1.304
+   ],
+   "loose": true
+  },
+  {
+   "mesh": "chair",
+   "shell": "level0",
+   "position": [
+    2.5526,
+    -2.9647,
+    13.9687
+   ],
+   "quaternion": [
+    -0.12495,
+    0.707103,
+    -0.695979,
+    -0.002197
+   ],
+   "light": [
+    1.71,
+    1.503,
+    1.092
+   ],
+   "loose": true
+  },
+  {
+   "mesh": "crt",
+   "shell": "level0",
+   "position": [
+    2.1597,
+    -2.1304,
+    13.2907
+   ],
+   "quaternion": [
+    -0.118105,
+    0.707091,
+    -0.697174,
+    0.004752
+   ],
+   "light": [
+    1.448,
+    1.256,
+    0.887
+   ],
+   "loose": true
+  },
+  {
+   "mesh": "phone",
+   "shell": "level0",
+   "position": [
+    2.8408,
+    -2.0726,
+    13.1619
+   ],
+   "quaternion": [
+    0.013449,
+    -0.693903,
+    0.706979,
+    0.13601
+   ],
+   "light": [
+    1.418,
+    1.226,
+    0.864
+   ],
+   "loose": true
+  },
+  {
+   "mesh": "handset",
+   "shell": "level0",
+   "position": [
+    2.8408,
+    -2.0726,
+    13.1619
+   ],
+   "quaternion": [
+    0.013449,
+    -0.693903,
+    0.706979,
+    0.13601
+   ],
+   "light": [
+    1.418,
+    1.226,
+    0.864
+   ],
+   "loose": true
+  },
+  {
+   "mesh": "mug",
+   "shell": "level0",
+   "position": [
+    2.548,
+    -2.3008,
+    13.2217
+   ],
+   "quaternion": [
+    -0.236572,
+    -0.609552,
+    0.666358,
+    0.358394
+   ],
+   "light": [
+    1.496,
+    1.302,
+    0.927
+   ],
+   "loose": true
+  },
+  {
+   "mesh": "paper0",
+   "shell": "level0",
+   "position": [
+    2.3538,
+    -2.3014,
+    13.2556
+   ],
+   "quaternion": [
+    -0.135898,
+    0.706997,
+    -0.693925,
+    0.012482
+   ],
+   "light": [
+    1.515,
+    1.318,
+    0.94
+   ],
+   "loose": true
+  },
+  {
+   "mesh": "paper1",
+   "shell": "level0",
+   "position": [
+    2.2919,
+    -2.4347,
+    13.2645
+   ],
+   "quaternion": [
+    -0.114558,
+    0.707082,
+    -0.697765,
+    -0.005915
+   ],
+   "light": [
+    1.556,
+    1.358,
+    0.972
+   ],
+   "loose": true
+  },
+  {
+   "mesh": "paper2",
+   "shell": "level0",
+   "position": [
+    2.8004,
+    -2.2629,
+    13.1644
+   ],
+   "quaternion": [
+    -0.020833,
+    -0.686996,
+    0.7068,
+    0.16744
+   ],
+   "light": [
+    1.457,
+    1.264,
+    0.896
+   ],
+   "loose": true
+  },
+  {
+   "mesh": "paper0",
+   "shell": "level0",
+   "position": [
+    2.6529,
+    -2.1339,
+    13.1929
+   ],
+   "quaternion": [
+    -0.355104,
+    0.669479,
+    -0.611474,
+    0.227592
+   ],
+   "light": [
+    1.44,
+    1.247,
+    0.881
+   ],
+   "loose": true
+  },
+  {
+   "mesh": "paper1",
+   "shell": "level0",
+   "position": [
+    2.146,
+    -2.1689,
+    13.2828
+   ],
+   "quaternion": [
+    0.030213,
+    -0.702236,
+    0.706461,
+    0.082853
+   ],
+   "light": [
+    1.491,
+    1.296,
+    0.921
+   ],
+   "loose": true
+  },
+  {
+   "mesh": "paper2",
+   "shell": "level0",
+   "position": [
+    2.8248,
+    -2.1464,
+    13.1531
+   ],
+   "quaternion": [
+    -0.281408,
+    0.693325,
+    -0.648698,
+    0.138924
+   ],
+   "light": [
+    1.457,
+    1.264,
+    0.896
+   ],
+   "loose": true
+  },
+  {
+   "mesh": "paper0",
+   "shell": "level0",
+   "position": [
+    2.7143,
+    -2.3883,
+    13.1743
+   ],
+   "quaternion": [
+    -0.332094,
+    0.678442,
+    -0.62427,
+    0.199288
+   ],
+   "light": [
+    1.528,
+    1.33,
+    0.951
+   ],
+   "loose": true
+  },
+  {
+   "mesh": "chair",
+   "shell": "level0",
+   "position": [
+    -7.3981,
+    -6.4148,
+    12.1205
+   ],
+   "quaternion": [
+    0.318824,
+    -0.372619,
+    0.631151,
+    -0.600962
+   ],
+   "light": [
+    2.449,
+    2.201,
+    1.675
+   ],
+   "loose": true
+  },
+  {
+   "mesh": "crt",
+   "shell": "level0",
+   "position": [
+    -7.712,
+    -6.4685,
+    11.0377
+   ],
+   "quaternion": [
+    0.299162,
+    -0.353864,
+    0.640705,
+    -0.612193
+   ],
+   "light": [
+    2.594,
+    2.339,
+    1.789
+   ],
+   "loose": true
+  },
+  {
+   "mesh": "phone",
+   "shell": "level0",
+   "position": [
+    -7.608,
+    -5.7474,
+    11.1097
+   ],
+   "quaternion": [
+    0.186564,
+    -0.457332,
+    0.682051,
+    -0.539303
+   ],
+   "light": [
+    2.554,
+    2.303,
+    1.763
+   ],
+   "loose": true
+  },
+  {
+   "mesh": "handset",
+   "shell": "level0",
+   "position": [
+    -7.608,
+    -5.7474,
+    11.1097
+   ],
+   "quaternion": [
+    0.186564,
+    -0.457332,
+    0.682051,
+    -0.539303
+   ],
+   "light": [
+    2.554,
+    2.303,
+    1.763
+   ],
+   "loose": true
+  },
+  {
+   "mesh": "mug",
+   "shell": "level0",
+   "position": [
+    -7.499,
+    -6.1108,
+    11.1835
+   ],
+   "quaternion": [
+    -0.054516,
+    -0.615909,
+    0.705002,
+    -0.347355
+   ],
+   "light": [
+    2.54,
+    2.289,
+    1.749
+   ],
+   "loose": true
+  },
+  {
+   "mesh": "paper0",
+   "shell": "level0",
+   "position": [
+    -7.5457,
+    -6.4137,
+    11.1496
+   ],
+   "quaternion": [
+    -0.414804,
+    0.241768,
+    -0.572658,
+    0.664491
+   ],
+   "light": [
+    2.559,
+    2.307,
+    1.762
+   ],
+   "loose": true
+  },
+  {
+   "mesh": "paper1",
+   "shell": "level0",
+   "position": [
+    -7.6587,
+    -6.414,
+    11.0699
+   ],
+   "quaternion": [
+    -0.455365,
+    0.185788,
+    -0.540965,
+    0.682263
+   ],
+   "light": [
+    2.592,
+    2.338,
+    1.788
+   ],
+   "loose": true
+  },
+  {
+   "mesh": "paper2",
+   "shell": "level0",
+   "position": [
+    -7.5535,
+    -5.7935,
+    11.1395
+   ],
+   "quaternion": [
+    0.154232,
+    -0.484595,
+    0.690082,
+    -0.514944
+   ],
+   "light": [
+    2.54,
+    2.29,
+    1.754
+   ],
+   "loose": true
+  },
+  {
+   "mesh": "paper0",
+   "shell": "level0",
+   "position": [
+    -7.4233,
+    -6.4843,
+    11.2244
+   ],
+   "quaternion": [
+    -0.437215,
+    0.222354,
+    -0.555736,
+    0.671237
+   ],
+   "light": [
+    2.529,
+    2.277,
+    1.738
+   ],
+   "loose": true
+  },
+  {
+   "mesh": "paper1",
+   "shell": "level0",
+   "position": [
+    -7.5344,
+    -5.9865,
+    11.1476
+   ],
+   "quaternion": [
+    0.175083,
+    -0.469561,
+    0.685088,
+    -0.52869
+   ],
+   "light": [
+    2.556,
+    2.304,
+    1.764
+   ],
+   "loose": true
+  },
+  {
+   "mesh": "paper2",
+   "shell": "level0",
+   "position": [
+    -7.5327,
+    -6.1074,
+    11.1463
+   ],
+   "quaternion": [
+    -0.414668,
+    0.242367,
+    -0.572757,
+    0.664273
+   ],
+   "light": [
+    2.556,
+    2.304,
+    1.764
+   ],
+   "loose": true
+  },
+  {
+   "mesh": "paper0",
+   "shell": "level0",
+   "position": [
+    -7.5548,
+    -6.1892,
+    11.129
+   ],
+   "quaternion": [
+    0.09338,
+    -0.52747,
+    0.700914,
+    -0.47093
+   ],
+   "light": [
+    2.559,
+    2.307,
+    1.765
+   ],
+   "loose": true
+  },
+  {
+   "mesh": "clock",
+   "shell": "level0",
+   "position": [
+    -10.5147,
+    -0.6,
+    5.9471
+   ],
+   "quaternion": [
+    0.683816,
+    0.683816,
+    -0.179987,
+    -0.179987
+   ],
+   "light": [
+    1.018,
+    0.855,
+    0.56
+   ]
+  },
+  {
+   "mesh": "hand_h",
+   "shell": "level0",
+   "position": [
+    -10.5147,
+    -0.6,
+    5.9471
+   ],
+   "quaternion": [
+    0.00422,
+    0.967053,
+    -0.001111,
+    -0.254538
+   ],
+   "light": [
+    0.45,
+    0.35,
+    0.191
+   ]
+  },
+  {
+   "mesh": "hand_m",
+   "shell": "level0",
+   "position": [
+    -10.5147,
+    -0.6,
+    5.9471
+   ],
+   "quaternion": [
+    0.718667,
+    0.647091,
+    -0.189161,
+    -0.170321
+   ],
+   "light": [
+    1.018,
+    0.855,
+    0.56
+   ]
+  },
+  {
+   "mesh": "hand_s",
+   "shell": "level0",
+   "position": [
+    -10.5147,
+    -0.6,
+    5.9471
+   ],
+   "quaternion": [
+    0.683816,
+    0.683816,
+    -0.179987,
+    -0.179987
+   ],
+   "light": [
+    1.018,
+    0.855,
+    0.56
+   ]
+  },
+  {
+   "mesh": "clock",
+   "shell": "level0",
+   "position": [
+    -4.9505,
+    -7.6,
+    11.019
+   ],
+   "quaternion": [
+    0.593678,
+    0.593678,
+    -0.384118,
+    -0.384118
+   ],
+   "light": [
+    0.904,
+    0.734,
+    0.431
+   ]
+  },
+  {
+   "mesh": "hand_h",
+   "shell": "level0",
+   "position": [
+    -4.9505,
+    -7.6,
+    11.019
+   ],
+   "quaternion": [
+    0.003663,
+    0.839579,
+    -0.00237,
+    -0.54322
+   ],
+   "light": [
+    0.586,
+    0.462,
+    0.259
+   ]
+  },
+  {
+   "mesh": "hand_m",
+   "shell": "level0",
+   "position": [
+    -4.9505,
+    -7.6,
+    11.019
+   ],
+   "quaternion": [
+    0.623935,
+    0.561793,
+    -0.403695,
+    -0.363489
+   ],
+   "light": [
+    0.904,
+    0.734,
+    0.431
+   ]
+  },
+  {
+   "mesh": "hand_s",
+   "shell": "level0",
+   "position": [
+    -4.9505,
+    -7.6,
+    11.019
+   ],
+   "quaternion": [
+    0.593678,
+    0.593678,
+    -0.384118,
+    -0.384118
+   ],
+   "light": [
+    0.904,
+    0.734,
+    0.431
+   ]
+  },
+  {
+   "mesh": "sprinkler",
+   "shell": "town",
+   "position": [
+    195.6653,
+    -7.4,
+    40.6829
+   ],
+   "quaternion": [
+    0.548536,
+    -0.446215,
+    -0.446215,
+    -0.548536
+   ],
+   "light": [
+    0.3,
+    0.29,
+    0.26
+   ]
+  },
+  {
+   "mesh": "sprinkler",
+   "shell": "town",
+   "position": [
+    198.8011,
+    -8.6,
+    20.4488
+   ],
+   "quaternion": [
+    0.524957,
+    -0.47373,
+    -0.47373,
+    -0.524957
+   ],
+   "light": [
+    0.3,
+    0.29,
+    0.26
+   ]
+  },
+  {
+   "mesh": "sprinkler",
+   "shell": "town",
+   "position": [
+    197.1357,
+    8.2,
+    32.8258
+   ],
+   "quaternion": [
+    0.539503,
+    -0.457096,
+    -0.457096,
+    -0.539503
+   ],
+   "light": [
+    0.3,
+    0.29,
+    0.26
+   ]
+  }
+ ],
+ "light": {
+  "_LIGHT": "value * value * scale[0]: light of the ball in the middle, in Level 0 of the ceiling lamps",
+  "_GLOW": "value * value * scale[1]: street lamps, porches, windows, pool lamps",
+  "scale": {
+   "town": [
+    1.0,
+    4.0
+   ],
+   "pool": [
+    1.0,
+    4.0
+   ],
+   "level0": [
+    4.0,
+    1.0
+   ],
+   "yellow_room": [
+    1.0,
+    4.0
+   ]
+  },
+  "exposure": {
+   "town": 1.6,
+   "pool": 1.85,
+   "level0": 1.4
+  }
+ },
+ "starts": {
+  "town": {
+   "shell": "town",
+   "angle": -13.178,
+   "along": 0.4,
+   "radius": 200.0,
+   "yaw": 0,
+   "pitch": 9
+  },
+  "pool": {
+   "shell": "pool",
+   "angle": -22.46,
+   "along": 21.3,
+   "radius": 51.7,
+   "yaw": -90,
+   "pitch": 22
+  },
+  "level0": {
+   "shell": "level0",
+   "angle": 8.877,
+   "along": 2.0,
+   "radius": 14.2,
+   "yaw": 12,
+   "pitch": 4
+  },
+  "glass_floor": {
+   "shell": "pool",
+   "angle": -13.126,
+   "along": 20.2,
+   "radius": 51.7,
+   "yaw": 2,
+   "pitch": -46
+  },
+  "tower": {
+   "shell": "pool",
+   "angle": 11.459,
+   "along": 19.1,
+   "radius": 24.7,
+   "yaw": -92,
+   "pitch": 4
+  },
+  "globe": {
+   "shell": "level0",
+   "point": [
+    2.1,
+    0.5,
+    0.6
+   ],
+   "look": [
+    0,
+    0,
+    0
+   ],
+   "fly": true
+  },
+  "opening": {
+   "shell": "town",
+   "point": [
+    3.0,
+    214.0,
+    2.0
+   ],
+   "look": [
+    -60.0,
+    60.0,
+    10.0
+   ]
+  },
+  "room": {
+   "shell": "town",
+   "angle": 4.011,
+   "along": 0.0,
+   "radius": 199.87,
+   "yaw": 180,
+   "pitch": 6
+  }
+ },
+ "triangles": {
+  "town_cell_0": 16316,
+  "town_cell_1": 16222,
+  "town_cell_2": 15552,
+  "terraces_0": 142834,
+  "terraces_1": 143004,
+  "pool_cell_0": 69236,
+  "pool_cell_1": 62214,
+  "pool_cell_2": 64674,
+  "drum": 129930,
+  "ball_of_ceiling_tiles": 29656,
+  "ball_of_glass_bricks": 75776,
+  "yellow_room": 6828,
+  "redcar": 1090,
+  "desk": 928,
+  "chair": 1195,
+  "crt": 700,
+  "phone": 1400,
+  "handset": 432,
+  "paper0": 256,
+  "paper1": 256,
+  "paper2": 256,
+  "mug": 300,
+  "clock": 430,
+  "hand_h": 12,
+  "hand_m": 12,
+  "hand_s": 12,
+  "sprinkler": 208,
+  "ball": 900,
+  "cable": 128,
+  "torch": 182,
+  "globe": 6656,
+  "visitor": 11464,
+  "visitor_step_0": 4215,
+  "visitor_step_1": 3965,
+  "visitor_step_2": 4124,
+  "visitor_step_3": 3965,
+  "visitor_step_4": 4215,
+  "visitor_step_5": 3999,
+  "visitor_step_6": 4079,
+  "visitor_step_7": 3999,
+  "tree_0_lod0": 14856,
+  "tree_1_lod0": 15120,
+  "tree_2_lod0": 14520,
+  "tree_3_lod0": 14664,
+  "bush_0_lod0": 4450,
+  "bush_1_lod0": 4450,
+  "bush_2_lod0": 4412,
+  "tree_0_lod1": 3456,
+  "tree_1_lod1": 3720,
+  "tree_2_lod1": 3120,
+  "tree_3_lod1": 3264,
+  "bush_0_lod1": 750,
+  "bush_1_lod1": 750,
+  "bush_2_lod1": 712,
+  "tree_0_lod2": 528,
+  "tree_1_lod2": 528,
+  "tree_2_lod2": 528,
+  "tree_3_lod2": 528,
+  "bush_0_lod2": 180,
+  "bush_1_lod2": 180,
+  "bush_2_lod2": 142,
+  "collision": 117140
+ },
+ "materials": {
+  "asphalt": {
+   "texture": "asphalt",
+   "normal": "asphalt_normal",
+   "tint": [
+    0.7207,
+    0.7207,
+    0.7407
+   ],
+   "rough": 0.82,
+   "f0": 0.04,
+   "mirror": 0,
+   "metal": 0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "lamp_group": 0,
+   "kind": 0
+  },
+  "bark": {
+   "texture": "bark",
+   "normal": "bark_normal",
+   "tint": [
+    1.001,
+    1.001,
+    1.001
+   ],
+   "rough": 0.93,
+   "f0": 0.04,
+   "mirror": 0,
+   "metal": 0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "lamp_group": 0,
+   "kind": 0
+  },
+  "beige": {
+   "texture": null,
+   "normal": null,
+   "tint": [
+    0.713,
+    0.6555,
+    0.529
+   ],
+   "rough": 0.5,
+   "f0": 0.04,
+   "mirror": 0,
+   "metal": 0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "lamp_group": 0,
+   "kind": 0
+  },
+  "brass": {
+   "texture": null,
+   "normal": null,
+   "tint": [
+    0.9209,
+    0.6206,
+    0.2803
+   ],
+   "rough": 0.12,
+   "f0": 0.8,
+   "mirror": 1,
+   "metal": 1,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "lamp_group": 0,
+   "kind": 0
+  },
+  "brick": {
+   "texture": "brick",
+   "normal": "brick_normal",
+   "tint": [
+    1.001,
+    1.001,
+    1.001
+   ],
+   "rough": 0.85,
+   "f0": 0.04,
+   "mirror": 0,
+   "metal": 0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "lamp_group": 0,
+   "kind": 0
+  },
+  "carglass": {
+   "texture": null,
+   "normal": null,
+   "tint": [
+    0.02,
+    0.025,
+    0.03
+   ],
+   "rough": 0.02,
+   "f0": 0.06,
+   "mirror": 1,
+   "metal": 0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "lamp_group": 0,
+   "kind": 0
+  },
+  "carpaint": {
+   "texture": null,
+   "normal": null,
+   "tint": [
+    1.001,
+    1.001,
+    1.001
+   ],
+   "rough": 0.12,
+   "f0": 0.045,
+   "mirror": 1,
+   "metal": 0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "lamp_group": 0,
+   "kind": 0
+  },
+  "carpet": {
+   "texture": "carpet",
+   "normal": "carpet_normal",
+   "tint": [
+    1.001,
+    1.001,
+    1.001
+   ],
+   "rough": 0.95,
+   "f0": 0.04,
+   "mirror": 0,
+   "metal": 0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "lamp_group": 0,
+   "kind": 0
+  },
+  "ceil": {
+   "texture": "ceil",
+   "normal": "ceil_normal",
+   "tint": [
+    1.542,
+    1.542,
+    1.542
+   ],
+   "rough": 0.9,
+   "f0": 0.04,
+   "mirror": 0,
+   "metal": 0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "lamp_group": 0,
+   "kind": 0
+  },
+  "chrome": {
+   "texture": null,
+   "normal": null,
+   "tint": [
+    0.7808,
+    0.7908,
+    0.8008
+   ],
+   "rough": 0.06,
+   "f0": 0.6,
+   "mirror": 1,
+   "metal": 1,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "lamp_group": 0,
+   "kind": 0
+  },
+  "coat": {
+   "texture": "cloth",
+   "normal": "cloth_normal",
+   "tint": [
+    0.4,
+    0.3,
+    0.07
+   ],
+   "rough": 0.8,
+   "f0": 0.04,
+   "mirror": 0,
+   "metal": 0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "lamp_group": 0,
+   "kind": 0
+  },
+  "concrete": {
+   "texture": "concrete",
+   "normal": "concrete_normal",
+   "tint": [
+    0.9509,
+    0.9309,
+    0.8809
+   ],
+   "rough": 0.85,
+   "f0": 0.04,
+   "mirror": 0,
+   "metal": 0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "lamp_group": 0,
+   "kind": 0
+  },
+  "curb": {
+   "texture": "concrete",
+   "normal": "concrete_normal",
+   "tint": [
+    1.1011,
+    1.0711,
+    1.001
+   ],
+   "rough": 0.85,
+   "f0": 0.04,
+   "mirror": 0,
+   "metal": 0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "lamp_group": 0,
+   "kind": 0
+  },
+  "dark": {
+   "texture": null,
+   "normal": null,
+   "tint": [
+    0.03,
+    0.03,
+    0.035
+   ],
+   "rough": 0.45,
+   "f0": 0.04,
+   "mirror": 0,
+   "metal": 0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "lamp_group": 0,
+   "kind": 0
+  },
+  "desk": {
+   "texture": "wood",
+   "normal": "wood_normal",
+   "tint": [
+    0.7207,
+    0.5806,
+    0.4605
+   ],
+   "rough": 0.35,
+   "f0": 0.04,
+   "mirror": 0,
+   "metal": 0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "lamp_group": 0,
+   "kind": 0
+  },
+  "fabric": {
+   "texture": "cloth",
+   "normal": "cloth_normal",
+   "tint": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rough": 0.95,
+   "f0": 0.04,
+   "mirror": 0,
+   "metal": 0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "lamp_group": 0,
+   "kind": 0
+  },
+  "found": {
+   "texture": "concrete",
+   "normal": "concrete_normal",
+   "tint": [
+    0.8008,
+    0.7808,
+    0.7407
+   ],
+   "rough": 0.9,
+   "f0": 0.04,
+   "mirror": 0,
+   "metal": 0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "lamp_group": 0,
+   "kind": 0
+  },
+  "gbrick": {
+   "texture": null,
+   "normal": null,
+   "tint": [
+    1.138,
+    1.138,
+    1.138
+   ],
+   "rough": 0.1,
+   "f0": 0.04,
+   "mirror": 0,
+   "metal": 0,
+   "emission": [
+    2.236,
+    2.522,
+    2.6
+   ],
+   "lamp_group": 5,
+   "kind": 0
+  },
+  "globe": {
+   "texture": "globe",
+   "normal": null,
+   "tint": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rough": 0.18,
+   "f0": 0.045,
+   "mirror": 1,
+   "metal": 0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "lamp_group": 0,
+   "kind": 0
+  },
+  "gloss": {
+   "texture": null,
+   "normal": null,
+   "tint": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rough": 0.1,
+   "f0": 0.04,
+   "mirror": 1,
+   "metal": 0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "lamp_group": 0,
+   "kind": 0
+  },
+  "gmortar": {
+   "texture": null,
+   "normal": null,
+   "tint": [
+    0.7007,
+    0.7207,
+    0.7207
+   ],
+   "rough": 0.5,
+   "f0": 0.04,
+   "mirror": 0,
+   "metal": 0,
+   "emission": [
+    0.25,
+    0.28,
+    0.29
+   ],
+   "lamp_group": 5,
+   "kind": 0
+  },
+  "grid": {
+   "texture": null,
+   "normal": null,
+   "tint": [
+    0.7608,
+    0.7507,
+    0.7007
+   ],
+   "rough": 0.4,
+   "f0": 0.04,
+   "mirror": 0,
+   "metal": 0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "lamp_group": 0,
+   "kind": 0
+  },
+  "hatch": {
+   "texture": null,
+   "normal": null,
+   "tint": [
+    0.8609,
+    0.961,
+    0.9509
+   ],
+   "rough": 0.02,
+   "f0": 0.045,
+   "mirror": 1,
+   "metal": 0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "lamp_group": 0,
+   "kind": 1
+  },
+  "hedgecore": {
+   "texture": null,
+   "normal": null,
+   "tint": [
+    0.018,
+    0.03,
+    0.01
+   ],
+   "rough": 0.95,
+   "f0": 0.04,
+   "mirror": 0,
+   "metal": 0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "lamp_group": 0,
+   "kind": 0
+  },
+  "jeans": {
+   "texture": "cloth",
+   "normal": "cloth_normal",
+   "tint": [
+    0.07,
+    0.1,
+    0.17
+   ],
+   "rough": 0.9,
+   "f0": 0.04,
+   "mirror": 0,
+   "metal": 0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "lamp_group": 0,
+   "kind": 0
+  },
+  "lamp": {
+   "texture": null,
+   "normal": null,
+   "tint": [
+    1.001,
+    1.001,
+    1.001
+   ],
+   "rough": 0.3,
+   "f0": 0.04,
+   "mirror": 0,
+   "metal": 0,
+   "emission": [
+    60.0,
+    39.6,
+    20.4
+   ],
+   "lamp_group": 1,
+   "kind": 6
+  },
+  "lawn": {
+   "texture": "grass",
+   "normal": "grass_normal",
+   "tint": [
+    0.9209,
+    1.001,
+    0.8609
+   ],
+   "rough": 0.95,
+   "f0": 0.04,
+   "mirror": 0,
+   "metal": 0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "lamp_group": 0,
+   "kind": 0
+  },
+  "leaf": {
+   "texture": null,
+   "normal": null,
+   "tint": [
+    0.3452,
+    0.5918,
+    0.1249
+   ],
+   "rough": 0.5,
+   "f0": 0.04,
+   "mirror": 0,
+   "metal": 0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "lamp_group": 0,
+   "kind": 4
+  },
+  "lens": {
+   "texture": "lens",
+   "normal": null,
+   "tint": [
+    1.044,
+    1.044,
+    1.044
+   ],
+   "rough": 0.3,
+   "f0": 0.04,
+   "mirror": 0,
+   "metal": 0,
+   "emission": [
+    9.0,
+    8.55,
+    7.2
+   ],
+   "lamp_group": 3,
+   "kind": 0
+  },
+  "liney": {
+   "texture": "asphalt",
+   "normal": "asphalt_normal",
+   "tint": [
+    3.2032,
+    2.052,
+    0.4504
+   ],
+   "rough": 0.75,
+   "f0": 0.04,
+   "mirror": 0,
+   "metal": 0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "lamp_group": 0,
+   "kind": 0
+  },
+  "metal": {
+   "texture": null,
+   "normal": null,
+   "tint": [
+    0.6206,
+    0.6206,
+    0.6306
+   ],
+   "rough": 0.25,
+   "f0": 0.55,
+   "mirror": 1,
+   "metal": 1,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "lamp_group": 0,
+   "kind": 0
+  },
+  "mosaic": {
+   "texture": "mosaic",
+   "normal": "mosaic_normal",
+   "tint": [
+    1.052,
+    1.052,
+    1.052
+   ],
+   "rough": 0.12,
+   "f0": 0.04,
+   "mirror": 1,
+   "metal": 0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "lamp_group": 0,
+   "kind": 0
+  },
+  "paint": {
+   "texture": null,
+   "normal": null,
+   "tint": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rough": 0.45,
+   "f0": 0.04,
+   "mirror": 0,
+   "metal": 0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "lamp_group": 0,
+   "kind": 0
+  },
+  "paper": {
+   "texture": "paper",
+   "normal": null,
+   "tint": [
+    0.8609,
+    0.8508,
+    0.8008
+   ],
+   "rough": 0.8,
+   "f0": 0.04,
+   "mirror": 0,
+   "metal": 0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "lamp_group": 0,
+   "kind": 0
+  },
+  "plastic": {
+   "texture": null,
+   "normal": null,
+   "tint": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rough": 0.3,
+   "f0": 0.04,
+   "mirror": 0,
+   "metal": 0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "lamp_group": 0,
+   "kind": 0
+  },
+  "poollamp": {
+   "texture": null,
+   "normal": null,
+   "tint": [
+    1.001,
+    1.001,
+    1.001
+   ],
+   "rough": 0.2,
+   "f0": 0.04,
+   "mirror": 0,
+   "metal": 0,
+   "emission": [
+    7.0,
+    4.2,
+    1.75
+   ],
+   "lamp_group": 4,
+   "kind": 0
+  },
+  "porch": {
+   "texture": null,
+   "normal": null,
+   "tint": [
+    1.001,
+    1.001,
+    1.001
+   ],
+   "rough": 0.3,
+   "f0": 0.04,
+   "mirror": 0,
+   "metal": 0,
+   "emission": [
+    22.0,
+    17.16,
+    11.0
+   ],
+   "lamp_group": 1,
+   "kind": 0
+  },
+  "roomlens": {
+   "texture": "lens",
+   "normal": null,
+   "tint": [
+    1.001,
+    1.001,
+    1.001
+   ],
+   "rough": 0.3,
+   "f0": 0.04,
+   "mirror": 0,
+   "metal": 0,
+   "emission": [
+    9.0,
+    8.55,
+    7.2
+   ],
+   "lamp_group": 0,
+   "kind": 0
+  },
+  "rubber": {
+   "texture": null,
+   "normal": null,
+   "tint": [
+    0.025,
+    0.025,
+    0.027
+   ],
+   "rough": 0.7,
+   "f0": 0.04,
+   "mirror": 0,
+   "metal": 0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "lamp_group": 0,
+   "kind": 0
+  },
+  "screen": {
+   "texture": null,
+   "normal": null,
+   "tint": [
+    1.001,
+    1.001,
+    1.001
+   ],
+   "rough": 0.1,
+   "f0": 0.04,
+   "mirror": 0,
+   "metal": 0,
+   "emission": [
+    0.42,
+    0.66,
+    0.576
+   ],
+   "lamp_group": 0,
+   "kind": 0
+  },
+  "shingle": {
+   "texture": "shingle",
+   "normal": "shingle_normal",
+   "tint": [
+    1.154,
+    1.099,
+    1.055
+   ],
+   "rough": 0.9,
+   "f0": 0.04,
+   "mirror": 0,
+   "metal": 0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "lamp_group": 0,
+   "kind": 0
+  },
+  "siding": {
+   "texture": "siding",
+   "normal": "siding_normal",
+   "tint": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rough": 0.55,
+   "f0": 0.04,
+   "mirror": 0,
+   "metal": 0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "lamp_group": 0,
+   "kind": 0
+  },
+  "sign": {
+   "texture": "signs",
+   "normal": null,
+   "tint": [
+    1.001,
+    1.001,
+    1.001
+   ],
+   "rough": 0.4,
+   "f0": 0.04,
+   "mirror": 0,
+   "metal": 0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "lamp_group": 0,
+   "kind": 0
+  },
+  "skin": {
+   "texture": null,
+   "normal": null,
+   "tint": [
+    0.62,
+    0.42,
+    0.32
+   ],
+   "rough": 0.5,
+   "f0": 0.04,
+   "mirror": 0,
+   "metal": 0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "lamp_group": 0,
+   "kind": 0
+  },
+  "skylens": {
+   "texture": "lens",
+   "normal": null,
+   "tint": [
+    1.099,
+    1.099,
+    1.099
+   ],
+   "rough": 0.3,
+   "f0": 0.04,
+   "mirror": 0,
+   "metal": 0,
+   "emission": [
+    9.0,
+    8.37,
+    7.02
+   ],
+   "lamp_group": 5,
+   "kind": 0
+  },
+  "skytile": {
+   "texture": "ceil",
+   "normal": "ceil_normal",
+   "tint": [
+    1.456,
+    1.456,
+    1.456
+   ],
+   "rough": 0.9,
+   "f0": 0.04,
+   "mirror": 0,
+   "metal": 0,
+   "emission": [
+    0.062,
+    0.0583,
+    0.0496
+   ],
+   "lamp_group": 5,
+   "kind": 0
+  },
+  "steel": {
+   "texture": null,
+   "normal": null,
+   "tint": [
+    0.6304,
+    0.6454,
+    0.6604
+   ],
+   "rough": 0.32,
+   "f0": 0.5,
+   "mirror": 0,
+   "metal": 1,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "lamp_group": 0,
+   "kind": 0
+  },
+  "tilea": {
+   "texture": "tilea",
+   "normal": "tilea_normal",
+   "tint": [
+    1.001,
+    1.001,
+    1.001
+   ],
+   "rough": 0.1,
+   "f0": 0.04,
+   "mirror": 1,
+   "metal": 0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "lamp_group": 0,
+   "kind": 0
+  },
+  "tilew": {
+   "texture": "tilew",
+   "normal": "tilew_normal",
+   "tint": [
+    1.001,
+    1.001,
+    1.001
+   ],
+   "rough": 0.1,
+   "f0": 0.04,
+   "mirror": 1,
+   "metal": 0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "lamp_group": 0,
+   "kind": 0
+  },
+  "torch": {
+   "texture": null,
+   "normal": null,
+   "tint": [
+    1.001,
+    1.001,
+    1.001
+   ],
+   "rough": 0.5,
+   "f0": 0.04,
+   "mirror": 0,
+   "metal": 0,
+   "emission": [
+    400.0,
+    380.0,
+    340.0
+   ],
+   "lamp_group": 0,
+   "kind": 6
+  },
+  "trim": {
+   "texture": null,
+   "normal": null,
+   "tint": [
+    0.8408,
+    0.8208,
+    0.7708
+   ],
+   "rough": 0.4,
+   "f0": 0.04,
+   "mirror": 0,
+   "metal": 0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "lamp_group": 0,
+   "kind": 0
+  },
+  "walk": {
+   "texture": "concrete",
+   "normal": "concrete_normal",
+   "tint": [
+    1.325,
+    1.272,
+    1.166
+   ],
+   "rough": 0.85,
+   "f0": 0.04,
+   "mirror": 0,
+   "metal": 0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "lamp_group": 0,
+   "kind": 0
+  },
+  "wallpaper": {
+   "texture": "wallpaper",
+   "normal": "wallpaper_normal",
+   "tint": [
+    1.001,
+    1.001,
+    1.001
+   ],
+   "rough": 0.8,
+   "f0": 0.04,
+   "mirror": 0,
+   "metal": 0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "lamp_group": 0,
+   "kind": 0
+  },
+  "windark": {
+   "texture": null,
+   "normal": null,
+   "tint": [
+    0.02,
+    0.025,
+    0.03
+   ],
+   "rough": 0.03,
+   "f0": 0.05,
+   "mirror": 1,
+   "metal": 0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "lamp_group": 0,
+   "kind": 0
+  },
+  "window": {
+   "texture": "rooms",
+   "normal": null,
+   "tint": [
+    1.25,
+    1.25,
+    1.25
+   ],
+   "rough": 0.03,
+   "f0": 0.05,
+   "mirror": 1,
+   "metal": 0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "lamp_group": 2,
+   "kind": 3
+  },
+  "wood": {
+   "texture": "wood",
+   "normal": "wood_normal",
+   "tint": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rough": 0.5,
+   "f0": 0.04,
+   "mirror": 0,
+   "metal": 0,
+   "emission": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "lamp_group": 0,
+   "kind": 0
+  }
+ }
+}
