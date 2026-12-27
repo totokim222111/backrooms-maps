@@ -2,6 +2,8 @@
 
 A shopping mall on the inside of a cube. Every wall is a ground floor, and every shopper on the other five looks as if they were standing on the ceiling. The loudspeaker says that the mall will be closing in six minutes, please make your way to the ground floor. Then one floor after the other goes dark.
 
+[Watch the 7 minute walk on MUSE MODE](https://www.youtube.com/watch?v=NHslmfvJm6g)
+
 | ![The display window at the start](preview/window.jpg) | ![Up the moving stairs, with the next ground floor ahead](preview/wide.jpg) |
 | --- | --- |
 | ![The food court](preview/court.jpg) | ![Another ground floor seen from above](preview/from_above.jpg) |
