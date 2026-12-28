@@ -2,6 +2,8 @@
 
 A quiet street at blue hour. The road ahead climbs, goes over the sky and comes back behind you, with all its houses and lit windows. The sky is a ball of office ceiling tiles. Inside the ball is a pool hall with a sea all the way round, and its sun is a ball of glass bricks. Inside that is Level 0, rolled up into a drum, and in the middle of Level 0 floats a school globe. It has a hole at the north pole. Look in: a quiet street at blue hour.
 
+[Watch the 8 minute ride on MUSE MODE](https://www.youtube.com/watch?v=Ts1CmhlR_VE)
+
 | ![The street climbs over the sky](preview/street.jpg) | ![The town from its north opening, with the ball of ceiling tiles in the middle](preview/opening.jpg) |
 | --- | --- |
 | ![The yellow room on its way up](preview/room.jpg) | ![The sea goes round the pool hall](preview/sea.jpg) |
