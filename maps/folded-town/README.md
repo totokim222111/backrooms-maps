@@ -2,6 +2,8 @@
 
 An ordinary street at dusk, with porch lights and a wet road. The dashed lines are where it folds. The next street stands up beside you, comes over as the sky, and comes down on the other side, until the town is closed. Behind it are four more folds, and every one leaves half of the space above your head.
 
+[Watch the 6 minute walk on MUSE MODE](https://www.youtube.com/watch?v=xW1tOLeU5eM)
+
 | ![1st Street before the first fold](preview/street.jpg) | ![The next street stands up](preview/first.jpg) |
 | --- | --- |
 | ![The road ahead stands up at 4th Street](preview/crossing.jpg) | ![The closed town](preview/closed.jpg) |
