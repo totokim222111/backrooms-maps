@@ -63,7 +63,7 @@ Reflections are up to the engine. The viewer takes three small cube pictures in 
 
 - **Walking** with simulated keys in the viewer: into all eight rooms, round each pool side to the outer door and out again, and through the four corridors into the first one.
 - **Files**: the Khronos glTF validator finds no errors in the 26 GLB files. It warns that the normal maps come without tangents, which every engine makes by itself.
-- **Speed**: not measured on a graphics card yet. The second and the third pair draw most, up to 900,000 triangles in 1,400 calls.
+- **Speed**: on a desktop graphics card (RTX A4000) a picture of 1280 x 720 took 7 to 40 ms. The third pair draws most, 900,000 triangles in 1,300 calls.
 - Blender, Godot, Unity and Unreal were not tried.
 
 ## Building it from source

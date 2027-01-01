@@ -76,11 +76,11 @@ class Map(Glb):
             n = d['mat']; q = s.look.M[n]; I = np.asarray(d['i']).reshape(-1, 3); g = np.cross(d['v'][I[:, 1]] - d['v'][I[:, 0]], d['v'][I[:, 2]] - d['v'][I[:, 0]]); ok = np.linalg.norm(g, axis=1) > 1e-10; I, g = I[ok], g[ok]
             if not len(I): continue
             f = (g * d['n'][I].sum(1)).sum(1) < 0; I = np.where(f[:, None], I[:, ::-1], I); w = np.unique(I); at = np.zeros(len(d['v']), int); at[w] = np.arange(len(w)); I = at[I]; T = C3.T if axes else np.eye(3); N = unit(d['n'][w] @ T); N[np.linalg.norm(N, axis=1) < .5] = (0, 1, 0); uv = np.asarray(d['u'][w], float) / (q['repeat'] or 1.)
-            c = np.clip(np.broadcast_to(np.asarray(d['c'], float), (len(d['v']), 3))[w], 0, None); glow = q['glow']
+            c = np.clip(np.broadcast_to(np.asarray(d['c'], float), (len(d['v']), 3))[w], 0, None); glow = q['glow']; own = np.minimum(q['colour'] / s.look.gain.get(q['tex'], 1.), 1.) if q['more'].get('picture') else None   # a picture that glows a little also takes light
             if glow.max() > 0:                                                         # lamps of different colour are different materials, so that every engine lights them alike
                 u, j = np.unique(np.round(c, 3), axis=0, return_inverse=True); j = j.ravel()
-                if len(u) <= 24: sets = [(np.isin(I, np.flatnonzero(j == k)).all(1), np.zeros(3) + .5, np.ones((len(w), 3)), glow * u[k], False) for k in range(len(u))]
-                else: t = max(c.max(), 1e-3); sets = [(np.ones(len(I), bool), np.zeros(3) + .5, c / t, glow * t, True)]
+                if len(u) <= 24: sets = [(np.isin(I, np.flatnonzero(j == k)).all(1), np.zeros(3) + .5 if own is None else np.minimum(own * u[k], 1.), np.ones((len(w), 3)), glow * u[k], False) for k in range(len(u))]
+                else: t = max(c.max(), 1e-3); sets = [(np.ones(len(I), bool), np.zeros(3) + .5 if own is None else np.minimum(own * t, 1.), c / t, glow * t, True)]
             else: k = q['colour'] * c / s.look.gain.get(q['tex'], 1.); t = np.maximum(k.max(0), 1e-4); sets = [(np.ones(len(I), bool), np.minimum(t, 1.), np.clip(k / np.minimum(t, 1.), 0, 1), np.zeros(3), False)]
             for ok, fac, tint, gl, tinted in sets:
                 J = I[ok]
@@ -109,11 +109,11 @@ def weld(p, step=.001):
     _, w, j = np.unique(K, axis=0, return_index=True, return_inverse=True); q = {**p, 'i': j.ravel()[p['i']], **{k: p[k][w] for k in ('v', 'n', 'u', 'c', *(['l2'] if p.get('l2') is not None else []))}}; q['l'] = None if p.get('l') is None else p['l'][w]; i = q['i']; q['i'] = i[(i[:, 0] != i[:, 1]) & (i[:, 1] != i[:, 2]) & (i[:, 0] != i[:, 2])]; return q
 def reduce(L, work):
     """fewer triangles: every part may carry keep (share that may stay) and err (metres); shape, normals, pictures, tint and light all count"""
-    L = [p for p in L if len(p['i'])]; W = pathlib.Path(work); W.mkdir(parents=True, exist_ok=True); at = 0; G, P, A, I = [], [], [], []
+    L = [p for p in L if len(p['i'])]; W = pathlib.Path(work); W.mkdir(parents=True, exist_ok=True); at = 0; G, P, A, I = [], [], [], []; two = any(p.get('l2') is not None for p in L)
     for p in L:
-        e = max(p.get('err', .004), 1e-5); rep = 1.; l = np.zeros_like(p['v']) if p.get('l') is None else np.clip(p['l'] / SCALE, 0, 1) ** (1 / POWER); P.append(p['v']); A.append(np.c_[p['n'], p['u'], p['c'], l]); I.append(p['i'] + at); G.append(dict(i=[sum(map(np.size, I[:-1])), p['i'].size], keep=p.get('keep', 1.), err=e, w=[e * .25] * 3 + [e * 2.] * 2 + [e * 4.] * 3 + [e * 14.] * 3, flags=p.get('flags', []))); at += len(p['v'])
-    np.concatenate(P).astype('<f4').tofile(W / 'p.bin'); np.concatenate(A).astype('<f4').tofile(W / 'a.bin'); np.concatenate(I).astype('<u4').tofile(W / 'i.bin'); (W / 'in.json').write_text(json.dumps(dict(na=11, groups=G))); subprocess.run(['node', str(HERE / 'reduce.mjs'), str(W)], check=True); R = json.loads((W / 'o.json').read_text()); o = np.fromfile(W / 'o.bin', '<u4').astype('i8'); at = 0
-    for p, (a, n, _) in zip(L, R): i = o[a:a + n].reshape(-1, 3) - at; at += len(p['v']); w, j = np.unique(i, return_inverse=True); p.update({k: p[k][w] for k in ('v', 'n', 'u', 'c')}, i=j.reshape(-1, 3)); p['l'] = None if p.get('l') is None else p['l'][w]
+        e = max(p.get('err', .004), 1e-5); rep = 1.; l = np.zeros_like(p['v']) if p.get('l') is None else np.clip(p['l'] / SCALE, 0, 1) ** (1 / POWER); P.append(p['v']); l2 = np.zeros_like(p['v']) if p.get('l2') is None else np.clip(p['l2'] / SCALE, 0, 1) ** (1 / POWER); A.append(np.c_[p['n'], p['u'], p['c'], l, *([l2] if two else [])]); I.append(p['i'] + at); G.append(dict(i=[sum(map(np.size, I[:-1])), p['i'].size], keep=p.get('keep', 1.), err=e, w=[e * .25] * 3 + [e * 2.] * 2 + [e * 4.] * 3 + [e * p.get('lw', 14.)] * 3 + ([e * 6.] * 3 if two else []), flags=p.get('flags', []))); at += len(p['v'])
+    np.concatenate(P).astype('<f4').tofile(W / 'p.bin'); np.concatenate(A).astype('<f4').tofile(W / 'a.bin'); np.concatenate(I).astype('<u4').tofile(W / 'i.bin'); (W / 'in.json').write_text(json.dumps(dict(na=14 if two else 11, groups=G))); subprocess.run(['node', str(HERE / 'reduce.mjs'), str(W)], check=True); R = json.loads((W / 'o.json').read_text()); o = np.fromfile(W / 'o.bin', '<u4').astype('i8'); at = 0
+    for p, (a, n, _) in zip(L, R): i = o[a:a + n].reshape(-1, 3) - at; at += len(p['v']); w, j = np.unique(i, return_inverse=True); p.update({k: p[k][w] for k in ('v', 'n', 'u', 'c')}, i=j.reshape(-1, 3)); p['l'] = None if p.get('l') is None else p['l'][w]; p['l2'] = None if p.get('l2') is None else p['l2'][w]
     return L
 def shells(v, f):
     """number of the connected body of every triangle"""
