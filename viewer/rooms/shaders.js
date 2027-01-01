@@ -23,6 +23,11 @@ float vn(vec3 p){ vec3 i = floor(p), f = fract(p); f = f*f*(3. - 2.*f); return m
 vec3 one(samplerCube e, vec3 at, vec3 r, float lod){ vec3 a = (uBoxA - vP)/r, b = (uBoxB - vP)/r, m = max(a, b); float t = max(min(m.x, min(m.y, m.z)), .01); return textureLod(e, vP + r*t - at, lod).rgb; }
 vec3 around(vec3 r, float rough){ r += vec3(1e-4); float lod = rough*6.5, a = 1./(dot(vP - uAt0, vP - uAt0) + .5), b = 1./(dot(vP - uAt1, vP - uAt1) + .5), c = 1./(dot(vP - uAt2, vP - uAt2) + .5); a *= a; b *= b; c *= c; return (one(uEnv0, uAt0, r, lod)*a + one(uEnv1, uAt1, r, lod)*b + one(uEnv2, uAt2, r, lod)*c)/(a + b + c); }
 float shade(){ if (uSunN < .5) return 1.; vec3 s = vSun*.5 + .5; if (any(lessThan(s, vec3(0))) || any(greaterThan(s, vec3(1)))) return 1.; float w = 0.; for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) w += step(s.z - .00035, texture2D(uSunS, s.xy + vec2(x, y)*.9/uSunN).r); return w/9.; }
+#if KIND == 12
+uniform vec4 uView; uniform vec4 uBurst[4]; uniform vec3 uBurstC[4]; const float DEG = 57.29578;
+/* fireworks: sparks on a ball that slows down and sinks. uBurst: direction (degrees), age in seconds, size */
+vec3 fire(vec2 p){ vec3 o = vec3(0); for (int i = 0; i < 4; i++) { float t = uBurst[i].z; if (t <= 0. || t > 3.2) continue; vec2 d = p - uBurst[i].xy; float R = uBurst[i].w*(1. - exp(-t*2.4)); d.y += t*t*1.4; if (dot(d, d) > 700.) continue; for (int j = 0; j < 46; j++) { float g = float(j), z = 1. - (g + .5)/23., a = g*2.39996 + uBurst[i].w; vec2 e = d - vec2(cos(a), sin(a))*sqrt(1. - z*z)*R; o += uBurstC[i]*exp(-t*1.5)*(.10/(dot(e, e) + .05)); } o += vec3(1., .9, .75)*6.*exp(-t*16.)/(dot(d, d)*.3 + 1.); } return min(o, vec3(9.)); }
+#endif
 void main(){
   vec3 v = normalize(uEye - vP), n = normalize(vN); bool back = dot(n, v) < 0.; if (back) n = -n; float far = length(uEye - vP); vec3 col = uCol*vC, glow = uGlow, face = n; float a = 1., rough = uRough, metal = uMetal; vec2 uv = vU + uMove*uT;
   #ifdef MAP
@@ -34,8 +39,14 @@ void main(){
     glow *= t.rgb;
     #endif
   #endif
+  #if KIND == 12
+  { vec3 d = -v; float az = atan(-d.z, -d.x)*DEG, el = asin(clamp(d.y, -1., 1.))*DEG, q = az/uView.z + 4.5, k = mod(q, 2.); vec3 w = pow(texture2D(uMap, vec2(k > 1. ? 2. - k : k, 1. - clamp(el/uView.y + uView.x, .03, .97))).rgb, vec3(1.))*uView.w; if (el > -2.) w += fire(vec2(az, el)); float fr = .04 + .96*pow(1. - clamp(dot(n, v), 0., 1.), 5.); if (uPlain > .5) { gl_FragColor = vec4(w, 1.); return; } gl_FragColor = vec4(w*(1. - fr) + around(reflect(-v, n), .02)*fr*.5, 1.); return; }
+  #endif
   #ifdef VGLOW
   glow *= vC;
+  #endif
+  #ifdef EACH
+  glow *= vL;
   #endif
   #ifdef NOR
   { vec3 k = texture2D(uNor, uv).xyz*2. - 1., px = dFdx(vP), py = dFdy(vP); vec2 ux = dFdx(vU), uy = dFdy(vU); vec3 A = cross(py, n), B = cross(n, px), T_ = A*ux.x + B*uy.x, B_ = A*ux.y + B*uy.y; float s = inversesqrt(max(max(dot(T_, T_), dot(B_, B_)), 1e-20)); n = normalize(T_*s*k.x*uRel - B_*s*k.y*uRel + n); }
@@ -52,6 +63,8 @@ void main(){
   { float fr = uF0 + (1. - uF0)*pow(1. - nv, 5.); c = around(reflect(-v, n), .02)*fr + col*e*uSoft; a = clamp(fr + uSoft, 0., 1.); }
   #elif KIND == 7
   { float fr = .02 + .98*pow(1. - nv, 5.); c = around(reflect(-v, n), .05)*fr + around(refract(-v, n, .75), .05)*.9; }
+  #elif KIND == 13
+  c = vec3(0.); a = vC.r;
   #elif KIND != 3
   { vec3 Fq = F0 + (max(vec3(1. - rough), F0) - F0)*pow(1. - nv, 5.), sp = vec3(0); float a_ = max(rough*rough, .012);
     if (uLamps > .5) for (int i = 0; i < 8; i++) { vec3 q = uLampP[i].xyz - vP; float d2 = dot(q, q) + .02; q /= sqrt(d2); vec3 h = normalize(q + v); float nl = max(dot(n, q), 0.), nh = max(dot(n, h), 0.), w = min(a_ + uLampP[i].w/sqrt(d2)*.5, 1.), dn = nh*nh*(w*w - 1.) + 1.; sp += uLampC[i]*uLampP[i].w*uLampP[i].w/d2*nl*(F0 + (1. - F0)*pow(1. - max(dot(h, v), 0.), 5.))*min(a_*a_/(dn*dn)*.5/mix(2.*nl*nv + 1e-3, nl + nv, a_), 40.); }
@@ -74,4 +87,4 @@ export const LAST = [FULL, `varying vec2 vU; uniform sampler2D uTex, uGlowT; uni
 vec3 aces(vec3 x){ const mat3 a = mat3(.59719, .076, .0284, .35458, .90834, .13383, .04823, .01566, .83777), b = mat3(1.60475, -.10208, -.00327, -.53108, 1.10813, -.07276, -.07367, -.00605, 1.07602); x = a*x; vec3 p = x*(x + .0245786) - .000090537, q = x*(.983729*x + .4329510) + .238081; return clamp(b*(p/q), 0., 1.); }
 vec3 agx(vec3 v){ const mat3 M = mat3(.842479062253094, .0423282422610123, .0423756549057051, .0784335999999992, .878468636469772, .0784336, .0792237451477643, .0791661274605434, .879142973793104), N = mat3(1.19687900512017, -.0528968517574562, -.0529716355144438, -.0980208811401368, 1.15190312990417, -.0980434501171241, -.0990297440797205, -.0989611768448433, 1.15107367264116); v = clamp((log2(max(M*v, vec3(1e-10))) + 12.47393)/16.5, 0., 1.); vec3 x2 = v*v, x4 = x2*x2; v = 15.5*x4*x2 - 40.14*x4*v + 31.96*x4 - 6.868*x2*v + .4298*x2 + .1191*v - .00232; v = pow(max(v, 0.), vec3(uContrast)); v = mix(vec3(dot(v, vec3(.2126, .7152, .0722))), v, uSat); return clamp(N*v, 0., 1.); }
 float hs(vec2 p){ vec3 q = fract(vec3(p.xyx)*.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y)*q.z); }
-void main(){ vec2 c = vU - .5; vec3 h = mix(texture2D(uTex, vU).rgb, texture2D(uGlowT, vU).rgb, uBloom)*uExpo*(1. - dot(c, c)*.5), l; if (uAgx > .5) l = agx(h); else { l = pow(aces(h), vec3(1./2.2)); l = mix(l, l*l*(3. - 2.*l), .30*uContrast); l = mix(vec3(dot(l, vec3(.3, .59, .11))), l, uSat); } l += (hs(vU*uRes + fract(uTime)*61.) - .5)*.014; gl_FragColor = vec4(l, 1.); }`];
+void main(){ vec2 c = vU - .5; vec3 h = mix(texture2D(uTex, vU).rgb, texture2D(uGlowT, vU).rgb, uBloom)*uExpo*(1. - dot(c, c)*.5), l; if (uAgx > .5) l = agx(h); else if (uAgx < -.5) { l = clamp(h, 0., 1.); l = mix(l*12.92, 1.055*pow(l, vec3(1./2.4)) - .055, step(.0031308, l)); } else { l = pow(aces(h), vec3(1./2.2)); l = mix(l, l*l*(3. - 2.*l), .30*uContrast); l = mix(vec3(dot(l, vec3(.3, .59, .11))), l, uSat); } l += (hs(vU*uRes + fract(uTime)*61.) - .5)*.014; gl_FragColor = vec4(l, 1.); }`];
