@@ -1,0 +1,31 @@
+#version 460
+// the finishing steps of a picture in one text: PC_.x 0 filter (PC_.y = pass 0..2), 1 glow down to level y, 2 glow up to level y, 3 last step
+layout(local_size_x=8, local_size_y=8) in; layout(push_constant) uniform P_ { ivec4 PC_; }; layout(std430, binding=18) readonly buffer BU { vec4 U[]; };
+layout(std430, binding=20) readonly buffer A0 { vec4 acc[]; }; layout(std430, binding=21) readonly buffer A1 { vec4 ga[]; }; layout(std430, binding=22) readonly buffer A2 { vec4 gn[]; }; layout(std430, binding=23) buffer A3 { vec4 d1[]; }; layout(std430, binding=24) buffer A4 { vec4 d2[]; }; layout(std430, binding=25) buffer A5 { vec4 py[]; }; layout(std430, binding=26) writeonly buffer A6 { uint o8[]; };
+ivec2 res; float n; int it; const int LV = 7;
+float lum(vec3 c){ return dot(c, vec3(.25, .6, .15)); }
+int id(ivec2 q){ return q.y*res.x + q.x; }
+vec4 G(ivec2 q){ int i = id(q); return it == 0 ? vec4(acc[i].rgb/n/max(ga[i].rgb/n, vec3(.02)), 0.) : it == 1 ? d1[i] : d2[i]; }
+void filt(ivec2 p){ int I = id(p), step_ = 1 << it; vec4 A = ga[I]/n, N = gn[I]/n; vec3 al = max(A.rgb, vec3(.02)); vec4 c = G(p); float l = lum(c.rgb), v = 0., W = 0.;
+  if (it == 0) { for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) { ivec2 q = clamp(p + ivec2(x, y), ivec2(0), res - 1); float w = float((2 - abs(x))*(2 - abs(y))); float m = lum(G(q).rgb), s = ga[id(q)].a/n; v += w*max(s - m*m, 0.)/n; W += w; } v /= W; c.a = v; } else v = c.a;
+  float sd = 2.6*sqrt(v) + .004*l + 1e-4; float ln = length(N.xyz); vec3 nn = N.xyz/max(ln, 1e-4); vec2 dz; ivec2 ex = ivec2(1, 0), ey = ivec2(0, 1), hi = res - 1;
+  { float a = gn[id(min(p + ex, hi))].w/n - N.w, b = N.w - gn[id(max(p - ex, ivec2(0)))].w/n; dz.x = abs(a) < abs(b) ? a : b; a = gn[id(min(p + ey, hi))].w/n - N.w; b = N.w - gn[id(max(p - ey, ivec2(0)))].w/n; dz.y = abs(a) < abs(b) ? a : b; }
+  vec3 s = c.rgb; float sv = v; W = 1.; const float K[3] = float[3](1., .6667, .1667);
+  if (ln > .3) for (int y = -2; y <= 2; y++) for (int x = -2; x <= 2; x++) { if (x == 0 && y == 0) continue; ivec2 q = p + ivec2(x, y)*step_; if (any(lessThan(q, ivec2(0))) || any(greaterThanEqual(q, res))) continue; vec4 M = gn[id(q)]/n; float lm = length(M.xyz); if (lm < .3) continue; vec4 d = G(q);
+    float w = K[abs(x)]*K[abs(y)]*pow(max(dot(nn, M.xyz/lm), 0.), 48.); vec2 of = vec2(x, y)*float(step_); w *= exp(-abs(M.w - N.w - dot(dz, of))/(.004*N.w + .35*(abs(dz.x*of.x) + abs(dz.y*of.y)) + 1e-3)); w *= exp(-abs(lum(d.rgb) - l)/sd); s += d.rgb*w; W += w; sv += (it == 0 ? v : d.a)*w*w; }
+  s /= W; sv /= W*W; vec4 r = it == 2 ? vec4(s*al*n, 1.) : vec4(s, sv); if (it == 1) d2[I] = r; else d1[I] = r; }
+ivec2 sz(int k){ return max(res >> k, ivec2(1)); }
+int off(int k, bool up){ int o = 0; for (int i = 1; i <= LV; i++) { if (!up && i == k) return o; ivec2 s = sz(i); o += s.x*s.y; } for (int i = 1; i < k; i++) { ivec2 s = sz(i); o += s.x*s.y; } return o; }
+// smooth reading at u (0..1): level 0 = the picture itself
+vec3 rd(int k, bool up, vec2 u){ ivec2 s = sz(k); int o = k == 0 ? 0 : off(k, up); vec2 q = clamp(u*vec2(s) - .5, vec2(0), vec2(s - 1)); ivec2 a = ivec2(q), b = min(a + 1, s - 1); vec2 f = q - vec2(a);
+  #define T(X, Y) (k == 0 ? d1[(Y)*s.x + (X)].rgb : py[o + (Y)*s.x + (X)].rgb)
+  return mix(mix(T(a.x, a.y), T(b.x, a.y), f.x), mix(T(a.x, b.y), T(b.x, b.y), f.x), f.y); }
+vec3 aces(vec3 x){ const mat3 a = mat3(.59719, .076, .0284, .35458, .90834, .13383, .04823, .01566, .83777), b = mat3(1.60475, -.10208, -.00327, -.53108, 1.10813, -.07276, -.07367, -.00605, 1.07602); x = a*x; vec3 p = x*(x + .0245786) - .000090537, q = x*(.983729*x + .4329510) + .238081; return clamp(b*(p/q), 0., 1.); }
+float hs(vec2 p){ vec3 q = fract(vec3(p.xyx)*.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y)*q.z); }
+void main(){ res = ivec2(U[PC_.z].xy); n = U[PC_.z].z; float expo = U[PC_.z].w, frame = U[PC_.z + 1].x, fade = U[PC_.z + 1].y, grain = U[PC_.z + 1].z, glow = U[PC_.z + 1].w; vec3 wb = U[PC_.z + 2].xyz; float sat = U[PC_.z + 2].w; ivec2 p = ivec2(gl_GlobalInvocationID.xy); int k = PC_.y;
+  if (PC_.x == 0) { it = k; if (all(lessThan(p, res))) filt(p); return; }
+  if (PC_.x < 3) { ivec2 s = sz(k); if (any(greaterThanEqual(p, s))) return; vec2 u = (vec2(p) + .5)/vec2(s); vec3 c = vec3(0); int o = off(k, PC_.x == 2);
+    if (PC_.x == 1) { vec2 e = 1./vec2(sz(k - 1)); for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) { vec3 q = rd(k - 1, false, u + vec2(x, y)*e*1.2); if (k == 1) q /= n; c += min(q, vec3(60.))*float((2 - abs(x))*(2 - abs(y)))/16.; } }
+    else { vec2 e = 1./vec2(sz(k + 1)); for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) c += rd(k + 1, k + 1 < LV, u + vec2(x, y)*e)*float((2 - abs(x))*(2 - abs(y)))/16.; c = mix(rd(k, false, u), c, .62); }
+    py[o + p.y*s.x + p.x] = vec4(c, 1.); return; }
+  if (any(greaterThanEqual(p, res))) return; vec2 u = (vec2(p) + .5)/vec2(res), c = u - .5; float r2 = dot(c, c); vec3 h; vec2 q = c*r2*.0022; h.r = rd(0, false, u + q).r; h.g = d1[id(p)].g; h.b = rd(0, false, u - q).b; h /= n; h = mix(h, rd(1, true, u), glow); h *= expo*wb*fade; h *= 1. - r2*.62; vec3 l = aces(h); l = pow(l, vec3(1./2.2)); { float y0 = dot(l, vec3(.3, .59, .11)); l *= mix(vec3(.955, 1., 1.075), vec3(1.015, 1., .975), smoothstep(.08, .62, y0)); } l = mix(l, l*l*(3. - 2.*l), .30); float y = dot(l, vec3(.3, .59, .11)); l = max(mix(vec3(y), l, sat), 0.); float g = hs(vec2(p) + frame*vec2(17.13, 9.71)) + hs(vec2(p) + frame*vec2(5.3, 31.7) + 71.) - 1.; l += g*grain*(.35 + .65*(1. - y)); o8[(res.y - 1 - p.y)*res.x + p.x] = packUnorm4x8(vec4(clamp(l, 0., 1.), 1.)); }
